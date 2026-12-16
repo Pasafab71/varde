@@ -8,6 +8,8 @@ Negli esempi di questo file il dominio è `varde.example.com`, la zona Cloudflar
 team Access è `mioteam`. Al loro posto metti i tuoi. Dominio, team e email non stanno nel codice:
 stanno nelle variabili d'ambiente su Coolify (passo 6). I dati stanno solo nel database.
 
+Per installare una Varde tua, anche su Windows, leggi `INSTALLAZIONE.md`.
+
 Prima di lavorare sul codice leggi `CLAUDE.md` e i documenti in `docs/`. Per l'interfaccia leggi
 anche `design.md`.
 
@@ -186,7 +188,7 @@ Su Coolify Varde ha un progetto dedicato, **varde**, con tre risorse: `varde-db`
    curl -s https://varde.example.com/api/ingresso/stato \
      -H "CF-Access-Client-Id: <Client ID>" -H "CF-Access-Client-Secret: <Client Secret>"
    ```
-   Deve rispondere `{"stato":"ok","chi":"<Client ID>"}`. Con gli stessi header,
+   Deve rispondere `{"stato":"ok","versione":"<versione>","chi":"<Client ID>",…}`. Con gli stessi header,
    `https://varde.example.com/api/utente` deve rispondere 403: il service token entra solo sulle
    rotte di ingresso.
 
@@ -224,7 +226,7 @@ rotte, con gli esempi `curl`, sono in `docs/api-ingresso.md`.
 
 1. Prova l'ingresso sulla produzione, dal Terminale del Mac:
    ```bash
-   CF_ACCESS_CLIENT_ID=<Client ID> CF_ACCESS_CLIENT_SECRET=<Client Secret> scripts/prova-ingresso.sh
+   VARDE_URL=https://varde.example.com/api CF_ACCESS_CLIENT_ID=<Client ID> CF_ACCESS_CLIENT_SECRET=<Client Secret> scripts/prova-ingresso.sh
    ```
    La prima volta risponde `"create":1`, la seconda `"doppioni":1`. In Varde, nel contesto Lavoro,
    l'Inbox ha la voce «Prova dell'API di ingresso»: scartala.
