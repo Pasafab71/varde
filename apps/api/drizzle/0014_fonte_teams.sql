@@ -1,0 +1,1 @@
+ALTER TYPE "public"."fonte_riunione" ADD VALUE 'teams';

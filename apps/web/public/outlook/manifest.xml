@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Manifest del componente «Invia a Varde» per Outlook (docs/componente-outlook.md).
+
+  Si installa da file: Outlook sul web, Componenti aggiuntivi personalizzati, Aggiungi da file.
+  Outlook conserva la copia caricata e non rilegge questo file dal sito. Il pannello invece è una
+  pagina web e si aggiorna da solo a ogni deploy. Quindi la versione qui sotto cambia solo quando
+  cambia il manifest (pulsanti, icone, permessi), e solo allora va ricaricato in Outlook.
+  Validazione: npm run manifest.
+
+  Il dominio varde.example.com negli indirizzi è un segnaposto. Quando il manifest si scarica dal sito,
+  nginx lo sostituisce con l'indirizzo da cui arriva la richiesta (apps/web/nginx.conf). Così lo
+  stesso file vale per ogni installazione di Varde, senza configurazione.
+-->
+<OfficeApp
+  xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.0"
+  xsi:type="MailApp">
+  <Id>44473b93-31a0-4d1d-89d2-53d37cc9c312</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Varde</ProviderName>
+  <DefaultLocale>it-IT</DefaultLocale>
+  <DisplayName DefaultValue="Invia a Varde"/>
+  <Description DefaultValue="Manda la mail aperta nell'Inbox di Varde, con la richiesta, l'attività e la scadenza."/>
+  <IconUrl DefaultValue="https://varde.example.com/outlook/icona-64.png"/>
+  <HighResolutionIconUrl DefaultValue="https://varde.example.com/outlook/icona-128.png"/>
+  <SupportUrl DefaultValue="https://varde.example.com/outlook/pannello.html"/>
+  <AppDomains>
+    <AppDomain>https://varde.example.com</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Mailbox"/>
+  </Hosts>
+  <Requirements>
+    <Sets>
+      <Set Name="Mailbox" MinVersion="1.5"/>
+    </Sets>
+  </Requirements>
+  <FormSettings>
+    <Form xsi:type="ItemRead">
+      <DesktopSettings>
+        <SourceLocation DefaultValue="https://varde.example.com/outlook/pannello.html"/>
+        <RequestedHeight>450</RequestedHeight>
+      </DesktopSettings>
+    </Form>
+  </FormSettings>
+  <Permissions>ReadItem</Permissions>
+  <Rule xsi:type="RuleCollection" Mode="Or">
+    <Rule xsi:type="ItemIs" ItemType="Message" FormType="Read"/>
+  </Rule>
+  <DisableEntityHighlighting>false</DisableEntityHighlighting>
+
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Requirements>
+      <bt:Sets DefaultMinVersion="1.5">
+        <bt:Set Name="Mailbox"/>
+      </bt:Sets>
+    </Requirements>
+    <Hosts>
+      <Host xsi:type="MailHost">
+        <DesktopFormFactor>
+          <ExtensionPoint xsi:type="MessageReadCommandSurface">
+            <OfficeTab id="TabDefault">
+              <Group id="gruppoVarde">
+                <Label resid="Gruppo.Etichetta"/>
+                <Control xsi:type="Button" id="pulsanteVarde">
+                  <Label resid="Pulsante.Etichetta"/>
+                  <Supertip>
+                    <Title resid="Pulsante.Etichetta"/>
+                    <Description resid="Pulsante.Descrizione"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icona.16"/>
+                    <bt:Image size="32" resid="Icona.32"/>
+                    <bt:Image size="80" resid="Icona.80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <SourceLocation resid="Pannello.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icona.16" DefaultValue="https://varde.example.com/outlook/icona-16.png"/>
+        <bt:Image id="Icona.32" DefaultValue="https://varde.example.com/outlook/icona-32.png"/>
+        <bt:Image id="Icona.80" DefaultValue="https://varde.example.com/outlook/icona-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Pannello.Url" DefaultValue="https://varde.example.com/outlook/pannello.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="Gruppo.Etichetta" DefaultValue="Varde"/>
+        <bt:String id="Pulsante.Etichetta" DefaultValue="Invia a Varde"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="Pulsante.Descrizione" DefaultValue="Manda questa mail nell'Inbox di Varde."/>
+      </bt:LongStrings>
+    </Resources>
+
+    <!-- La 1.1 aggiunge l'iPhone. Outlook usa questa parte se la conosce, altrimenti quella sopra. -->
+    <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides/1.1" xsi:type="VersionOverridesV1_1">
+      <Requirements>
+        <bt:Sets DefaultMinVersion="1.5">
+          <bt:Set Name="Mailbox"/>
+        </bt:Sets>
+      </Requirements>
+      <Hosts>
+        <Host xsi:type="MailHost">
+          <DesktopFormFactor>
+            <ExtensionPoint xsi:type="MessageReadCommandSurface">
+              <OfficeTab id="TabDefault">
+                <Group id="gruppoVarde">
+                  <Label resid="Gruppo.Etichetta"/>
+                  <Control xsi:type="Button" id="pulsanteVarde">
+                    <Label resid="Pulsante.Etichetta"/>
+                    <Supertip>
+                      <Title resid="Pulsante.Etichetta"/>
+                      <Description resid="Pulsante.Descrizione"/>
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="Icona.16"/>
+                      <bt:Image size="32" resid="Icona.32"/>
+                      <bt:Image size="80" resid="Icona.80"/>
+                    </Icon>
+                    <Action xsi:type="ShowTaskpane">
+                      <SourceLocation resid="Pannello.Url"/>
+                    </Action>
+                  </Control>
+                </Group>
+              </OfficeTab>
+            </ExtensionPoint>
+          </DesktopFormFactor>
+          <MobileFormFactor>
+            <ExtensionPoint xsi:type="MobileMessageReadCommandSurface">
+              <Group id="gruppoVardeTelefono">
+                <Label resid="Gruppo.Etichetta"/>
+                <Control xsi:type="MobileButton" id="pulsanteVardeTelefono">
+                  <Label resid="Pulsante.Etichetta"/>
+                  <Icon xsi:type="bt:MobileIconList">
+                    <bt:Image size="25" scale="1" resid="Icona.25"/>
+                    <bt:Image size="25" scale="2" resid="Icona.50"/>
+                    <bt:Image size="25" scale="3" resid="Icona.75"/>
+                    <bt:Image size="32" scale="1" resid="Icona.32"/>
+                    <bt:Image size="32" scale="2" resid="Icona.64"/>
+                    <bt:Image size="32" scale="3" resid="Icona.96"/>
+                    <bt:Image size="48" scale="1" resid="Icona.48"/>
+                    <bt:Image size="48" scale="2" resid="Icona.96"/>
+                    <bt:Image size="48" scale="3" resid="Icona.144"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <SourceLocation resid="Pannello.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+            </ExtensionPoint>
+          </MobileFormFactor>
+        </Host>
+      </Hosts>
+      <Resources>
+        <bt:Images>
+          <bt:Image id="Icona.16" DefaultValue="https://varde.example.com/outlook/icona-16.png"/>
+          <bt:Image id="Icona.25" DefaultValue="https://varde.example.com/outlook/icona-25.png"/>
+          <bt:Image id="Icona.32" DefaultValue="https://varde.example.com/outlook/icona-32.png"/>
+          <bt:Image id="Icona.48" DefaultValue="https://varde.example.com/outlook/icona-48.png"/>
+          <bt:Image id="Icona.50" DefaultValue="https://varde.example.com/outlook/icona-50.png"/>
+          <bt:Image id="Icona.64" DefaultValue="https://varde.example.com/outlook/icona-64.png"/>
+          <bt:Image id="Icona.75" DefaultValue="https://varde.example.com/outlook/icona-75.png"/>
+          <bt:Image id="Icona.80" DefaultValue="https://varde.example.com/outlook/icona-80.png"/>
+          <bt:Image id="Icona.96" DefaultValue="https://varde.example.com/outlook/icona-96.png"/>
+          <bt:Image id="Icona.144" DefaultValue="https://varde.example.com/outlook/icona-144.png"/>
+        </bt:Images>
+        <bt:Urls>
+          <bt:Url id="Pannello.Url" DefaultValue="https://varde.example.com/outlook/pannello.html"/>
+        </bt:Urls>
+        <bt:ShortStrings>
+          <bt:String id="Gruppo.Etichetta" DefaultValue="Varde"/>
+          <bt:String id="Pulsante.Etichetta" DefaultValue="Invia a Varde"/>
+        </bt:ShortStrings>
+        <bt:LongStrings>
+          <bt:String id="Pulsante.Descrizione" DefaultValue="Manda questa mail nell'Inbox di Varde."/>
+        </bt:LongStrings>
+      </Resources>
+    </VersionOverrides>
+  </VersionOverrides>
+</OfficeApp>

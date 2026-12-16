@@ -1,0 +1,1 @@
+ALTER TYPE "public"."fonte_voce" ADD VALUE 'claude';

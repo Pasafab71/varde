@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Varde · Agenda con gli impegni di Outlook, proposta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f4f6;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1f2933;font-size:13px}
+.switch{position:sticky;top:0;z-index:50;display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:#111;color:#eee}
+.switch b{margin-right:8px}
+.switch button{border:1px solid #444;background:transparent;color:#ddd;font:600 12px 'Plus Jakarta Sans';padding:6px 12px;border-radius:999px;cursor:pointer}
+.switch button.on{background:#0f766e;border-color:#0f766e;color:#fff}
+.switch span{margin-left:auto;color:#999;font-size:12px}
+.app{display:flex;min-height:calc(100vh - 47px)}
+.side{flex:0 0 224px;background:#1f2a33;color:#e5e9ec;padding:18px 10px;display:flex;flex-direction:column;gap:12px}
+.brand{font-weight:800;font-size:18px;padding:0 8px;display:flex;gap:10px;align-items:center}.brand i{width:24px;height:24px;border-radius:7px;background:#2dd4bf}
+.ctx{display:flex;background:#16202a;border-radius:9px;padding:3px}.ctx span{flex:1;text-align:center;padding:6px;border-radius:7px;font-weight:500}.ctx .on{background:#0f766e;color:#fff}
+.nav a{display:flex;justify-content:space-between;padding:7px 10px;border-radius:7px;color:#e5e9ec;font-size:13px}
+.nav a.on{background:#33414d;font-weight:700}
+.nav a span{color:#93a1ab;font-size:11px}
+.main{flex:1;min-width:0;padding:20px 26px 40px;display:flex;flex-direction:column;gap:12px}
+.head{display:flex;align-items:flex-start;gap:14px}
+.head .tt small{color:#52606d;font-size:13px}
+.head h1{margin:2px 0 0;font-size:28px;font-weight:800}
+.seg{display:inline-flex;background:#e4e7eb;border-radius:10px;padding:3px}
+.seg span{padding:6px 14px;border-radius:8px;color:#3e4c59;font-weight:500;cursor:default}
+.seg span.on{background:#fff;color:#111;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.seg.small span{padding:4px 11px;font-size:12px}
+.right{margin-left:auto;display:flex;gap:10px;align-items:center}
+.liberi{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#52606d}
+.liberi b{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#3e4c59}
+.lib{background:#e6f6f3;border:1px solid #b6e3da;color:#0f5f58;border-radius:999px;padding:3px 10px;font-weight:600;font-size:12px}
+.stale{display:flex;gap:8px;align-items:center;color:#7b8794;font-size:12px}
+.stale.warn{color:#9a5b00;background:#fff7e6;border:1px solid #f5d9a8;border-radius:8px;padding:6px 10px}
+.stale i{width:14px;height:14px;border-radius:3px;background:#0a64ad;display:inline-block}
+.body{display:flex;gap:16px;align-items:flex-start}
+.card{background:#fff;border:1px solid #e4e7eb;border-radius:12px}
+/* griglia */
+.grid{position:relative;flex:1;min-width:0;padding:10px 12px 12px 0}
+.cols{display:flex;position:relative}
+.ore{flex:0 0 52px;position:relative}
+.ore div{position:absolute;right:8px;font-size:11px;color:#7b8794;transform:translateY(-7px)}
+.col{flex:1;position:relative;border-left:1px solid #edf0f3;min-width:0}
+.col.we{flex:0 0 70px;background:#f7f8f9}
+.col .riga{position:absolute;left:0;right:0;border-top:1px solid #edf0f3}
+.col .riga.mezza{border-top:1px dashed #f2f4f6}
+.fuori{position:absolute;left:0;right:0;background:repeating-linear-gradient(135deg,#f7f8f9 0 6px,#f1f3f5 6px 12px)}
+.libero{position:absolute;left:3px;right:3px;border-radius:8px;background:#ecf8f5;border:1px dashed #9fd9cd}
+.libero span{position:absolute;left:8px;top:5px;font-size:11px;font-weight:600;color:#2f8f84}
+.ev{position:absolute;border-radius:6px;padding:3px 7px;overflow:hidden;cursor:pointer;line-height:1.25;font-size:12px}
+.ev .o{font-size:10.5px;color:inherit;opacity:.8;white-space:nowrap}
+.ev .s{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev.out{background:#e4e7eb;border:1px solid #cfd5db;color:#3e4c59}
+.ev.out.prov{background:#f2f4f6;border:1.5px dashed #b8c1ca;color:#52606d}
+.ev.out:hover{border-color:#7b8794}
+.ev.corto{padding:0 7px;display:flex;align-items:center;font-size:11px}.ev.corto .s{font-weight:500}.ev.corto .mk{top:50%;margin-top:-4px;width:8px;height:8px}
+.ev.out.pers{background:#fbeee4;border:1px solid #efc9a8;color:#7a3e12}
+.ev.out.pers .mk{background:#c2410c}
+.ev.task.pers{border-color:#f3d4bb}
+.pt{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.04em;color:#c2410c;background:#fdeadc;border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:1px}
+.colh div.fest{color:#7b8794}.col.fest{background:#f7f8f9}
+.ev.out .mk{position:absolute;right:5px;top:5px;width:10px;height:10px;border-radius:2px;background:#0a64ad;opacity:.75}
+.ev.task.mov{opacity:.85;box-shadow:0 8px 20px rgba(0,0,0,.18);z-index:20;cursor:grabbing}
+.ev.task{cursor:grab;background:#fff;border:1px solid #cfe9e4;box-shadow:0 1px 3px rgba(15,118,110,.18);border-left:4px solid var(--c);color:#1f2933;z-index:3;padding-left:8px}
+.ev.task .s{white-space:normal}
+.col:not(.we) .ev.task .s{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ev.task .a{font-size:11px;color:#52606d;display:flex;gap:5px;align-items:center}
+.ev.task .a i{width:8px;height:8px;border-radius:2px;background:var(--c)}
+.ev.task .cb{position:absolute;right:6px;top:6px;width:14px;height:14px;border:1.5px solid #9aa5b1;border-radius:4px;background:#fff}
+.ev.task .grip{position:absolute;left:0;right:0;bottom:0;height:6px;cursor:ns-resize}
+.ev.task .grip:after{content:"";position:absolute;left:50%;bottom:2px;width:22px;margin-left:-11px;border-top:2px solid #cfd5db;border-radius:2px}
+.ev.conf{border-color:#f0a35e;box-shadow:0 0 0 2px #fbd9b5}
+.ev.conf .cf{font-size:10.5px;color:#b45309;font-weight:600;margin-top:2px}
+.ev.tutto{position:relative;margin:2px 3px}
+.adesso{position:absolute;left:-6px;right:0;border-top:2px solid #e11d48;z-index:5}
+.adesso:before{content:"";position:absolute;left:0;top:-5px;width:8px;height:8px;border-radius:50%;background:#e11d48}
+.colh{display:flex;margin-left:52px}
+.colh div{flex:1;padding:8px 10px 8px;font-weight:700;font-size:14px;border-left:1px solid transparent;min-width:0;display:flex;justify-content:space-between;align-items:baseline}
+.colh div.we{flex:0 0 70px;color:#7b8794}
+.colh div small{font-weight:500;color:#7b8794;font-size:11px}
+.colh div.oggi{color:#0f766e}
+.strip{display:flex;margin-left:52px;border-bottom:1px solid #e4e7eb;padding-bottom:6px;margin-bottom:6px}
+.strip>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding:0 4px}
+.strip>div.we{flex:0 0 70px}
+.chip{background:#fff;border:1px solid #e4e7eb;border-left:3px solid var(--c);border-radius:6px;padding:3px 6px;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:grab}
+.striplab{margin-left:52px;font-size:10.5px;font-weight:700;letter-spacing:.06em;color:#7b8794;text-transform:uppercase;padding:2px 4px}
+/* pannello destro */
+.pan{flex:0 0 300px;display:flex;flex-direction:column;gap:14px}
+.pan .card{padding:14px 16px}
+.pan h4{margin:0;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:#3e4c59}
+.pan .sub{color:#7b8794;font-size:12px;margin:3px 0 10px}
+.dc{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid #f0f2f4;cursor:grab}
+.dc .gr{color:#9aa5b1;letter-spacing:-2px;font-weight:700;padding-top:2px}
+.dc .t{font-weight:600;font-size:13.5px}
+.dc .a{font-size:11.5px;color:#52606d;display:flex;gap:5px;align-items:center;margin-top:2px}
+.dc .a i{width:8px;height:8px;border-radius:2px;background:var(--c)}
+.tag{display:inline-block;font-size:11px;border-radius:5px;padding:1px 6px;margin-top:4px}
+.tag.red{background:#fde8e8;color:#b91c1c}.tag.vio{background:#f1e8fd;color:#6d28d9}
+/* popover */
+.pop{position:absolute;z-index:30;width:300px;background:#fff;border:1px solid #d9dee3;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:14px 16px;display:none}
+.pop .x{position:absolute;right:10px;top:8px;color:#7b8794;cursor:pointer;font-size:16px}
+.pop .src{display:flex;gap:6px;align-items:center;font-size:11px;color:#52606d;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.pop .src i{width:10px;height:10px;border-radius:2px;background:#0a64ad}
+.pop h3{margin:6px 0 4px;font-size:16px}
+.pop dl{display:grid;grid-template-columns:86px 1fr;gap:4px 8px;margin:10px 0 0;font-size:12.5px}
+.pop dt{color:#7b8794}.pop dd{margin:0}
+.pop .ro{margin-top:12px;padding-top:10px;border-top:1px solid #f0f2f4;color:#7b8794;font-size:12px}
+.badge{display:inline-block;border-radius:5px;padding:1px 7px;font-size:11.5px;font-weight:600}
+.badge.prov{background:#f2f4f6;border:1px dashed #9aa5b1;color:#3e4c59}
+.badge.occ{background:#e4e7eb;color:#3e4c59}
+.nota{background:#fff7e0;border:1px solid #f1d98a;color:#5c4a0c;border-radius:10px;padding:10px 14px;font-size:12.5px;line-height:1.55}
+.nota b{color:#3a2e05}
+.nota ol{margin:4px 0 0;padding-left:18px}
+.fab{position:fixed;right:28px;bottom:28px;width:54px;height:54px;border-radius:50%;background:#16a34a;color:#fff;font-size:30px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(22,163,74,.35)}
+.legenda{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#52606d;align-items:center}
+.legenda span{display:inline-flex;gap:6px;align-items:center}
+.lq{width:22px;height:12px;border-radius:3px;display:inline-block}
+</style>
+</head>
+<body>
+<div class="switch"><b>Agenda con gli impegni di Outlook</b>
+  <button data-s="giorno" class="on">1 · Oggi, vista Agenda</button>
+  <button data-s="settimana">2 · Settimana, vista Agenda</button>
+  <button data-s="dettaglio">3 · Dettaglio di un impegno</button>
+  <button data-s="vecchio">4 · Calendario non aggiornato</button>
+  <button data-s="entrambi">5 · Lavoro e personale insieme</button>
+  <span>Impegni veri dal calendario di Outlook · attività di Varde di esempio · martedì 1 dicembre, ore 11:25</span>
+</div>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><i></i>Varde</div>
+    <div class="ctx"><span class="on">Lavoro</span><span>Personale</span></div>
+    <nav class="nav" id="nav"></nav>
+  </aside>
+  <main class="main" id="main"></main>
+</div>
+<div class="fab">+</div>
+
+<script>
+const AREE={gaia:'#16803c',test:'#b9381f',avialink:'#c2410c',disp:'#db2777',manut:'#9a3412',clean:'#15803d'};
+// impegni di Outlook (veri, dal file del flusso)
+const ORG={'Corso 2 – Attuazione operativa delle misure NIS2 e ACN':'francesco@formazione.example','Spec - nuova metodologia':'Donata Gatti','AVT':'Lorenzo Carli','Gaia Steering Committee':'Luca Palmieri','Status Update Review':'tu','GAIA management standup':'Donata Gatti','Stand up meeting - Sprint 1 B':'Donata Gatti','Stand up meeting - Sprint 1A':'Donata Gatti'};
+const OUT=[
+ ['1',' 9:00',' 9:15','prov','Stand up meeting - Sprint 1 B','Riunione Microsoft Teams'],
+ ['1',' 9:15',' 9:30','prov','Stand up meeting - Sprint 1A','Riunione Microsoft Teams'],
+ ['1',' 9:30',' 9:45','prov','GAIA management standup','Riunione Microsoft Teams'],
+ ['1','10:00','13:00','occ','Corso 2 – Attuazione operativa delle misure NIS2 e ACN','Google Meet'],
+ ['1','15:00','15:30','prov','Gaia Steering Committee','Riunione Microsoft Teams'],
+ ['1','15:30','16:30','occ','Spec - nuova metodologia','Riunione Microsoft Teams'],
+ ['1','15:30','16:30','prov','AVT','Riunione Microsoft Teams'],
+ ['1','17:15','18:00','occ','Status Update Review','Riunione Microsoft Teams'],
+ ['2',' 9:00','13:00','occ','Sede - Ritirare Tesserino',''],
+ ['2',' 9:00',' 9:15','prov','Stand up meeting - Sprint 1 B','Riunione Microsoft Teams'],
+ ['2',' 9:15',' 9:30','prov','Stand up meeting - Sprint 1A','Riunione Microsoft Teams'],
+ ['2',' 9:30',' 9:45','prov','GAIA management standup','Riunione Microsoft Teams'],
+ ['2','15:30','16:30','prov','Nuova App GAIA Assistance: necessità smartphone di test','Riunione Microsoft Teams'],
+ ['2','17:15','18:00','occ','Status Update Review','Riunione Microsoft Teams'],
+ ['3',' 9:00',' 9:15','prov','Stand up meeting - Sprint 1 B',''],['3',' 9:15',' 9:30','prov','Stand up meeting - Sprint 1A',''],['3',' 9:30',' 9:45','prov','GAIA management standup',''],
+ ['3','11:00','11:30','prov','Orbis: SAL AMS',''],
+ ['3','14:00','15:00','occ','Corso Online','Riunione Microsoft Teams'],
+ ['3','17:15','18:00','occ','Status Update Review',''],
+ ['4',' 9:00',' 9:15','prov','Stand up meeting - Sprint 1 B',''],['4',' 9:15',' 9:30','prov','Stand up meeting - Sprint 1A',''],['4',' 9:30',' 9:45','prov','GAIA management standup',''],
+ ['4',' 9:15','10:10','prov','SAL GAIA x PM','Riunione Microsoft Teams'],
+ ['4','14:30','15:30','occ','Verifica risorse IDLE','Riunione Microsoft Teams'],
+ ['7',' 9:00',' 9:15','prov','Stand up meeting - Sprint 1 B',''],['7',' 9:15',' 9:30','prov','Stand up meeting - Sprint 1A',''],['7',' 9:30',' 9:45','prov','GAIA management standup',''],
+ ['7','17:15','18:00','occ','Status Update Review',''],
+
+ ['8','9:00','9:15','prov','Stand up meeting - Sprint 1 B',''],['8','9:15','9:30','prov','Stand up meeting - Sprint 1A',''],['8','9:30','9:45','prov','GAIA management standup',''],
+ ['8','15:00','15:30','prov','Gaia Steering Committee',''],['8','17:15','18:00','occ','Status Update Review',''],
+ ['9','9:00','9:15','prov','Stand up meeting - Sprint 1 B',''],['9','9:15','9:30','prov','Stand up meeting - Sprint 1A',''],['9','9:30','9:45','prov','GAIA management standup',''],
+ ['9','17:15','18:00','occ','Status Update Review',''],['9','17:40','18:40','occ','Controllo palestra','','p'],
+ ['10','9:00','9:15','prov','Stand up meeting - Sprint 1 B',''],['10','9:15','9:30','prov','Stand up meeting - Sprint 1A',''],['10','9:30','9:45','prov','GAIA management standup',''],
+ ['10','10:00','11:30','occ','Follow up Sedi','Riunione Microsoft Teams'],
+ ['10','15:00','18:00','occ','Corso 2 – Attuazione operativa delle misure NIS2 e ACN',''],['10','15:00','18:00','occ','Corso Sicurezza',''],
+ ['10','16:00','16:30','occ','Veterinario','','p'],['10','17:15','18:00','occ','Status Update Review',''],
+ ['11','9:00','9:15','prov','Stand up meeting - Sprint 1 B',''],['11','9:15','9:30','prov','Stand up meeting - Sprint 1A',''],['11','9:30','9:45','prov','GAIA management standup',''],
+ ['11','9:15','10:10','prov','SAL GAIA x PM','Riunione Microsoft Teams'],['11','10:00','11:30','prov','GAIA: SAL Sviluppo',''],['11','14:30','15:30','occ','Verifica risorse IDLE',''],
+ ['12','10:00','11:00','occ','Cambio Gomme','','p'],
+].map(([g,a,b,st,s,l,c])=>({g,a:a.trim(),b:b.trim(),st,s,l,ctx:c==='p'?'personale':'lavoro'}));
+// attività di Varde (esempio)
+let TASK=[
+ {g:'1',a:'14:00',b:'14:45',t:'Inviare PO firmato al fornitore',area:'Attività straordinarie di Testing',c:AREE.test},
+ {g:'1',a:'16:30',b:'17:30',t:'Rivedere il lavoro di Gianni',area:'Alfa Manutenzione',c:AREE.manut},
+ {g:'2',a:'14:00',b:'15:00',t:'Preparare SAL mensile',area:'Alfa Progetto Gaia',c:AREE.gaia},
+ {g:'3',a:'15:00',b:'16:00',t:'Stima CR Cleaning',area:'Analisi Tecnica Cleaning',c:AREE.clean},
+];
+TASK.push(
+ {g:'9',a:'13:00',b:'13:30',t:'Pagare il bollo auto',area:'Casa',c:'#c2410c',ctx:'personale'},
+ {g:'11',a:'11:30',b:'12:30',t:'Preparare offerta Avialink Servizi',area:'AVT',c:'#0891b2'},
+ {g:'12',a:'11:30',b:'12:00',t:'Ritirare il cappotto in lavanderia',area:'Casa',c:'#c2410c',ctx:'personale'});
+TASK.forEach(t=>t.ctx=t.ctx||'lavoro');
+let FILTRO='lavoro';
+const NOTA2=`<ol><li>Un solo calendario per lavoro e personale. Il selettore <b>Lavoro · Personale · Entrambi</b> sceglie cosa mostrare; parte dal contesto in cui sei e Varde ricorda la scelta. Provalo qui sopra.</li>
+   <li>Con «Entrambi» gli impegni e le attività personali hanno il colore caldo, e le attività personali la sigla P.</li>
+   <li>Un impegno di Outlook è personale se in Outlook ha la categoria <b>Personale</b>; tutti gli altri sono di lavoro. Oggi veterinario, cambio gomme e palestra non hanno categoria: vanno marcati in Outlook.</li>
+   <li>Le fasce libere contano sempre tutto, anche quello che il selettore nasconde: dal veterinario non sei libero nemmeno nella vista Lavoro.</li>
+   <li>Con Personale o Entrambi sabato e domenica hanno la larghezza degli altri giorni; solo nel Lavoro restano stretti. Nei festivi e nel fine settimana non si calcolano fasce libere.</li>
+   <li>L'8 dicembre è festivo: Varde lo sa già dal calendario dei festivi, lo scrive nella testata e non calcola fasce libere; gli impegni di Outlook di quel giorno si vedono lo stesso.</li></ol>`;
+const vis=e=>FILTRO==='entrambi'||e.ctx===FILTRO;
+const FEST={'8':'Immacolata'};
+const WEEKEND=new Set(['5','6','12','13']);
+let DACOLL=[
+ {t:'Aggiornare il cronoprogramma',area:'Dispatching Automatico',c:AREE.disp,tag:''},
+ {t:'Organizzare riunione di follow up con Enzo',area:'Sviluppo Security Suite',c:'#7c3aed',tag:'<span class="tag red">rinviata 5 volte</span>'},
+ {t:'Mail a Legal',area:'Offerta rinnovo per Nimbo',c:'#7c3aed',tag:'<span class="tag vio">sollecito · Legal</span>'},
+];
+const SENZAORA2={'11':[{t:'Prenotare revisione caldaia',c:'#c2410c',ctx:'personale'},{t:'Inviare minuta SAL',c:AREE.gaia}],'9':[{t:'Rivedere offerta Nimbo',c:'#7c3aed'}]};
+const SENZAORA={'2':[{t:'Aggiornare piano di lavoro settimanale',c:AREE.avialink}],'4':[{t:'Report test Go Live',c:'#2563eb'},{t:'Fissare secondo colloquio',c:AREE.avialink}],'3':[{t:'Monitorare sviluppo CR Cleaning',c:AREE.clean}]};
+
+const H0=8,H1=19,PX=1.15,LAV=[9*60,18*60];
+const m=s=>{const[h,mm]=s.split(':').map(Number);return h*60+mm};
+const hm=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0');
+const y=x=>(x-H0*60)*PX;
+
+function lanes(evs){ // affianca gli impegni sovrapposti, come in Outlook
+  const s=[...evs].sort((p,q)=>m(p.a)-m(q.a)||m(q.b)-m(p.b));let cl=[],end=-1;
+  s.forEach(e=>{if(m(e.a)>=end){cl=[];} cl.push(e);end=Math.max(end,m(e.b));
+    const used=cl.filter(o=>o!==e&&m(o.b)>m(e.a)).map(o=>o._l);let l=0;while(used.includes(l))l++;e._l=l;
+    const n=Math.max(...cl.map(o=>o._l))+1;cl.forEach(o=>o._n=Math.max(o._n||1,n));});
+  return s;
+}
+function liberi(g){
+  const occ=[...OUT.filter(e=>e.g===g),...TASK.filter(e=>e.g===g)].map(e=>[m(e.a),m(e.b)]).sort((a,b)=>a[0]-b[0]);
+  let t=LAV[0],r=[];occ.forEach(([a,b])=>{if(a>t&&a-t>=30)r.push([t,Math.min(a,LAV[1])]);t=Math.max(t,b)});
+  if(LAV[1]-t>=30)r.push([t,LAV[1]]);return r.filter(([a,b])=>b-a>=30);
+}
+function conflitto(t){return OUT.find(o=>o.g===t.g&&vis(o)&&m(o.a)<m(t.b)&&m(o.b)>m(t.a))}
+
+function colonna(g,opt={}){
+  const h=(H1-H0)*60*PX;const fest=FEST[g];let html=`<div class="col${opt.we?' we':''}${fest?' fest':''}" data-g="${g}" style="height:${h}px">`;
+  for(let x=H0;x<H1;x++)html+=`<div class="riga" style="top:${y(x*60)}px"></div><div class="riga mezza" style="top:${y(x*60+30)}px"></div>`;
+  if(!opt.we&&!fest&&!WEEKEND.has(g)){html+=`<div class="fuori" style="top:0;height:${y(LAV[0])}px"></div><div class="fuori" style="top:${y(LAV[1])}px;bottom:0"></div>`;
+    liberi(g).forEach(([a,b])=>html+=`<div class="libero" style="top:${y(a)+1}px;height:${(b-a)*PX-2}px"><span>libero ${hm(a)}–${hm(b)}</span></div>`);}
+  lanes(OUT.filter(e=>e.g===g&&vis(e))).forEach((e,i)=>{const w=100/e._n,hh=(m(e.b)-m(e.a))*PX;
+    const corto=hh<32;
+    html+=`<div class="ev out ${e.st}${corto?' corto':''}${e.ctx==='personale'?' pers':''}" data-i="${OUT.indexOf(e)}" style="top:${y(m(e.a))+1}px;height:${hh-2}px;left:calc(${e._l*w}% + 3px);width:calc(${w}% - 6px)">
+      <span class="mk"></span>${corto?'':`<div class="o">${e.a}–${e.b}</div>`}<div class="s">${corto?`<span class="o">${e.a} </span>`:''}${e.s}</div></div>`});
+  const tg=TASK.filter(e=>e.g===g&&vis(e));
+  tg.forEach(t=>{const c=conflitto(t),hh=(m(t.b)-m(t.a))*PX;
+    const prima=tg.filter(o=>o!==t&&TASK.indexOf(o)<TASK.indexOf(t)&&m(o.a)<m(t.b)&&m(o.b)>m(t.a)).length;
+    html+=`<div class="ev task${c?' conf':''}${t.ctx==='personale'?' pers':''}" data-t="${TASK.indexOf(t)}" style="--c:${t.c};top:${y(m(t.a))+1}px;height:${hh-2}px;left:${prima?'50%':(c?(opt.stretta?'14%':'30%'):'3px')};right:3px">
+     <span class="cb"></span><div class="o">${t.a}–${t.b}</div><div class="s">${t.t}${FILTRO==='entrambi'&&t.ctx==='personale'?'<span class="pt">P</span>':''}</div>${hh>60&&!opt.stretta?`<div class="a"><i></i>${t.area}</div>`:''}
+     ${c?`<div class="cf">si sovrappone a «${c.s.length>24?c.s.slice(0,22)+'…':c.s}»</div>`:''}<span class="grip"></span></div>`});
+  if(g==='1')html+=`<div class="adesso" style="top:${y(11*60+25)}px"></div>`;
+  return html+'</div>';
+}
+function ore(){const h=(H1-H0)*60*PX;let s=`<div class="ore" style="height:${h}px">`;for(let x=H0;x<=H1;x++)s+=`<div style="top:${y(x*60)}px">${x}:00</div>`;return s+'</div>'}
+function nav(sel){document.getElementById('nav').innerHTML=[['Inbox',2],['Oggi',7],['Domani',4],['Settimana',''],['Riunioni',''],['Tutte le attività',18],['In attesa',3],['Un giorno',0],['Revisione settimanale',''],['Impostazioni','']].map(([n,c])=>`<a class="${n===sel?'on':''}">${n}<span>${c}</span></a>`).join('')}
+
+function testata(tit,sub,vista,extra=''){return `<div class="head"><div class="tt"><small>${sub}</small><h1>${tit}</h1></div>
+ <div class="right">${extra}<span class="seg small" id="filtro">${['lavoro','personale','entrambi'].map(f=>`<span data-f="${f}" class="${FILTRO===f?'on':''}" style="cursor:pointer">${f[0].toUpperCase()+f.slice(1)}</span>`).join('')}</span><span class="seg small"><span>Elenco</span><span class="on">Agenda</span></span>
+ <span class="seg"><span class="${vista==='Oggi'?'on':''}">Oggi</span><span class="${vista==='Domani'?'on':''}">Domani</span><span class="${vista==='Settimana'?'on':''}">Settimana</span></span></div></div>`}
+const legenda=`<div class="legenda"><span><i class="lq" style="background:#e4e7eb;border:1px solid #cfd5db"></i>Outlook, confermato</span><span><i class="lq" style="background:#f2f4f6;border:1.5px dashed #b8c1ca"></i>Outlook, provvisorio o senza risposta</span><span><i class="lq" style="background:#fff;border:1px solid #cfe9e4;border-left:4px solid #0f766e"></i>attività di Varde</span><span><i class="lq" style="background:#ecf8f5;border:1px dashed #9fd9cd"></i>fascia libera</span></div>`;
+
+function giorno(stale){
+  nav('Oggi');
+  const lib=liberi('1').map(([a,b])=>`<span class="lib">${hm(a)}–${hm(b)}</span>`).join('');
+  const st=stale?`<div class="stale warn"><i></i>Calendario di Outlook aggiornato alle 18:40 di ieri. Gli impegni potrebbero essere cambiati.</div>`:`<div class="stale"><i></i>Outlook · aggiornato alle 11:15</div>`;
+  document.getElementById('main').innerHTML=testata('Oggi','Martedì 1 dicembre · Lavoro','Oggi')+
+  `<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div class="liberi"><b>Libero</b>${lib}</div><div style="margin-left:auto">${st}</div></div>
+  <div class="body"><div class="card grid" style="position:relative">
+    <div class="cols">${ore()}${colonna('1')}</div><div class="pop" id="pop"></div></div>
+   <div class="pan"><div class="card"><h4>Da collocare</h4><div class="sub">Attività di oggi senza orario · trascinale nella giornata</div>
+   ${DACOLL.map((d,i)=>`<div class="dc" draggable="true" data-d="${i}" style="--c:${d.c}"><span class="gr">⋮⋮</span><div><div class="t">${d.t}</div><div class="a"><i></i>${d.area}</div>${d.tag}</div></div>`).join('')}
+   </div>
+   <div class="nota"><b>Da rivedere in questa schermata</b><ol>
+   <li>Oggi, Domani e Settimana hanno un interruttore <b>Elenco · Agenda</b>. Elenco è la vista di adesso; Varde ricorda l'ultima scelta per ogni vista.</li>
+   <li>Un'attività trascinata nella giornata prende un orario e una durata di 30 minuti; la durata si allunga tirando il bordo in basso.</li>
+   <li>La riga «Libero» in alto dà le fasce dentro l'orario di lavoro (9–18), di almeno 30 minuti.</li>
+   <li>Gli impegni provvisori contano come occupati.</li>
+   <li>«Rivedere il lavoro di Gianni» finisce sopra lo Status Update Review: Varde lo segnala e non lo sposta.</li>
+   <li>Un'attività già nella giornata si sposta trascinandola a un altro orario (a passi di 15 minuti, durata invariata); nella Settimana anche in un altro giorno. Il bordo in basso cambia la durata.</li>
+   <li>Riportare un'attività fra quelle da collocare toglie l'orario e lascia la data.</li>
+   <li>Nel calendario di Outlook ci sono anche impegni personali (veterinario, cambio gomme, palestra). Per ora compaiono solo nel Lavoro, insieme agli altri.</li></ol></div>
+   ${legenda}</div></div>`;
+  hook();
+}
+function settimana(seconda){
+  nav('Settimana');
+  const giorni=seconda?[['8','Mar 8','fest'],['9','Mer 9',''],['10','Gio 10',''],['11','Ven 11',''],['12','Sab 12','we'],['13','Dom 13','we'],['14','Lun 14','']]
+    :[['1','Mar 1','oggi'],['2','Mer 2',''],['3','Gio 3',''],['4','Ven 4',''],['5','Sab 5','we'],['6','Dom 6','we'],['7','Lun 7','']];
+  const so=seconda?SENZAORA2:SENZAORA;
+  // sabato e domenica stretti solo nel Lavoro: con il personale servono interi
+  giorni.forEach(x=>{if(x[2]==='we'&&FILTRO!=='lavoro')x[2]='';});
+  const ctxl={lavoro:'Lavoro',personale:'Personale',entrambi:'Lavoro e Personale'}[FILTRO];
+  document.getElementById('main').innerHTML=testata('Settimana',(seconda?'8 – 14':'1 – 7')+' dicembre · '+ctxl,'Settimana','<div class="stale"><i></i>Outlook · aggiornato alle 11:15</div>')+
+  `<div class="card grid" style="padding-top:4px;position:relative">
+   <div class="colh">${giorni.map(([g,n,c])=>`<div class="${c}">${n}${c==='oggi'?'<small>Oggi</small>':''}${FEST[g]?'<small>'+FEST[g]+'</small>':''}</div>`).join('')}</div>
+   <div class="striplab">Senza orario</div>
+   <div class="strip">${giorni.map(([g,n,c])=>`<div class="${c==='we'?'we':''}">${(g==='1'?DACOLL.map(d=>({t:d.t,c:d.c,ctx:'lavoro'})):(so[g]||[])).filter(d=>vis({ctx:d.ctx||'lavoro'})).map(d=>`<div class="chip" style="--c:${d.c}">${d.t}${FILTRO==='entrambi'&&d.ctx==='personale'?'<span class="pt">P</span>':''}</div>`).join('')}</div>`).join('')}</div>
+   <div class="cols">${ore()}${giorni.map(([g,n,c])=>colonna(g,{we:c==='we',stretta:true})).join('')}</div><div class="pop" id="pop"></div></div>
+   <div style="display:flex;gap:16px;align-items:flex-start"><div class="nota" style="flex:1"><b>Da rivedere in questa schermata</b>${seconda?NOTA2:`<ol>
+   <li>La settimana in Agenda tiene la struttura di adesso (sette giorni da oggi, sabato e domenica stretti) e aggiunge l'ora.</li>
+   <li>La fascia «Senza orario» sotto i giorni contiene le attività con la data e senza ora: si trascinano nella griglia per dare l'ora, o in un altro giorno per cambiare la data.</li>
+   <li>Le attività con l'ora si spostano trascinandole: in su e in giù cambia l'orario, di lato cambia il giorno.</li>
+   <li>Gli impegni sovrapposti si affiancano, come mercoledì mattina (Sede e gli stand-up) e venerdì alle 9:15.</li>
+   <li>Il riquadro «Prossime azioni senza data» della Settimana resta sotto la griglia, come oggi (qui non è disegnato).</li></ol>`}</div>${legenda}</div>`;
+  hook();
+}
+function dettaglio(){giorno(false);setTimeout(()=>apri(OUT.findIndex(e=>e.g==='1'&&e.s==='AVT')),30)}
+function apri(i){const e=OUT[i],el=document.querySelector(`.ev.out[data-i="${i}"]`),p=document.getElementById('pop');if(!el||!p)return;
+  const prov=e.st==='prov';
+  p.innerHTML=`<span class="x" onclick="this.parentNode.style.display='none'">×</span><div class="src"><i></i>Impegno di Outlook</div><h3>${e.s}</h3>
+  <dl><dt>Quando</dt><dd>${{1:'martedì 1',2:'mercoledì 2',3:'giovedì 3',4:'venerdì 4',7:'lunedì 7'}[e.g]} dicembre, ${e.a}–${e.b}</dd>
+  <dt>Dove</dt><dd>${e.l||'non indicato'}</dd><dt>Organizza</dt><dd>${ORG[e.s]||'—'}</dd>
+  <dt>Stato</dt><dd><span class="badge ${e.st}">${prov?'provvisorio':'occupato'}</span>${prov?' · non hai ancora risposto':''}</dd></dl>
+  ${(()=>{const s=OUT.filter(o=>o!==e&&o.g===e.g&&m(o.a)<m(e.b)&&m(o.b)>m(e.a));return s.length?`<div class="ro" style="color:#b45309">Nello stesso orario: ${s.map(o=>o.s).join(', ')}</div>`:''})()}
+  <div class="ro">In sola lettura. Si accetta, si sposta o si cancella in Outlook; Varde lo vede al giro successivo, entro 15 minuti.</div>`;
+  const g=el.closest('.grid').getBoundingClientRect(),r=el.getBoundingClientRect();
+  let left=r.right-g.left+8;if(left+300>g.width)left=Math.max(8,r.left-g.left-308);
+  p.style.left=left+'px';p.style.top=Math.max(8,r.top-g.top-10)+'px';p.style.display='block';}
+function trascina(){
+  document.querySelectorAll('.ev.task').forEach(el=>el.onpointerdown=ev=>{
+    if(ev.target.classList.contains('cb'))return; ev.preventDefault();
+    const t=TASK[+el.dataset.t],durata=m(t.b)-m(t.a),y0=ev.clientY,a0=m(t.a),resize=ev.target.classList.contains('grip');
+    el.classList.add('mov');let nuovo={a:a0,b:m(t.b),g:t.g};
+    const muovi=e=>{const d=Math.round((e.clientY-y0)/PX/15)*15;
+      if(resize){nuovo.b=Math.max(a0+15,m(t.b)+d);el.style.height=((nuovo.b-a0)*PX-2)+'px';}
+      else{nuovo.a=Math.min(Math.max(a0+d,H0*60),H1*60-durata);nuovo.b=nuovo.a+durata;el.style.top=(y(nuovo.a)+1)+'px';
+        const sotto=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.classList&&x.classList.contains('col')&&!x.classList.contains('we'));
+        if(sotto&&sotto.dataset.g!==nuovo.g&&cur==='settimana'){nuovo.g=sotto.dataset.g;sotto.appendChild(el);}}
+      el.querySelector('.o').textContent=hm(nuovo.a)+'–'+hm(nuovo.b);};
+    const fine=()=>{document.removeEventListener('pointermove',muovi);document.removeEventListener('pointerup',fine);
+      Object.assign(t,{a:hm(nuovo.a),b:hm(nuovo.b),g:nuovo.g});vai(cur,true);};
+    document.addEventListener('pointermove',muovi);document.addEventListener('pointerup',fine);});
+}
+function hook(){trascina();
+  document.querySelectorAll('#filtro span').forEach(x=>x.onclick=()=>{FILTRO=x.dataset.f;vai(cur,true)});
+  document.querySelectorAll('.ev.out').forEach(el=>el.onclick=ev=>{ev.stopPropagation();apri(+el.dataset.i)});
+  document.querySelectorAll('.dc').forEach(el=>el.ondragstart=ev=>ev.dataTransfer.setData('text',el.dataset.d));
+  document.querySelectorAll('.col').forEach(col=>{col.ondragover=e=>e.preventDefault();col.ondrop=e=>{e.preventDefault();
+    const d=DACOLL[+e.dataTransfer.getData('text')];if(!d)return;const r=col.getBoundingClientRect();
+    let a=Math.round(((e.clientY-r.top)/PX+H0*60)/15)*15;TASK.push({g:col.dataset.g,a:hm(a),b:hm(a+30),t:d.t,area:d.area,c:d.c});
+    DACOLL=DACOLL.filter(x=>x!==d);vai(cur,true)}});
+}
+let cur='giorno';
+function vai(s,tieni){if(!tieni)FILTRO=(s==='entrambi'?'entrambi':'lavoro');cur=s;document.querySelectorAll('.switch button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));
+  ({giorno:()=>giorno(false),settimana:()=>settimana(false),dettaglio,vecchio:()=>giorno(true),entrambi:()=>settimana(true)})[s]();}
+document.querySelectorAll('.switch button').forEach(b=>b.onclick=()=>vai(b.dataset.s));
+vai('giorno');
+</script>
+</body>
+</html>

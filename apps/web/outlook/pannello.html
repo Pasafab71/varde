@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Invia a Varde</title>
+    <link rel="icon" href="/outlook/icona-32.png" type="image/png" />
+    <!-- Office.js dalla CDN di Microsoft: Outlook lo vuole da qui, non copiato nel sito. -->
+    <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+    <!-- Il tema prima del primo disegno, come in index.html. -->
+    <script>
+      document.documentElement.dataset.tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'scuro' : 'chiaro';
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

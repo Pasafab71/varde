@@ -1,0 +1,65 @@
+/* Il pannello «Invia a Varde» dentro Outlook. Usa styles.css dell'app (token, campi, pulsanti) e
+   aggiunge solo queste regole. Nessun colore scritto a mano: solo token (design.md §4).
+
+   ⚠️ Il pannello di Outlook sul Mac è largo circa 320 px, meno dei 700 px che nell'app vogliono dire
+   «iPhone». Qui la misura giusta la decide il puntatore, non la larghezza: con il mouse restano le
+   misure del Mac, al tocco (iPhone) il testo sale a 15 px e i comandi a 44 px (design.md §14). */
+
+:root { --t-base: 13px; }
+
+.pannello {
+  height: 100%; overflow-y: auto; background: var(--superficie);
+  padding: var(--s6) var(--s6) var(--s7);
+  display: flex; flex-direction: column; gap: var(--s5);
+}
+.pannello p { margin: 0; }
+
+.pannello-testa { display: flex; align-items: center; gap: var(--s4); }
+.pannello-testa h1 { margin: 0; font-size: var(--t-titolo); font-weight: 700; }
+
+/* Spazio stretto fra i campi: sotto ognuno c'è già lo spazio riservato all'errore (design.md §7). */
+.pannello-modulo { display: flex; flex-direction: column; gap: var(--s3); }
+
+/* Da: e Oggetto:, letti dalla mail. */
+.pannello-mail {
+  margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s2) var(--s4);
+  background: var(--superficie-alt); border-radius: var(--r-md); padding: var(--s4) var(--s5);
+  font-size: var(--t-compatto);
+}
+.pannello-mail dt { color: var(--testo-soffuso); font-weight: 600; }
+.pannello-mail dd { margin: 0; overflow-wrap: anywhere; }
+
+/* L'etichetta di un gruppo di comandi (Tipo), uguale a quella dei campi. */
+.etichetta-campo { font-size: var(--t-piccolo); font-weight: 600; color: var(--testo-soffuso); }
+.pannello .interruttore button { flex: 1; }
+.pannello .interruttore button:disabled { opacity: 1; }
+.pannello .interruttore button[aria-pressed="false"]:disabled { color: var(--testo-soffuso); }
+
+.pannello .invia { width: 100%; padding: 8px 12px; font-size: var(--t-base); }
+
+.pannello-esito {
+  display: flex; flex-direction: column; gap: var(--s3);
+  border-radius: var(--r-md); padding: var(--s5);
+  background: var(--positivo-tenue); color: var(--positivo-testo); font-size: var(--t-compatto);
+}
+.pannello-esito.gia { background: var(--info-tenue); color: var(--info-testo); }
+.pannello-esito strong { font-size: var(--t-base); }
+
+.pannello-errore {
+  border-radius: var(--r-md); padding: var(--s4) var(--s5);
+  background: var(--allarme-tenue); color: var(--allarme-testo); border: 1px solid var(--allarme-linea);
+  font-size: var(--t-compatto); font-weight: 600;
+}
+
+.pannello-piede { display: flex; justify-content: flex-start; }
+.pannello button.collegamento {
+  border: 0; background: none; padding: 0; font-size: var(--t-piccolo); font-weight: 500;
+  color: var(--testo-soffuso); text-decoration: underline; text-underline-offset: 2px;
+}
+.pannello button.collegamento:hover:not(:disabled) { color: var(--accento); }
+
+@media (pointer: coarse) {
+  :root { --t-base: 15px; }
+  .pannello button, .pannello .campo input, .pannello .campo select, .pannello a.pulsante { min-height: 44px; }
+  .pannello button.collegamento { min-height: 44px; }
+}

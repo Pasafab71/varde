@@ -1,0 +1,34 @@
+{
+  "name": "@todo/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "API di Varde: Fastify, Drizzle e PostgreSQL. Applica le regole del dominio, persiste, esegue i job",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx src/db/migra.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@todo/dominio": "*",
+    "drizzle-orm": "^0.45.2",
+    "fastify": "^5.2.0",
+    "jose": "^6.2.3",
+    "pg": "^8.13.1",
+    "sanitize-html": "^2.13.1",
+    "tsx": "^4.19.2",
+    "web-push": "^3.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/pg": "^8.11.10",
+    "@types/sanitize-html": "^2.13.0",
+    "@types/web-push": "^3.6.4",
+    "drizzle-kit": "^0.31.10",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8"
+  }
+}

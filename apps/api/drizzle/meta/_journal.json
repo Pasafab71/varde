@@ -1,0 +1,153 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1794934229161,
+      "tag": "0000_impostazioni",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1794939974398,
+      "tag": "0001_schede_e_attivita",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794954870797,
+      "tag": "0002_deleghe",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1794955549798,
+      "tag": "0003_in_corso_e_un_giorno",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1794956152752,
+      "tag": "0004_ricorrenti_e_modelli",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1794956585403,
+      "tag": "0005_inbox_e_ingresso",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1794957203643,
+      "tag": "0006_notifiche_e_corsi",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1795356219169,
+      "tag": "0007_codice_outlook",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795377590575,
+      "tag": "0008_casella_outlook",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1795515371643,
+      "tag": "0009_fonte_claude",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1795539971397,
+      "tag": "0010_attesa_risposta",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1795713166240,
+      "tag": "0011_rimozione_corsi",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1795795064055,
+      "tag": "0012_progetti_e_riunioni",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1795800170457,
+      "tag": "0013_colore_aree",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1796063348303,
+      "tag": "0014_fonte_teams",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1796123226367,
+      "tag": "0015_orario_attivita",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1796125060488,
+      "tag": "0016_impegni_calendario",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796128590128,
+      "tag": "0017_persone_riunioni",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1796129538106,
+      "tag": "0018_gerarchia",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1796154858916,
+      "tag": "0019_riunioni_cartelle",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1796237470704,
+      "tag": "0020_impegni_tolti",
+      "breakpoints": true
+    }
+  ]
+}

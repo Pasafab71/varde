@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Varde · Riunioni, proposta di vista</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0f1418;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#e6ebef;font-size:13px}
+.switch{position:sticky;top:0;z-index:20;display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:#000;border-bottom:1px solid #222}
+.switch b{margin-right:8px}
+.switch button{border:1px solid #333;background:transparent;color:#ddd;font:600 12px 'Plus Jakarta Sans';padding:6px 12px;border-radius:999px;cursor:pointer}
+.switch button.on{background:#0c857a;border-color:#0c857a;color:#fff}
+.switch span{margin-left:auto;color:#888;font-size:12px}
+.app{display:flex;height:calc(100vh - 47px);min-height:760px}
+.side{flex:0 0 236px;background:#0b1f1d;padding:16px 10px;display:flex;flex-direction:column;gap:10px;font-size:13px}
+.brand{font-weight:800;font-size:16px;padding:0 8px;display:flex;gap:8px;align-items:center}.brand i{width:20px;height:20px;border-radius:6px;background:#0c857a}
+.nav a{display:flex;justify-content:space-between;padding:7px 10px;border-radius:6px;color:rgba(255,255,255,.85)}
+.nav a.on{background:rgba(255,255,255,.12);font-weight:600;color:#fff}
+.nav a span{font-size:11px;color:rgba(255,255,255,.55)}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{padding:16px 22px 10px;border-bottom:1px solid #1f282e;display:flex;flex-direction:column;gap:10px}
+.top h1{margin:0;font-size:22px}
+.trow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search{flex:0 1 340px;background:#151c21;border:1px solid #263038;border-radius:8px;padding:7px 12px;color:#7d8a94}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #2a353d;border-radius:999px;padding:4px 10px;font-size:12px;color:#c9d2d8;cursor:pointer;background:#131a1f}
+.pill i{width:8px;height:8px;border-radius:50%}
+.pill.on{background:#e6ebef;color:#0f1418;border-color:#e6ebef}
+.pill .n{color:#7d8a94;font-size:11px}
+.pill.on .n{color:#4b5560}
+.body{flex:1;display:flex;min-height:0}
+/* elenco */
+.list{flex:0 0 420px;border-right:1px solid #1f282e;overflow:auto}
+.day{position:sticky;top:0;background:#0f1418;padding:12px 18px 6px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#7d8a94;border-bottom:1px solid #1a2228;z-index:2}
+.day b{color:#e6ebef;margin-right:6px}
+.it{display:flex;gap:12px;padding:11px 18px;border-bottom:1px solid #182026;cursor:pointer;position:relative}
+.it:hover{background:#141b20}
+.it.sel{background:#16242a}
+.it.sel:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#2dd4bf}
+.bar{flex:0 0 4px;border-radius:4px;align-self:stretch}
+.it .c{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.it .h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.it .t{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .ora{font-size:11px;color:#7d8a94;white-space:nowrap}
+.it .temi{font-size:12px;color:#93a1ab;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .m{display:flex;gap:8px;align-items:center;font-size:11px;color:#7d8a94}
+.dot{width:7px;height:7px;border-radius:50%;background:#2dd4bf;flex:0 0 7px}
+.ser{display:inline-flex;align-items:center;gap:4px;color:#a5b4fc}
+.ser:before{content:"↻";font-size:11px}
+.warn{color:#fbbf24}
+/* dettaglio */
+.det{flex:1;min-width:0;overflow:auto;padding:20px 30px 40px}
+.crumb{font-size:12px;color:#7d8a94}.crumb b{color:#2dd4bf;font-weight:600}
+.det h2{margin:6px 0 4px;font-size:22px}
+.sub{color:#93a1ab;font-size:12px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.sernav{display:inline-flex;gap:8px;align-items:center;background:#1a2030;border-radius:8px;padding:3px 10px;color:#a5b4fc}
+.sernav a{color:#c7d2fe;text-decoration:none;font-weight:600}
+.temirow{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
+.tema{background:#1a2329;border:1px solid #26323a;border-radius:6px;padding:3px 9px;font-size:12px;color:#c9d2d8}
+.tabs{display:flex;gap:2px;border-bottom:1px solid #222c33;margin-top:14px}
+.tabs button{background:none;border:0;color:#93a1ab;font:600 13px 'Plus Jakarta Sans';padding:9px 14px;border-bottom:2px solid transparent;cursor:pointer}
+.tabs button.on{color:#fff;border-bottom-color:#2dd4bf}
+.riga{margin:16px 0;padding:12px 16px;border-radius:10px;background:#122126;border:1px solid #1c3a3a;font-size:14px;line-height:1.5}
+.riga small{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#5eead4;margin-bottom:4px}
+.doc{max-width:740px;font-size:14px;line-height:1.65;color:#d6dde2}
+.doc h3{font-size:15px;margin:20px 0 6px;color:#fff}
+.doc blockquote{margin:8px 0;padding:6px 14px;border-left:3px solid #2dd4bf;background:#141c21;border-radius:0 8px 8px 0}
+.act{display:flex;gap:8px;margin-left:auto}
+.btn{border:1px solid #2a353d;background:#151c21;color:#e6ebef;font:500 12px 'Plus Jakarta Sans';padding:6px 11px;border-radius:8px}
+.btn.pri{background:#0c857a;border-color:#0c857a;color:#fff;font-weight:600}
+.nota{background:#2a2410;border:1px solid #5c4d17;color:#f3e2a6;border-radius:10px;padding:10px 14px;font-size:12px;line-height:1.5;margin:12px 22px 0}
+.nota b{color:#fff}
+/* vista per area */
+.areas{flex:1;overflow:auto;padding:16px 22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;align-content:start}
+.col{background:#131a1f;border:1px solid #1f282e;border-radius:12px;overflow:hidden}
+.colh{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid #1f282e}
+.colh b{display:flex;gap:8px;align-items:center}.colh b i{width:9px;height:9px;border-radius:50%}
+.colh span{font-size:11px;color:#7d8a94}
+.ci{padding:9px 14px;border-bottom:1px solid #182026;display:flex;flex-direction:column;gap:2px}
+.ci:last-child{border-bottom:0}
+.ci .t{font-weight:600}.ci .x{font-size:11px;color:#7d8a94}
+.scr{display:none}.scr.on{display:block}
+</style>
+</head>
+<body>
+<div class="switch"><b>Riunioni · proposta</b>
+<button class="on" data-s="a">A · Elenco e lettura affiancati</button>
+<button data-s="b">B · Per Area</button>
+<span>Tema scuro come il tuo · titoli veri accorciati, testo del resoconto d'esempio</span></div>
+
+<section class="scr on" id="a"><div class="app">
+<aside class="side"><div class="brand"><i></i>Varde</div><nav class="nav">
+<a>Inbox <span>2</span></a><a>Oggi <span>5</span></a><a>Domani <span>3</span></a><a>Settimana</a><a>Tutte le attività <span>15</span></a><a>In attesa <span>1</span></a><a class="on">Riunioni</a><a>Un giorno</a></nav></aside>
+<div class="main">
+ <div class="top">
+  <h1>Riunioni</h1>
+  <div class="trow"><div class="search">⌕ Cerca nei resoconti e nelle minute…</div>
+   <div class="pills"><span class="pill on">Tutte</span><span class="pill"><i style="background:#14b8a6"></i>Alfa Progetto Gaia <span class="n">54</span></span><span class="pill"><i style="background:#f97316"></i>Gestione Area Avialink <span class="n">27</span></span><span class="pill"><i style="background:#f59e0b"></i>AVT <span class="n">4</span></span><span class="pill"><i style="background:#a855f7"></i>NIMBO <span class="n">6</span></span><span class="pill"><i style="background:#64748b"></i>Impulso <span class="n">5</span></span><span class="pill"><i style="background:#84cc16"></i>Prodotto Gaia <span class="n">8</span></span><span class="pill">Serie ▾</span><span class="pill">Persona ▾</span></div></div>
+ </div>
+ <div class="body">
+  <div class="list">
+   <div class="day"><b>Oggi</b>venerdì 27 novembre</div>
+   <div class="it sel"><span class="bar" style="background:#14b8a6"></span><div class="c"><div class="h"><span class="t">Dispatching automatico con Alfa</span><span class="ora">10:30</span></div><div class="temi">percorsi sulle planimetrie · supporto a chiamata · riquadro nel SAL mensile</div><div class="m"><span class="dot"></span>nuova · Dispatching Automatico <span class="warn">· minuta da inviare</span></div></div></div>
+   <div class="day"><b>Mercoledì 25</b></div>
+   <div class="it"><span class="bar" style="background:#14b8a6"></span><div class="c"><div class="h"><span class="t">Status Update Review</span><span class="ora">17:00</span></div><div class="temi">proposte di Claude nello sprint 3 · pilota OpenSpec · stop and go automatico</div><div class="m"><span class="ser">Status Update Review</span></div></div></div>
+   <div class="it"><span class="bar" style="background:#14b8a6"></span><div class="c"><div class="h"><span class="t">Avvio operativo di Sicurezza</span><span class="ora">15:00</span></div><div class="temi">stop and go di fine anno · matricole da HCM · cambi turno sotto Natale</div><div class="m">Go Live Sicurezza</div></div></div>
+   <div class="it"><span class="bar" style="background:#f59e0b"></span><div class="c"><div class="h"><span class="t">Kick-off Orbis con Avialink Servizi</span><span class="ora">11:00</span></div><div class="temi">impianto multisede · sede pilota · infrastruttura</div><div class="m">AVT</div></div></div>
+   <div class="day"><b>Martedì 24</b></div>
+   <div class="it"><span class="bar" style="background:#14b8a6"></span><div class="c"><div class="h"><span class="t">Status Update Review</span><span class="ora">17:00</span></div><div class="temi">velocità dei team · rilavorazioni sull'analisi tecnica · domande di Claude</div><div class="m"><span class="ser">Status Update Review</span></div></div></div>
+   <div class="it"><span class="bar" style="background:#f97316"></span><div class="c"><div class="h"><span class="t">Schede obiettivi del Performance System</span><span class="ora">14:30</span></div><div class="temi">con Mario Pace</div><div class="m">Performance System</div></div></div>
+   <div class="it"><span class="bar" style="background:#14b8a6"></span><div class="c"><div class="h"><span class="t">Steering Committee GAIA</span><span class="ora">12:00</span></div><div class="temi">non tenuto · pagamenti Alfa</div><div class="m">Alfa Progetto Gaia</div></div></div>
+   <div class="it"><span class="bar" style="background:#f97316"></span><div class="c"><div class="h"><span class="t">Performance System 2026, incontro HR</span><span class="ora">11:00</span></div><div class="temi">incontro con i manager</div><div class="m">Performance System</div></div></div>
+   <div class="it"><span class="bar" style="background:#14b8a6"></span><div class="c"><div class="h"><span class="t">GAIA management standup</span><span class="ora">09:30</span></div><div class="temi">fine sviluppo 3.1 · mockup in ritardo · account Claude · capacità sprint 5</div><div class="m"><span class="ser">GAIA management standup</span></div></div></div>
+  </div>
+  <div class="det">
+   <div class="crumb"><b>Alfa Progetto Gaia</b> › Dispatching Automatico</div>
+   <div style="display:flex;align-items:flex-start;gap:12px"><h2>Dispatching automatico con Alfa</h2><div class="act"><button class="btn">Modifica</button><button class="btn">⋯</button></div></div>
+   <div class="sub"><span>Venerdì 27 novembre · 10:30 · 45 min · Dixit</span><span class="sernav"><a>‹ 18 nov</a>Dispatching con Alfa<span style="color:#56607a">›</span></span><span>Valentina Candela, Piero Tosi, Gianni Fabbri</span></div>
+   <div class="temirow"><span class="tema">percorsi sulle planimetrie</span><span class="tema">supporto a chiamata</span><span class="tema">riquadro nel SAL mensile</span></div>
+   <div class="tabs"><button class="on">Resoconto</button><button>Minuta · da inviare</button><button>Cose da fare · 1</button></div>
+   <div class="riga"><small>In una riga</small>Alfa accetta il cronoprogramma; resta a te mandare la data del rilievo Wi-Fi entro venerdì 4.</div>
+   <div class="doc">
+    <h3>Percorsi sulle planimetrie</h3>
+    <p>Alfa ha chiesto se i percorsi tra le postazioni si possono ricavare dalle planimetrie già in loro possesso. Gianni conferma che basta il formato DWG aggiornato, senza un nuovo rilievo.</p>
+    <blockquote>«Se ci date le planimetrie entro il 10, il calcolo dei percorsi lo chiudiamo nello sprint dopo» (Gianni)</blockquote>
+    <h3>Supporto a chiamata</h3>
+    <p>Per il periodo di avvio Alfa vuole un riferimento raggiungibile in turno. Concordato un supporto a chiamata nelle prime due settimane…</p>
+   </div>
+  </div>
+ </div>
+ <div class="nota"><b>Cosa cambia.</b> Elenco e lettura sulla stessa pagina, come nella posta: clic su una riga e il resoconto si apre a destra, senza cambiare pagina; frecce ↑↓ per scorrere. Nell'elenco il titolo è corto, i temi stanno su una riga grigia sotto. L'Area diventa una barra di colore a sinistra, non un chip ripetuto. Spariscono «importata» e i chip uguali su ogni riga: restano solo le cose che cambiano qualcosa (nuova, minuta da inviare, serie). I filtri per Area sono pulsanti sempre visibili, con il numero. Giorni con nome («Oggi», «Martedì 24») invece della data su ogni riga. Sull'iPhone l'elenco è a tutto schermo e il dettaglio si apre sopra.</div>
+</div></div></section>
+
+<section class="scr" id="b"><div class="app">
+<aside class="side"><div class="brand"><i></i>Varde</div><nav class="nav">
+<a>Inbox <span>2</span></a><a>Oggi <span>5</span></a><a>Domani <span>3</span></a><a>Settimana</a><a>Tutte le attività <span>15</span></a><a>In attesa <span>1</span></a><a class="on">Riunioni</a><a>Un giorno</a></nav></aside>
+<div class="main">
+ <div class="top"><h1>Riunioni</h1><div class="trow"><div class="search">⌕ Cerca nei resoconti e nelle minute…</div><div class="pills"><span class="pill">Elenco</span><span class="pill on">Per Area</span><span class="pill">Ultimi 30 giorni ▾</span></div></div></div>
+ <div class="areas">
+  <div class="col"><div class="colh"><b><i style="background:#14b8a6"></i>Alfa Progetto Gaia</b><span>ultima: oggi</span></div>
+   <div class="ci"><span class="t">Dispatching automatico con Alfa</span><span class="x">oggi · minuta da inviare</span></div>
+   <div class="ci"><span class="t">Status Update Review</span><span class="x">mer 25 · ↻ serie, 2 nel mese</span></div>
+   <div class="ci"><span class="t">Avvio operativo di Sicurezza</span><span class="x">mer 25 · Go Live Sicurezza</span></div>
+   <div class="ci"><span class="t">GAIA management standup</span><span class="x">mar 24 · ↻ serie, 4 nel mese</span></div>
+   <div class="ci"><span class="x" style="color:#2dd4bf">Tutte le 54 →</span></div></div>
+  <div class="col"><div class="colh"><b><i style="background:#f97316"></i>Gestione Area Avialink</b><span>ultima: mar 24</span></div>
+   <div class="ci"><span class="t">Schede obiettivi del Performance System</span><span class="x">mar 24 · con Mario Pace</span></div>
+   <div class="ci"><span class="t">Performance System 2026, incontro HR</span><span class="x">mar 24</span></div>
+   <div class="ci"><span class="t">Budget 2027 e Avialink Servizi</span><span class="x">lun 23 · con Davide e Lorenzo</span></div>
+   <div class="ci"><span class="x" style="color:#2dd4bf">Tutte le 27 →</span></div></div>
+  <div class="col"><div class="colh"><b><i style="background:#f59e0b"></i>AVT</b><span>ultima: mer 25</span></div>
+   <div class="ci"><span class="t">Kick-off Orbis con Avialink Servizi</span><span class="x">mer 25</span></div>
+   <div class="ci"><span class="t">Valutazione infrastruttura AVT</span><span class="x">19 ott</span></div></div>
+  <div class="col"><div class="colh"><b><i style="background:#84cc16"></i>Prodotto Gaia</b><span>ultima: 17 nov</span></div>
+   <div class="ci"><span class="t">Analisi degli ottimizzatori del Planner</span><span class="x">17 nov · nuova</span></div>
+   <div class="ci"><span class="t">STEP Puglia, risposta al valutatore</span><span class="x">2 nov</span></div></div>
+  <div class="col"><div class="colh"><b><i style="background:#a855f7"></i>NIMBO</b><span>ultima: 10 nov</span></div>
+   <div class="ci"><span class="t">Tavolo sull'estensione del contratto</span><span class="x">10 nov</span></div>
+   <div class="ci"><span class="t">Macchine su Google Cloud</span><span class="x">2 nov</span></div></div>
+ </div>
+ <div class="nota"><b>Quando serve.</b> Prima di un incontro con un cliente: un colpo d'occhio su cosa si è detto di recente con ciascuno. Funziona bene come seconda vista, accanto all'elenco (pulsante «Elenco / Per Area»), meno bene come vista unica: per leggere un resoconto serve comunque l'apertura a destra della proposta A.</div>
+</div></div></section>
+
+<script>
+document.querySelectorAll('.switch button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.switch button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===b.dataset.s));});
+</script>
+</body>
+</html>

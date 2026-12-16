@@ -1,0 +1,2974 @@
+{
+  "id": "ad3848a5-4253-48a1-933b-1bf255daa189",
+  "prevId": "92fa0643-cc45-49ca-b9a1-c9cb05f89926",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.aree": {
+      "name": "aree",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "contesto": {
+          "name": "contesto",
+          "type": "contesto",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ordine": {
+          "name": "ordine",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "archiviata": {
+          "name": "archiviata",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "colore": {
+          "name": "colore",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "creata_at": {
+          "name": "creata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "aggiornata_at": {
+          "name": "aggiornata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "aree_contesto_nome": {
+          "name": "aree_contesto_nome",
+          "columns": [
+            {
+              "expression": "contesto",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "lower(\"nome\")",
+              "asc": true,
+              "isExpression": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.attivita": {
+      "name": "attivita",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "contesto": {
+          "name": "contesto",
+          "type": "contesto",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "scheda_id": {
+          "name": "scheda_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "area_id": {
+          "name": "area_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "progetto_id": {
+          "name": "progetto_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "riunione_id": {
+          "name": "riunione_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "titolo": {
+          "name": "titolo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "note": {
+          "name": "note",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ordine": {
+          "name": "ordine",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "stato": {
+          "name": "stato",
+          "type": "stato_attivita",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'aperta'"
+        },
+        "pianificata_il": {
+          "name": "pianificata_il",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "scadenza": {
+          "name": "scadenza",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "rinvii": {
+          "name": "rinvii",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "prima_di_tutto": {
+          "name": "prima_di_tutto",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "prima_di_tutto_il": {
+          "name": "prima_di_tutto_il",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "origine": {
+          "name": "origine",
+          "type": "origine_attivita",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'manuale'"
+        },
+        "fatta_at": {
+          "name": "fatta_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "persona_id": {
+          "name": "persona_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tipo_attesa": {
+          "name": "tipo_attesa",
+          "type": "tipo_attesa",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'delega'"
+        },
+        "delegata_il": {
+          "name": "delegata_il",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "canale": {
+          "name": "canale",
+          "type": "canale_delega",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sollecito_il": {
+          "name": "sollecito_il",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "risposta_arrivata_at": {
+          "name": "risposta_arrivata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "riguarda_il": {
+          "name": "riguarda_il",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ricorrenza_id": {
+          "name": "ricorrenza_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tipo_posta": {
+          "name": "tipo_posta",
+          "type": "tipo_posta",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "posta_ricevuta_at": {
+          "name": "posta_ricevuta_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "risposta_da": {
+          "name": "risposta_da",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "risposta_oggetto": {
+          "name": "risposta_oggetto",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "risposta_testo": {
+          "name": "risposta_testo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ora": {
+          "name": "ora",
+          "type": "time",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "durata_min": {
+          "name": "durata_min",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "creata_at": {
+          "name": "creata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "aggiornata_at": {
+          "name": "aggiornata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "attivita_contesto_stato": {
+          "name": "attivita_contesto_stato",
+          "columns": [
+            {
+              "expression": "contesto",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "stato",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "attivita_scheda": {
+          "name": "attivita_scheda",
+          "columns": [
+            {
+              "expression": "scheda_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "attivita_persona": {
+          "name": "attivita_persona",
+          "columns": [
+            {
+              "expression": "persona_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "attivita_ricorrenza": {
+          "name": "attivita_ricorrenza",
+          "columns": [
+            {
+              "expression": "ricorrenza_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "attivita_riunione": {
+          "name": "attivita_riunione",
+          "columns": [
+            {
+              "expression": "riunione_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "attivita_scheda_id_schede_id_fk": {
+          "name": "attivita_scheda_id_schede_id_fk",
+          "tableFrom": "attivita",
+          "tableTo": "schede",
+          "columnsFrom": [
+            "scheda_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "attivita_area_id_aree_id_fk": {
+          "name": "attivita_area_id_aree_id_fk",
+          "tableFrom": "attivita",
+          "tableTo": "aree",
+          "columnsFrom": [
+            "area_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "attivita_progetto_id_progetti_id_fk": {
+          "name": "attivita_progetto_id_progetti_id_fk",
+          "tableFrom": "attivita",
+          "tableTo": "progetti",
+          "columnsFrom": [
+            "progetto_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "attivita_riunione_id_riunioni_id_fk": {
+          "name": "attivita_riunione_id_riunioni_id_fk",
+          "tableFrom": "attivita",
+          "tableTo": "riunioni",
+          "columnsFrom": [
+            "riunione_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "attivita_persona_id_persone_id_fk": {
+          "name": "attivita_persona_id_persone_id_fk",
+          "tableFrom": "attivita",
+          "tableTo": "persone",
+          "columnsFrom": [
+            "persona_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "attivita_ricorrenza_id_ricorrenze_id_fk": {
+          "name": "attivita_ricorrenza_id_ricorrenze_id_fk",
+          "tableFrom": "attivita",
+          "tableTo": "ricorrenze",
+          "columnsFrom": [
+            "ricorrenza_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.cartelle": {
+      "name": "cartelle",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "contesto": {
+          "name": "contesto",
+          "type": "contesto",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "area_id": {
+          "name": "area_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ordine": {
+          "name": "ordine",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "creata_at": {
+          "name": "creata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "aggiornata_at": {
+          "name": "aggiornata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "cartelle_area_nome": {
+          "name": "cartelle_area_nome",
+          "columns": [
+            {
+              "expression": "area_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "lower(\"nome\")",
+              "asc": true,
+              "isExpression": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "cartelle_area_id_aree_id_fk": {
+          "name": "cartelle_area_id_aree_id_fk",
+          "tableFrom": "cartelle",
+          "tableTo": "aree",
+          "columnsFrom": [
+            "area_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.chiavi_push": {
+      "name": "chiavi_push",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "smallint",
+          "primaryKey": true,
+          "notNull": true,
+          "default": 1
+        },
+        "pubblica": {
+          "name": "pubblica",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "privata": {
+          "name": "privata",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "creata_at": {
+          "name": "creata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.codice_outlook": {
+      "name": "codice_outlook",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "smallint",
+          "primaryKey": true,
+          "notNull": true,
+          "default": 1
+        },
+        "impronta": {
+          "name": "impronta",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "creata_at": {
+          "name": "creata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.collegamenti_posta": {
+      "name": "collegamenti_posta",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "attivita_id": {
+          "name": "attivita_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fonte": {
+          "name": "fonte",
+          "type": "fonte_posta",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "message_id": {
+          "name": "message_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "thread_id": {
+          "name": "thread_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "riferimento": {
+          "name": "riferimento",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "creata_at": {
+          "name": "creata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "aggiornata_at": {
+          "name": "aggiornata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "collegamenti_attivita": {
+          "name": "collegamenti_attivita",
+          "columns": [
+            {
+              "expression": "attivita_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "collegamenti_thread": {
+          "name": "collegamenti_thread",
+          "columns": [
+            {
+              "expression": "thread_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "collegamenti_posta_attivita_id_attivita_id_fk": {
+          "name": "collegamenti_posta_attivita_id_attivita_id_fk",
+          "tableFrom": "collegamenti_posta",
+          "tableTo": "attivita",
+          "columnsFrom": [
+            "attivita_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.corsi_stato": {
+      "name": "corsi_stato",
+      "schema": "",
+      "columns": {
+        "scheda_id": {
+          "name": "scheda_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "pausa_fino": {
+          "name": "pausa_fino",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "creata_at": {
+          "name": "creata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "aggiornata_at": {
+          "name": "aggiornata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "corsi_stato_scheda_id_schede_id_fk": {
+          "name": "corsi_stato_scheda_id_schede_id_fk",
+          "tableFrom": "corsi_stato",
+          "tableTo": "schede",
+          "columnsFrom": [
+            "scheda_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.giri_notturni": {
+      "name": "giri_notturni",
+      "schema": "",
+      "columns": {
+        "giorno": {
+          "name": "giorno",
+          "type": "date",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "eseguito_at": {
+          "name": "eseguito_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "attivita_rinviate": {
+          "name": "attivita_rinviate",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "prima_di_tutto_azzerate": {
+          "name": "prima_di_tutto_azzerate",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.giri_posta": {
+      "name": "giri_posta",
+      "schema": "",
+      "columns": {
+        "fonte": {
+          "name": "fonte",
+          "type": "fonte_posta",
+          "typeSchema": "public",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "ultimo_at": {
+          "name": "ultimo_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.impegni_calendario": {
+      "name": "impegni_calendario",
+      "schema": "",
+      "columns": {
+        "fonte": {
+          "name": "fonte",
+          "type": "fonte_calendario",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "inizio": {
+          "name": "inizio",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fine": {
+          "name": "fine",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tutto_il_giorno": {
+          "name": "tutto_il_giorno",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "oggetto": {
+          "name": "oggetto",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "luogo": {
+          "name": "luogo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "stato": {
+          "name": "stato",
+          "type": "stato_impegno",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "organizzatore": {
+          "name": "organizzatore",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "contesto": {
+          "name": "contesto",
+          "type": "contesto",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "aggiornato": {
+          "name": "aggiornato",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "impegni_periodo": {
+          "name": "impegni_periodo",
+          "columns": [
+            {
+              "expression": "inizio",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "fine",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "impegni_calendario_fonte_id_pk": {
+          "name": "impegni_calendario_fonte_id_pk",
+          "columns": [
+            "fonte",
+            "id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.impostazioni": {
+      "name": "impostazioni",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "giorni_sollecito": {
+          "name": "giorni_sollecito",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 3
+        },
+        "soglia_scadenza": {
+          "name": "soglia_scadenza",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 3
+        },
+        "soglia_ferma": {
+          "name": "soglia_ferma",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 3
+        },
+        "soglia_revisione_rinvii": {
+          "name": "soglia_revisione_rinvii",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 5
+        },
+        "controllo_lezione_min": {
+          "name": "controllo_lezione_min",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 15
+        },
+        "inattivita_corsi_min": {
+          "name": "inattivita_corsi_min",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 45
+        },
+        "corsi_dalle": {
+          "name": "corsi_dalle",
+          "type": "time",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'08:30'"
+        },
+        "corsi_alle": {
+          "name": "corsi_alle",
+          "type": "time",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'20:00'"
+        },
+        "ferie": {
+          "name": "ferie",
+          "type": "date[]",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::date[]"
+        },
+        "ancora_breve_min": {
+          "name": "ancora_breve_min",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 5
+        },
+        "ancora_lungo_min": {
+          "name": "ancora_lungo_min",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 10
+        },
+        "ora_solleciti": {
+          "name": "ora_solleciti",
+          "type": "time",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'09:00'"
+        },
+        "lavoro_dalle": {
+          "name": "lavoro_dalle",
+          "type": "time",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'09:00'"
+        },
+        "lavoro_alle": {
+          "name": "lavoro_alle",
+          "type": "time",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'18:00'"
+        },
+        "creata_at": {
+          "name": "creata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "aggiornata_at": {
+          "name": "aggiornata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.inbox_voci": {
+      "name": "inbox_voci",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "contesto": {
+          "name": "contesto",
+          "type": "contesto",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fonte": {
+          "name": "fonte",
+          "type": "fonte_voce",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "message_id": {
+          "name": "message_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "thread_id": {
+          "name": "thread_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "mittente_nome": {
+          "name": "mittente_nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "mittente_email": {
+          "name": "mittente_email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "data_mail": {
+          "name": "data_mail",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "oggetto": {
+          "name": "oggetto",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "richiesta_testuale": {
+          "name": "richiesta_testuale",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tipo": {
+          "name": "tipo",
+          "type": "tipo_posta",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "proposta_scheda_id": {
+          "name": "proposta_scheda_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "proposta_area_id": {
+          "name": "proposta_area_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "proposta_titolo": {
+          "name": "proposta_titolo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "proposta_scadenza": {
+          "name": "proposta_scadenza",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "proposta_pianificata": {
+          "name": "proposta_pianificata",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "riferimento": {
+          "name": "riferimento",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "casella": {
+          "name": "casella",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "stato": {
+          "name": "stato",
+          "type": "stato_voce",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'da_smistare'"
+        },
+        "attivita_id": {
+          "name": "attivita_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "rientro_tipo": {
+          "name": "rientro_tipo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "rientro_id": {
+          "name": "rientro_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "dispositivo": {
+          "name": "dispositivo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "riunione_id": {
+          "name": "riunione_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "motivo": {
+          "name": "motivo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "creata_at": {
+          "name": "creata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "aggiornata_at": {
+          "name": "aggiornata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "inbox_voci_messaggio": {
+          "name": "inbox_voci_messaggio",
+          "columns": [
+            {
+              "expression": "fonte",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "message_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "inbox_voci_contesto_stato": {
+          "name": "inbox_voci_contesto_stato",
+          "columns": [
+            {
+              "expression": "contesto",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "stato",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "inbox_voci_thread": {
+          "name": "inbox_voci_thread",
+          "columns": [
+            {
+              "expression": "thread_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "inbox_voci_proposta_scheda_id_schede_id_fk": {
+          "name": "inbox_voci_proposta_scheda_id_schede_id_fk",
+          "tableFrom": "inbox_voci",
+          "tableTo": "schede",
+          "columnsFrom": [
+            "proposta_scheda_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "inbox_voci_proposta_area_id_aree_id_fk": {
+          "name": "inbox_voci_proposta_area_id_aree_id_fk",
+          "tableFrom": "inbox_voci",
+          "tableTo": "aree",
+          "columnsFrom": [
+            "proposta_area_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "inbox_voci_attivita_id_attivita_id_fk": {
+          "name": "inbox_voci_attivita_id_attivita_id_fk",
+          "tableFrom": "inbox_voci",
+          "tableTo": "attivita",
+          "columnsFrom": [
+            "attivita_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "inbox_voci_riunione_id_riunioni_id_fk": {
+          "name": "inbox_voci_riunione_id_riunioni_id_fk",
+          "tableFrom": "inbox_voci",
+          "tableTo": "riunioni",
+          "columnsFrom": [
+            "riunione_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.lezioni": {
+      "name": "lezioni",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "scheda_id": {
+          "name": "scheda_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "corso_id": {
+          "name": "corso_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "corso": {
+          "name": "corso",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "avviata_at": {
+          "name": "avviata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "controllo_at": {
+          "name": "controllo_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "finita_at": {
+          "name": "finita_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "creata_at": {
+          "name": "creata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "aggiornata_at": {
+          "name": "aggiornata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "lezioni_scheda": {
+          "name": "lezioni_scheda",
+          "columns": [
+            {
+              "expression": "scheda_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "avviata_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "lezioni_scheda_id_schede_id_fk": {
+          "name": "lezioni_scheda_id_schede_id_fk",
+          "tableFrom": "lezioni",
+          "tableTo": "schede",
+          "columnsFrom": [
+            "scheda_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "lezioni_corso_id_attivita_id_fk": {
+          "name": "lezioni_corso_id_attivita_id_fk",
+          "tableFrom": "lezioni",
+          "tableTo": "attivita",
+          "columnsFrom": [
+            "corso_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.modelli_scheda": {
+      "name": "modelli_scheda",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "contesto": {
+          "name": "contesto",
+          "type": "contesto",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "titolo_modello": {
+          "name": "titolo_modello",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "modalita": {
+          "name": "modalita",
+          "type": "modalita_scheda",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'sequenziale'"
+        },
+        "passi": {
+          "name": "passi",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'[]'::jsonb"
+        },
+        "creata_at": {
+          "name": "creata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "aggiornata_at": {
+          "name": "aggiornata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.notifiche_inviate": {
+      "name": "notifiche_inviate",
+      "schema": "",
+      "columns": {
+        "chiave": {
+          "name": "chiave",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tipo": {
+          "name": "tipo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "inviata_at": {
+          "name": "inviata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.persone": {
+      "name": "persone",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "text[]",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::text[]"
+        },
+        "nome_breve": {
+          "name": "nome_breve",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "esterno": {
+          "name": "esterno",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "creata_at": {
+          "name": "creata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "aggiornata_at": {
+          "name": "aggiornata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "persone_nome": {
+          "name": "persone_nome",
+          "columns": [
+            {
+              "expression": "lower(\"nome\")",
+              "asc": true,
+              "isExpression": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.progetti": {
+      "name": "progetti",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "contesto": {
+          "name": "contesto",
+          "type": "contesto",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "area_id": {
+          "name": "area_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ordine": {
+          "name": "ordine",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "stato": {
+          "name": "stato",
+          "type": "stato_progetto",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'attivo'"
+        },
+        "chiuso_at": {
+          "name": "chiuso_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cartella_id": {
+          "name": "cartella_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "scadenza": {
+          "name": "scadenza",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "creata_at": {
+          "name": "creata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "aggiornata_at": {
+          "name": "aggiornata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "progetti_area_nome": {
+          "name": "progetti_area_nome",
+          "columns": [
+            {
+              "expression": "area_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "lower(\"nome\")",
+              "asc": true,
+              "isExpression": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "progetti_contesto": {
+          "name": "progetti_contesto",
+          "columns": [
+            {
+              "expression": "contesto",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "progetti_area_id_aree_id_fk": {
+          "name": "progetti_area_id_aree_id_fk",
+          "tableFrom": "progetti",
+          "tableTo": "aree",
+          "columnsFrom": [
+            "area_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "progetti_cartella_id_cartelle_id_fk": {
+          "name": "progetti_cartella_id_cartelle_id_fk",
+          "tableFrom": "progetti",
+          "tableTo": "cartelle",
+          "columnsFrom": [
+            "cartella_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.push_iscrizioni": {
+      "name": "push_iscrizioni",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "endpoint": {
+          "name": "endpoint",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "p256dh": {
+          "name": "p256dh",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "auth": {
+          "name": "auth",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "dispositivo": {
+          "name": "dispositivo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "creata_at": {
+          "name": "creata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "aggiornata_at": {
+          "name": "aggiornata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "push_iscrizioni_endpoint": {
+          "name": "push_iscrizioni_endpoint",
+          "columns": [
+            {
+              "expression": "endpoint",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.ricorrenze": {
+      "name": "ricorrenze",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "contesto": {
+          "name": "contesto",
+          "type": "contesto",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "area_id": {
+          "name": "area_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "progetto_id": {
+          "name": "progetto_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "titolo": {
+          "name": "titolo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "regola": {
+          "name": "regola",
+          "type": "regola_ricorrenza",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "giorni_settimana": {
+          "name": "giorni_settimana",
+          "type": "smallint[]",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "giorno_mese": {
+          "name": "giorno_mese",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "intervallo_giorni": {
+          "name": "intervallo_giorni",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "prossima_il": {
+          "name": "prossima_il",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ultima_fatta_il": {
+          "name": "ultima_fatta_il",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "attiva": {
+          "name": "attiva",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "creata_at": {
+          "name": "creata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "aggiornata_at": {
+          "name": "aggiornata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "ricorrenze_contesto": {
+          "name": "ricorrenze_contesto",
+          "columns": [
+            {
+              "expression": "contesto",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "attiva",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "ricorrenze_area_id_aree_id_fk": {
+          "name": "ricorrenze_area_id_aree_id_fk",
+          "tableFrom": "ricorrenze",
+          "tableTo": "aree",
+          "columnsFrom": [
+            "area_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "ricorrenze_progetto_id_progetti_id_fk": {
+          "name": "ricorrenze_progetto_id_progetti_id_fk",
+          "tableFrom": "ricorrenze",
+          "tableTo": "progetti",
+          "columnsFrom": [
+            "progetto_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.riunioni": {
+      "name": "riunioni",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "contesto": {
+          "name": "contesto",
+          "type": "contesto",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "chiave": {
+          "name": "chiave",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "titolo": {
+          "name": "titolo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "data": {
+          "name": "data",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ora": {
+          "name": "ora",
+          "type": "time",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "durata_min": {
+          "name": "durata_min",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "area_id": {
+          "name": "area_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cartella_id": {
+          "name": "cartella_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "progetto_id": {
+          "name": "progetto_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "scheda_id": {
+          "name": "scheda_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "serie_id": {
+          "name": "serie_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "fonte": {
+          "name": "fonte",
+          "type": "fonte_riunione",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "resoconto": {
+          "name": "resoconto",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "''"
+        },
+        "minuta": {
+          "name": "minuta",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "minuta_modificata": {
+          "name": "minuta_modificata",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "minuta_inviata_il": {
+          "name": "minuta_inviata_il",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "riferimento": {
+          "name": "riferimento",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "aperta_at": {
+          "name": "aperta_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "testo_ricerca": {
+          "name": "testo_ricerca",
+          "type": "tsvector",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "creata_at": {
+          "name": "creata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "aggiornata_at": {
+          "name": "aggiornata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "riunioni_chiave": {
+          "name": "riunioni_chiave",
+          "columns": [
+            {
+              "expression": "chiave",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "riunioni_contesto_data": {
+          "name": "riunioni_contesto_data",
+          "columns": [
+            {
+              "expression": "contesto",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "data",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "riunioni_ricerca": {
+          "name": "riunioni_ricerca",
+          "columns": [
+            {
+              "expression": "testo_ricerca",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "gin",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "riunioni_area_id_aree_id_fk": {
+          "name": "riunioni_area_id_aree_id_fk",
+          "tableFrom": "riunioni",
+          "tableTo": "aree",
+          "columnsFrom": [
+            "area_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "riunioni_cartella_id_cartelle_id_fk": {
+          "name": "riunioni_cartella_id_cartelle_id_fk",
+          "tableFrom": "riunioni",
+          "tableTo": "cartelle",
+          "columnsFrom": [
+            "cartella_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "riunioni_progetto_id_progetti_id_fk": {
+          "name": "riunioni_progetto_id_progetti_id_fk",
+          "tableFrom": "riunioni",
+          "tableTo": "progetti",
+          "columnsFrom": [
+            "progetto_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "riunioni_scheda_id_schede_id_fk": {
+          "name": "riunioni_scheda_id_schede_id_fk",
+          "tableFrom": "riunioni",
+          "tableTo": "schede",
+          "columnsFrom": [
+            "scheda_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "riunioni_serie_id_serie_riunioni_id_fk": {
+          "name": "riunioni_serie_id_serie_riunioni_id_fk",
+          "tableFrom": "riunioni",
+          "tableTo": "serie_riunioni",
+          "columnsFrom": [
+            "serie_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.riunioni_persone": {
+      "name": "riunioni_persone",
+      "schema": "",
+      "columns": {
+        "riunione_id": {
+          "name": "riunione_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "persona_id": {
+          "name": "persona_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ordine": {
+          "name": "ordine",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        }
+      },
+      "indexes": {
+        "riunioni_persone_persona": {
+          "name": "riunioni_persone_persona",
+          "columns": [
+            {
+              "expression": "persona_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "riunioni_persone_riunione_id_riunioni_id_fk": {
+          "name": "riunioni_persone_riunione_id_riunioni_id_fk",
+          "tableFrom": "riunioni_persone",
+          "tableTo": "riunioni",
+          "columnsFrom": [
+            "riunione_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "riunioni_persone_persona_id_persone_id_fk": {
+          "name": "riunioni_persone_persona_id_persone_id_fk",
+          "tableFrom": "riunioni_persone",
+          "tableTo": "persone",
+          "columnsFrom": [
+            "persona_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "riunioni_persone_riunione_id_persona_id_pk": {
+          "name": "riunioni_persone_riunione_id_persona_id_pk",
+          "columns": [
+            "riunione_id",
+            "persona_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.schede": {
+      "name": "schede",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "contesto": {
+          "name": "contesto",
+          "type": "contesto",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "area_id": {
+          "name": "area_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "progetto_id": {
+          "name": "progetto_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "titolo": {
+          "name": "titolo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "colore": {
+          "name": "colore",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "stato": {
+          "name": "stato",
+          "type": "stato_scheda",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'attiva'"
+        },
+        "modalita": {
+          "name": "modalita",
+          "type": "modalita_scheda",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'sequenziale'"
+        },
+        "tipo": {
+          "name": "tipo",
+          "type": "tipo_scheda",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'normale'"
+        },
+        "scadenza": {
+          "name": "scadenza",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "riguarda_il": {
+          "name": "riguarda_il",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ripresa_testo": {
+          "name": "ripresa_testo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ripresa_autore": {
+          "name": "ripresa_autore",
+          "type": "autore_ripresa",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ripresa_at": {
+          "name": "ripresa_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "toccata_at": {
+          "name": "toccata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "chiusa_at": {
+          "name": "chiusa_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "creata_at": {
+          "name": "creata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "aggiornata_at": {
+          "name": "aggiornata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "schede_contesto_stato": {
+          "name": "schede_contesto_stato",
+          "columns": [
+            {
+              "expression": "contesto",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "stato",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "schede_area_id_aree_id_fk": {
+          "name": "schede_area_id_aree_id_fk",
+          "tableFrom": "schede",
+          "tableTo": "aree",
+          "columnsFrom": [
+            "area_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "schede_progetto_id_progetti_id_fk": {
+          "name": "schede_progetto_id_progetti_id_fk",
+          "tableFrom": "schede",
+          "tableTo": "progetti",
+          "columnsFrom": [
+            "progetto_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.serie_riunioni": {
+      "name": "serie_riunioni",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "contesto": {
+          "name": "contesto",
+          "type": "contesto",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "area_id": {
+          "name": "area_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cartella_id": {
+          "name": "cartella_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "progetto_id": {
+          "name": "progetto_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "creata_at": {
+          "name": "creata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "aggiornata_at": {
+          "name": "aggiornata_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "serie_riunioni_nome": {
+          "name": "serie_riunioni_nome",
+          "columns": [
+            {
+              "expression": "contesto",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "lower(\"nome\")",
+              "asc": true,
+              "isExpression": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "serie_riunioni_area_id_aree_id_fk": {
+          "name": "serie_riunioni_area_id_aree_id_fk",
+          "tableFrom": "serie_riunioni",
+          "tableTo": "aree",
+          "columnsFrom": [
+            "area_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "serie_riunioni_cartella_id_cartelle_id_fk": {
+          "name": "serie_riunioni_cartella_id_cartelle_id_fk",
+          "tableFrom": "serie_riunioni",
+          "tableTo": "cartelle",
+          "columnsFrom": [
+            "cartella_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "serie_riunioni_progetto_id_progetti_id_fk": {
+          "name": "serie_riunioni_progetto_id_progetti_id_fk",
+          "tableFrom": "serie_riunioni",
+          "tableTo": "progetti",
+          "columnsFrom": [
+            "progetto_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.sincronie_calendario": {
+      "name": "sincronie_calendario",
+      "schema": "",
+      "columns": {
+        "fonte": {
+          "name": "fonte",
+          "type": "fonte_calendario",
+          "typeSchema": "public",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "generato": {
+          "name": "generato",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ricevuto": {
+          "name": "ricevuto",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "dal": {
+          "name": "dal",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "al": {
+          "name": "al",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {
+    "public.autore_ripresa": {
+      "name": "autore_ripresa",
+      "schema": "public",
+      "values": [
+        "tu",
+        "claude"
+      ]
+    },
+    "public.canale_delega": {
+      "name": "canale_delega",
+      "schema": "public",
+      "values": [
+        "mail",
+        "teams",
+        "voce",
+        "altro"
+      ]
+    },
+    "public.contesto": {
+      "name": "contesto",
+      "schema": "public",
+      "values": [
+        "lavoro",
+        "personale"
+      ]
+    },
+    "public.fonte_calendario": {
+      "name": "fonte_calendario",
+      "schema": "public",
+      "values": [
+        "outlook"
+      ]
+    },
+    "public.fonte_posta": {
+      "name": "fonte_posta",
+      "schema": "public",
+      "values": [
+        "outlook",
+        "gmail"
+      ]
+    },
+    "public.fonte_riunione": {
+      "name": "fonte_riunione",
+      "schema": "public",
+      "values": [
+        "dixit",
+        "nota_vocale",
+        "importata",
+        "teams"
+      ]
+    },
+    "public.fonte_voce": {
+      "name": "fonte_voce",
+      "schema": "public",
+      "values": [
+        "outlook",
+        "gmail",
+        "appunto",
+        "riguarda",
+        "claude"
+      ]
+    },
+    "public.modalita_scheda": {
+      "name": "modalita_scheda",
+      "schema": "public",
+      "values": [
+        "sequenziale",
+        "parallela"
+      ]
+    },
+    "public.origine_attivita": {
+      "name": "origine_attivita",
+      "schema": "public",
+      "values": [
+        "manuale",
+        "outlook",
+        "gmail",
+        "appunto",
+        "claude",
+        "ricorrenza"
+      ]
+    },
+    "public.regola_ricorrenza": {
+      "name": "regola_ricorrenza",
+      "schema": "public",
+      "values": [
+        "fissa",
+        "dal_completamento"
+      ]
+    },
+    "public.stato_attivita": {
+      "name": "stato_attivita",
+      "schema": "public",
+      "values": [
+        "aperta",
+        "fatta",
+        "un_giorno",
+        "scartata"
+      ]
+    },
+    "public.stato_impegno": {
+      "name": "stato_impegno",
+      "schema": "public",
+      "values": [
+        "occupato",
+        "provvisorio",
+        "fuori_sede",
+        "altrove",
+        "libero"
+      ]
+    },
+    "public.stato_progetto": {
+      "name": "stato_progetto",
+      "schema": "public",
+      "values": [
+        "attivo",
+        "chiuso"
+      ]
+    },
+    "public.stato_scheda": {
+      "name": "stato_scheda",
+      "schema": "public",
+      "values": [
+        "in_corso",
+        "attiva",
+        "un_giorno",
+        "chiusa"
+      ]
+    },
+    "public.stato_voce": {
+      "name": "stato_voce",
+      "schema": "public",
+      "values": [
+        "da_smistare",
+        "smistata",
+        "scartata"
+      ]
+    },
+    "public.tipo_attesa": {
+      "name": "tipo_attesa",
+      "schema": "public",
+      "values": [
+        "delega",
+        "risposta"
+      ]
+    },
+    "public.tipo_posta": {
+      "name": "tipo_posta",
+      "schema": "public",
+      "values": [
+        "da_fare",
+        "da_rispondere"
+      ]
+    },
+    "public.tipo_scheda": {
+      "name": "tipo_scheda",
+      "schema": "public",
+      "values": [
+        "normale",
+        "corso"
+      ]
+    }
+  },
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

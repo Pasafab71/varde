@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- viewport-fit=cover: sull'iPhone la pagina arriva fino al bordo, e la barra in basso lascia
+         libero l'indicatore Home con env(safe-area-inset-bottom). -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Varde</title>
+    <meta name="description" content="Le cose da fare, di lavoro e personali" />
+
+    <!-- PWA. Il manifest va chiesto CON le credenziali: davanti c'è Cloudflare Access, e senza il
+         cookie di sessione il browser riceverebbe la pagina di login al posto del manifest. -->
+    <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icone/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/icone/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Varde" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+    <!-- Il tema prima del primo disegno, così in scuro non c'è il lampo bianco. Poi lo segue ui/tema.ts. -->
+    <script>
+      document.documentElement.dataset.tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'scuro' : 'chiaro';
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

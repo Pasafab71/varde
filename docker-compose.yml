@@ -1,0 +1,26 @@
+# PostgreSQL per lo sviluppo locale.
+# Avvio:  docker compose up -d
+# Stop:   docker compose down        (i dati restano nel volume)
+# Reset:  docker compose down -v     (cancella anche i dati)
+#
+# Porta 5433 e non 5432: così gira insieme al Postgres di Fjorden (../Gantt-planner).
+services:
+  db:
+    image: postgres:16
+    container_name: varde-postgres
+    environment:
+      POSTGRES_DB: varde
+      POSTGRES_USER: varde
+      POSTGRES_PASSWORD: varde
+    ports:
+      - '5433:5432'
+    volumes:
+      - varde-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U varde -d varde']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  varde-pgdata:

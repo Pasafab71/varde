@@ -1,0 +1,26 @@
+{
+  "name": "varde",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Varde: le cose da fare, di lavoro e personali. Monorepo con dominio, API e web app",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace apps/web",
+    "dev:api": "npm run dev --workspace apps/api",
+    "build": "npm run build --workspace apps/web",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "versione": "npm version patch --no-git-tag-version --workspace apps/web",
+    "contrasto": "node scripts/verifica-contrasto.mjs",
+    "gesti": "node scripts/verifica-gesti.mjs",
+    "icone": "node scripts/genera-icone.mjs",
+    "manifest": "npx --yes office-addin-manifest@3.0.1 validate apps/web/public/outlook/manifest.xml"
+  }
+}

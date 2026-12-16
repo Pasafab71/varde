@@ -1,0 +1,12 @@
+# Escludi dai contesti di build Docker
+node_modules
+**/node_modules
+dist
+**/dist
+*.tsbuildinfo
+.git
+.env
+**/.env
+!**/.env.example
+.DS_Store
+docs/bozza-interfaccia

@@ -1,0 +1,7 @@
+# A capo sempre LF nel repo e nelle copie di lavoro, anche su Windows: gli script per bash e i file
+# copiati nei container Linux non funzionano con CRLF, e alcuni test leggono i file come testo.
+* text=auto eol=lf
+
+*.png binary
+*.ico binary
+*.woff2 binary

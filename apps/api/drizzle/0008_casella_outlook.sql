@@ -1,0 +1,1 @@
+ALTER TABLE "inbox_voci" ADD COLUMN "casella" text;

@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Varde · Progetti e Riunioni · bozza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#e9ecf0;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+.switch{position:sticky;top:0;z-index:10;display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:10px 16px;background:#131a24;color:#fff;font-size:12px}
+.switch b{margin-right:8px;font-weight:700}
+.switch button{border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font:600 12px 'Plus Jakarta Sans';padding:6px 11px;border-radius:999px;cursor:pointer}
+.switch button.on{background:#0c857a;border-color:#0c857a}
+.switch .nota{margin-left:auto;color:rgba(255,255,255,.6);font-weight:500}
+.app{display:flex;min-height:900px;font-size:13px;color:#131a24;background:#f6f7f9;font-variant-numeric:tabular-nums}
+.side{flex:0 0 260px;background:#0b1f1d;color:rgba(255,255,255,.88);padding:16px 10px;display:flex;flex-direction:column;gap:14px}
+.brand{font-size:16px;font-weight:800;color:#ecf1f4;padding:0 8px;display:flex;align-items:center;gap:8px}
+.brand i{width:22px;height:22px;border-radius:6px;background:#0c857a;display:inline-block}
+.seg{display:flex;background:rgba(255,255,255,.08);border-radius:8px;padding:2px;gap:2px}
+.seg span{flex:1;text-align:center;color:rgba(255,255,255,.72);font:600 12px 'Plus Jakarta Sans';padding:7px 0;border-radius:6px}
+.seg span.on{background:#0c857a;color:#fff}
+.nav{display:flex;flex-direction:column;gap:1px}
+.nav a{display:flex;justify-content:space-between;align-items:center;color:rgba(255,255,255,.86);text-decoration:none;padding:7px 10px;border-radius:6px;font-size:13px}
+.nav a.on{background:rgba(255,255,255,.12);color:#fff;font-weight:600}
+.nav a span.n{font-size:11px;color:rgba(255,255,255,.62)}
+.nav a.nuovo{box-shadow:inset 0 0 0 1px rgba(94,234,212,.55)}
+.nav a .tag{font-size:10px;font-weight:700;color:#5eead4;letter-spacing:.04em}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.62);padding:0 10px}
+.tree{display:flex;flex-direction:column;gap:1px}
+.ar{display:flex;align-items:center;gap:6px;padding:6px 10px;color:rgba(255,255,255,.9);font-weight:600;font-size:13px;border-radius:6px}
+.ar .fr,.pr .fr{width:12px;color:rgba(255,255,255,.55);font-size:10px}
+.pr{display:flex;align-items:center;gap:6px;padding:5px 10px 5px 24px;color:rgba(255,255,255,.88);font-size:13px;border-radius:6px}
+.pr .ic{width:14px;height:11px;border:1.5px solid rgba(255,255,255,.55);border-radius:2px;display:inline-block}
+.pr.on{background:rgba(255,255,255,.12)}
+.pr.nuovo{box-shadow:inset 0 0 0 1px rgba(94,234,212,.55)}
+.sch{display:flex;align-items:center;gap:8px;padding:5px 10px 5px 26px;border-radius:6px;color:rgba(255,255,255,.88);font-size:13px}
+.sch.in{padding-left:46px}
+.sch.forte .t{font-weight:700}
+.sch.on{background:rgba(255,255,255,.12)}
+.sch .dot{width:10px;height:10px;border-radius:3px;flex:0 0 10px}
+.sch .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sch .p{font-size:11px;color:rgba(255,255,255,.62)}
+.ver{margin-top:auto;font-size:11px;color:rgba(255,255,255,.5);padding:0 10px}
+.main{flex:1;min-width:0;padding:20px 28px 40px;display:flex;flex-direction:column;gap:18px;position:relative}
+.crumb{font-size:12px;color:#5f6974}
+.crumb a{color:#0f766e;text-decoration:none;font-weight:600}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.head h1{margin:0;font-size:24px;font-weight:700}
+.sub{font-size:12px;color:#5f6974}
+.cmds{display:flex;gap:6px;flex-wrap:wrap}
+.btn{border:1px solid #e8ebef;background:#fff;color:#131a24;font:500 12px 'Plus Jakarta Sans';padding:6px 11px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.btn.pri{background:#0c857a;border-color:#0c857a;color:#fff;font-weight:600}
+.btn.ghost{background:transparent}
+.btn.danger{color:#8f2018}
+.sec{background:#fff;border:1px solid #e8ebef;border-radius:12px;overflow:hidden}
+.sech{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;border-bottom:1px solid #e8ebef;background:#fafbfc}
+.sech h2{margin:0;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5f6974}
+.sech .c{font-size:11px;color:#5f6974}
+.sech a{font-size:12px;color:#0f766e;font-weight:600;text-decoration:none}
+.row{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid #f0f2f5}
+.row:last-child{border-bottom:0}
+.row:hover{background:#eceff4}
+.row input[type=checkbox]{width:18px;height:18px;accent-color:#0c857a;flex:0 0 18px;margin:0}
+.row .body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.row .tt{font-size:13px;font-weight:500}
+.row .tt.done{text-decoration:line-through;color:#5f6974}
+.meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:11px;color:#5f6974}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#131a24;padding:1px 7px 1px 5px;border-radius:6px;background:#f0f2f5;white-space:nowrap}
+.chip i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.chip.pj i{border:1.5px solid #5f6974;background:transparent;width:10px;height:8px}
+.chip.se{background:#eef2ff;color:#3730a3}
+.b{display:inline-flex;align-items:center;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.b.rosso{background:#fdecea;color:#8f2018}
+.b.avv{background:rgba(245,158,11,.16);color:#8a3f06}
+.b.ok{background:#dcfce7;color:#14532d}
+.b.info{background:rgba(71,85,105,.1);color:#334155}
+.b.acc{background:#d8f3ee;color:#0f766e}
+.b.nuova{background:#0c857a;color:#fff}
+.b.viola{background:#f3e8ff;color:#6b21a8}
+.bar{height:6px;border-radius:999px;background:#eceff4;overflow:hidden;width:90px}
+.bar i{display:block;height:100%;background:#0c857a}
+.prog{font-size:11px;color:#5f6974;display:flex;gap:6px;align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.card{background:#fff;border:1px solid #e8ebef;border-radius:12px;padding:10px 12px 10px 14px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}
+.card .lb{position:absolute;left:0;top:0;bottom:0;width:4px}
+.card .nm{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:13px}
+.card .nx{font-size:12px}
+.card .nx b{font-weight:600}
+.filt{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search{flex:1 1 260px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e8ebef;border-radius:8px;padding:7px 12px;color:#5f6974;font-size:13px}
+.sel{background:#fff;border:1px solid #e8ebef;border-radius:8px;padding:7px 10px;font-size:12px;color:#131a24}
+.sel span{color:#5f6974}
+.mese{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5f6974;padding:10px 14px 6px;background:#f6f7f9;border-bottom:1px solid #e8ebef}
+.rr{display:grid;grid-template-columns:92px 1fr auto;gap:14px;align-items:center;padding:10px 14px;border-bottom:1px solid #f0f2f5}
+.rr:hover{background:#eceff4}
+.rr .dt{font-size:12px;color:#5f6974;line-height:1.35}
+.rr .dt b{display:block;color:#131a24;font-size:13px;font-weight:600}
+.rr .tt{font-size:13px;font-weight:600;display:flex;gap:8px;align-items:center}
+.rr .dx{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.ppl{font-size:11px;color:#5f6974}
+.serie{display:flex;align-items:center;gap:8px;font-size:12px}
+.serie a{color:#0f766e;font-weight:600;text-decoration:none}
+.serie .nome{background:#eef2ff;color:#3730a3;border-radius:6px;padding:2px 8px;font-weight:600}
+.tabs{display:flex;gap:2px;border-bottom:1px solid #e8ebef}
+.tabs button{border:0;background:transparent;font:600 13px 'Plus Jakarta Sans';padding:9px 14px;color:#5f6974;border-bottom:2px solid transparent;cursor:pointer;margin-bottom:-1px}
+.tabs button.on{color:#131a24;border-bottom-color:#0c857a}
+.doc{max-width:760px;font-size:14px;line-height:1.6;color:#131a24}
+.doc h2{font-size:16px;margin:22px 0 6px}
+.doc h3{font-size:14px;margin:16px 0 4px}
+.doc p{margin:0 0 10px}
+.doc ul,.doc ol{margin:0 0 10px;padding-left:22px}
+.doc blockquote{margin:0 0 10px;padding:8px 14px;border-left:3px solid #0c857a;background:#f6f7f9;border-radius:0 8px 8px 0}
+.doc table{border-collapse:collapse;font-size:13px;margin:0 0 12px}
+.doc td,.doc th{border:1px solid #e8ebef;padding:6px 10px;text-align:left}
+.doc th{background:#fafbfc}
+.paper{background:#fff;border:1px solid #e8ebef;border-radius:12px;padding:20px 26px}
+.mbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.toast{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#14532d;background:#dcfce7;border-radius:8px;padding:5px 10px}
+.two{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.two .l{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.two .r{flex:0 0 340px;display:flex;flex-direction:column;gap:14px}
+.grp{border:1px solid #b7e4dc;border-radius:12px;background:#fff;overflow:hidden}
+.grph{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:#effaf7;border-bottom:1px solid #b7e4dc}
+.grph .t{display:flex;flex-direction:column;gap:3px}
+.grph .k{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#0f766e}
+.grph .n{font-size:14px;font-weight:700}
+.voce{padding:12px 14px;border-bottom:1px solid #f0f2f5;display:flex;flex-direction:column;gap:7px}
+.voce:last-child{border-bottom:0}
+.voce .src{display:flex;gap:8px;align-items:center;font-size:11px;color:#5f6974}
+.voce .da{font-size:12px}
+.voce .da b{font-weight:600}
+.quote{border-radius:8px;background:#f6f7f9;padding:8px 12px;font-size:13px;line-height:1.5}
+.prop{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px}
+.prop b{font-weight:600}
+.vcmd{display:flex;gap:6px;flex-wrap:wrap}
+.motivo{font-size:11px;color:#5f6974;font-style:italic}
+.nb{background:#fffbe6;border:1px solid #f5d77a;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.45;color:#5c4a06}
+.nb b{display:block;margin-bottom:3px}
+.field{display:flex;flex-direction:column;gap:4px;font-size:12px}
+.field span{color:#5f6974;font-weight:600}
+.field .in{border:1px solid #e8ebef;border-radius:8px;padding:7px 10px;background:#fff;font-size:13px}
+.modal{width:520px;background:#fff;border-radius:14px;box-shadow:0 20px 50px rgba(15,23,42,.18);padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.modal h3{margin:0;font-size:16px}
+.frow{display:flex;gap:10px}
+.frow .field{flex:1}
+.optg{border:1px solid #e8ebef;border-radius:8px;background:#fff;font-size:13px;overflow:hidden}
+.optg .g{font-size:11px;font-weight:700;color:#5f6974;padding:6px 10px 3px;background:#fafbfc}
+.optg .o{padding:5px 10px 5px 18px}
+.optg .o.on{background:#d8f3ee}
+.na{width:720px;padding:0;gap:0}
+.nah{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid #e8ebef}
+.nab{padding:16px 22px;display:flex;flex-direction:column;gap:14px}
+.naf{display:flex;justify-content:space-between;align-items:center;padding:12px 22px;border-top:1px solid #e8ebef}
+.in.foc{border:2px solid #0c857a}
+.sel2{display:flex;justify-content:space-between;padding:4px 10px}
+.sel2 i{font-style:normal;color:#5f6974;font-size:10px}
+.sel2.aperto{border-color:#0c857a}
+.qd{display:flex;gap:8px;flex-wrap:wrap}
+.qd b{font-weight:500;font-size:13px;border:1px solid #e8ebef;border-radius:999px;padding:7px 14px;background:#fff}
+.qd b.on{background:#0c857a;border-color:#0c857a;color:#fff}
+.dd{position:relative}
+.dd .optg{position:absolute;left:0;right:0;top:100%;margin-top:4px;z-index:5;box-shadow:0 10px 24px rgba(15,23,42,.12)}
+.scr{display:none}
+.scr.on{display:block}
+</style>
+</head>
+<body>
+<div class="switch">
+  <b>Varde · bozza Progetti e Riunioni</b>
+  <button data-s="progetto" class="on">1 · Pagina del progetto</button>
+  <button data-s="riunioni">2 · Riunioni</button>
+  <button data-s="riunione">3 · Riunione</button>
+  <button data-s="inbox">4 · Inbox per riunione</button>
+  <button data-s="oggi">5 · Oggi, riunioni nuove</button>
+  <button data-s="finestre">6 · Finestre</button>
+  <span class="nota">Dati d'esempio · i riquadri gialli sono note per lo sviluppo</span>
+</div>
+
+<!-- ============ 1 PROGETTO ============ -->
+<section class="scr on" id="progetto"><div class="app">
+  <aside class="side" data-on="pg"></aside>
+  <main class="main">
+    <div class="nb"><b>Novità</b>Livello Progetto fra Area e scheda. Nella barra laterale: Alfa › Progetto Gaia › schede. Si apre da solo perché ha una scheda in corso.</div>
+    <div class="crumb"><a href="#">Alfa</a> › Progetto</div>
+    <div class="head">
+      <div><h1>Progetto Gaia</h1><div class="sub">Lavoro · 3 schede aperte</div></div>
+      <div class="cmds"><button class="btn pri">+ Nuova scheda</button><button class="btn">Rinomina…</button><button class="btn ghost">Chiudi il progetto</button></div>
+    </div>
+
+    <div class="sec">
+      <div class="sech"><h2>Schede</h2></div>
+      <div class="row"><span class="b acc">in corso</span><div class="body"><div class="tt"><b>Onboarding Cleaning</b></div><div class="meta">Prossima azione: <b style="color:#131a24;font-weight:600">Analisi dei turni di pulizia con Alfa</b> · scade 12 dic</div></div><div class="prog"><div class="bar"><i style="width:33%"></i></div>2/6</div></div>
+      <div class="row"><span class="b acc">in corso</span><div class="body"><div class="tt"><b>Dispatching automatico</b></div><div class="meta">Prossima azione: Validare le regole di assegnazione con Gianni</div></div><div class="prog"><div class="bar"><i style="width:60%"></i></div>3/5</div></div>
+      <div class="row"><span class="b info">attiva</span><div class="body"><div class="tt">Forecasting volumi</div><div class="meta">Prossima azione: Raccogliere i dati storici 2025</div></div><div class="prog"><div class="bar"><i style="width:0%"></i></div>0/4</div></div>
+    </div>
+
+    <div class="sec">
+      <div class="sech"><h2>Attività fuori dalle schede</h2></div>
+      <div class="row"><input type="checkbox"><div class="body"><div class="tt">Rispondere a Alfa sul calendario dei rilasci di gennaio</div><div class="meta"><span class="b avv">scade domani</span></div></div></div>
+    </div>
+
+    <div class="sec">
+      <div class="sech"><h2>Ricorrenti</h2></div>
+      <div class="row"><div class="body"><div class="tt">Preparare il SAL di progetto</div><div class="meta">ogni martedì · prossima mar 1 dic</div></div></div>
+    </div>
+
+    <div class="sec">
+      <div class="sech"><h2>Riunioni</h2><a href="#">Tutte le riunioni di Progetto Gaia →</a></div>
+      <div class="rr"><div class="dt"><b>Mer 25 nov</b>10:00</div><div><div class="tt">SAL Progetto Gaia</div><div class="meta"><span class="chip se">SAL Progetto Gaia</span><span class="ppl">Lorenzo, Gianni, Donata</span></div></div><div class="dx"><span class="b avv">minuta da inviare</span><span class="ppl">2 aperte</span></div></div>
+      <div class="rr"><div class="dt"><b>Mar 24 nov</b>15:30</div><div><div class="tt">Onboarding Cleaning con Alfa</div><div class="meta"><span class="chip"><i style="background:#0ea5e9"></i>Onboarding Cleaning</span><span class="ppl">Lorenzo, referente Alfa</span></div></div><div class="dx"><span class="ppl">minuta inviata il 24 nov</span></div></div>
+      <div class="rr"><div class="dt"><b>Mer 18 nov</b>10:00</div><div><div class="tt">SAL Progetto Gaia</div><div class="meta"><span class="chip se">SAL Progetto Gaia</span><span class="ppl">Lorenzo, Gianni, Donata</span></div></div><div class="dx"><span class="ppl">minuta inviata il 18 nov</span></div></div>
+    </div>
+
+    <div class="sec">
+      <div class="sech"><h2>Chiuse</h2></div>
+      <div class="row"><div class="body"><div class="tt" style="color:#5f6974">Migrazione al nuovo server di Alfa</div><div class="meta">chiusa il 6 nov</div></div></div>
+    </div>
+  </main>
+</div></section>
+
+<!-- ============ 2 RIUNIONI ============ -->
+<section class="scr" id="riunioni"><div class="app">
+  <aside class="side" data-on="riunioni"></aside>
+  <main class="main">
+    <div class="nb"><b>Novità</b>Voce «Riunioni» nella barra laterale, senza numero. Elenco dalla più recente, per mese. Ricerca nel testo di resoconti e minute.</div>
+    <div class="head"><div><h1>Riunioni</h1><div class="sub">Lavoro</div></div></div>
+    <div class="filt">
+      <div class="search">⌕ <span>Cerca nei resoconti e nelle minute…</span></div>
+      <div class="sel"><span>Area o progetto:</span> tutte</div>
+      <div class="sel"><span>Persona:</span> tutte</div>
+      <div class="sel"><span>Serie:</span> tutte</div>
+    </div>
+    <div class="sec">
+      <div class="mese">Novembre 2026</div>
+      <div class="rr"><div class="dt"><b>Gio 26 nov</b>11:00 · 40 min</div><div><div class="tt">Offerta di gruppo Avialink Servizi <span class="b nuova">nuova</span></div><div class="meta"><span class="chip"><i style="background:#f59e0b"></i>Avialink Servizi</span><span class="ppl">Lorenzo, Davide</span></div></div><div class="dx"><span class="b avv">minuta da inviare</span><span class="ppl">3 aperte</span></div></div>
+      <div class="rr"><div class="dt"><b>Mer 25 nov</b>10:00 · 55 min</div><div><div class="tt">SAL Progetto Gaia <span class="b nuova">nuova</span></div><div class="meta"><span class="chip">Alfa</span><span class="chip pj"><i></i>Progetto Gaia</span><span class="chip se">SAL Progetto Gaia</span><span class="ppl">Lorenzo, Gianni, Donata</span></div></div><div class="dx"><span class="b avv">minuta da inviare</span><span class="ppl">2 aperte</span></div></div>
+      <div class="rr"><div class="dt"><b>Mar 24 nov</b>15:30 · 30 min</div><div><div class="tt">Onboarding Cleaning con Alfa</div><div class="meta"><span class="chip">Alfa</span><span class="chip pj"><i></i>Progetto Gaia</span><span class="chip"><i style="background:#0ea5e9"></i>Onboarding Cleaning</span><span class="ppl">Lorenzo, referente Alfa</span></div></div><div class="dx"><span class="ppl">minuta inviata il 24 nov</span></div></div>
+      <div class="rr"><div class="dt"><b>Lun 23 nov</b>09:30 · 25 min</div><div><div class="tt">Riunione di area (backlog fase 3, ferie di dicembre)</div><div class="meta"><span class="chip">Team</span><span class="chip se">Riunione di area</span><span class="ppl">Donata, Lorenzo, Andrea +4</span></div></div><div class="dx"><span class="ppl">senza minuta</span></div></div>
+      <div class="rr"><div class="dt"><b>Lun 23 nov</b>16:00 · 45 min</div><div><div class="tt">SAL nimbo</div><div class="meta"><span class="chip">nimbo</span><span class="chip"><i style="background:#a855f7"></i>Migrazione DC</span><span class="ppl">Gianni, referente nimbo</span></div></div><div class="dx"><span class="ppl">minuta inviata il 23 nov</span></div></div>
+      <div class="rr"><div class="dt"><b>Mer 18 nov</b>10:00 · 50 min</div><div><div class="tt">SAL Progetto Gaia</div><div class="meta"><span class="chip">Alfa</span><span class="chip pj"><i></i>Progetto Gaia</span><span class="chip se">SAL Progetto Gaia</span><span class="ppl">Lorenzo, Gianni, Donata</span></div></div><div class="dx"><span class="ppl">minuta inviata il 18 nov</span><span class="ppl">1 aperta</span></div></div>
+      <div class="mese">Ottobre 2026</div>
+      <div class="rr"><div class="dt"><b>Ven 30 ott</b>12:00</div><div><div class="tt">Listino GAIA con l'AD</div><div class="meta"><span class="chip">Prodotto GAIA</span><span class="ppl">Giovanni Costa</span><span class="b info">importata</span></div></div><div class="dx"><span class="ppl">senza minuta</span></div></div>
+    </div>
+  </main>
+</div></section>
+
+<!-- ============ 3 RIUNIONE ============ -->
+<section class="scr" id="riunione"><div class="app">
+  <aside class="side" data-on="riunioni"></aside>
+  <main class="main">
+    <div class="nb"><b>Novità</b>Tre schede: Resoconto (per te, completo), Minuta (da mandare), Cose da fare. La serie porta alla riunione precedente e successiva.</div>
+    <div class="crumb"><a href="#">Alfa</a> › <a href="#">Progetto Gaia</a></div>
+    <div class="head">
+      <div>
+        <h1>SAL Progetto Gaia</h1>
+        <div class="sub">Mercoledì 25 novembre 2026 · 10:00 · 55 min · Dixit</div>
+      </div>
+      <div class="cmds"><button class="btn">Modifica…</button><button class="btn">Copia il percorso della trascrizione</button><button class="btn ghost danger">Elimina…</button></div>
+    </div>
+    <div class="serie"><a href="#">‹ 18 nov</a><span class="nome">SAL Progetto Gaia</span><span style="color:#a0a8b1">successiva ›</span><span class="ppl" style="margin-left:14px">Partecipanti: Lorenzo Carli, Gianni Fabbri, Donata Gatti, Fabrizio</span></div>
+
+    <div class="tabs" id="rtabs"><button data-t="res" class="on">Resoconto</button><button data-t="min">Minuta <span class="b avv" style="margin-left:4px">da inviare</span></button><button data-t="cose">Cose da fare <span class="ppl">· 2 aperte</span></button></div>
+
+    <div class="rt" id="t-res"><div class="paper doc">
+      <h2>Stato generale</h2>
+      <p>La fase 3 procede secondo il piano per Dispatching automatico; su Onboarding Cleaning l'analisi è partita con una settimana di ritardo perché i dati dei turni di Alfa sono arrivati il 23.</p>
+      <h2>Onboarding Cleaning</h2>
+      <p>Lorenzo riporta che Alfa vuole vedere una prima versione del calendario dei turni prima di Natale. Gianni ritiene possibile un prototipo per il 18 dicembre, a patto di congelare le regole di assegnazione entro il 4.</p>
+      <blockquote>«Se le regole cambiano dopo il 4 dicembre, il 18 non lo teniamo» (Gianni)</blockquote>
+      <h3>Decisioni</h3>
+      <ul><li>Le regole di assegnazione si congelano il 4 dicembre.</li><li>Il prototipo si mostra ad Alfa il 18 dicembre.</li></ul>
+      <h2>Dispatching automatico</h2>
+      <p>Test di integrazione chiusi al 70%. Donata segnala due risorse in ferie dal 21 dicembre: il rilascio va prima o dopo il 7 gennaio.</p>
+      <table><tr><th>Tema</th><th>Chi</th><th>Entro</th></tr><tr><td>Congelare le regole di assegnazione</td><td>Gianni</td><td>4 dic</td></tr><tr><td>Mandare ad Alfa la data del prototipo</td><td>Fabrizio</td><td>27 nov</td></tr><tr><td>Piano ferie e finestra di rilascio</td><td>Donata</td><td>2 dic</td></tr></table>
+    </div></div>
+
+    <div class="rt" id="t-min" style="display:none">
+      <div class="mbar"><button class="btn pri">Copia per la mail</button><span class="toast">✓ Minuta copiata</span><button class="btn">Segna come inviata</button><button class="btn ghost">Modifica</button></div>
+      <div class="paper doc">
+        <p><b>SAL Progetto Gaia · 25 novembre 2026</b><br>Partecipanti: Lorenzo Carli, Gianni Fabbri, Donata Gatti, Fabrizio Pasini</p>
+        <h3>Decisioni</h3>
+        <ol><li>Le regole di assegnazione di Onboarding Cleaning si congelano il 4 dicembre.</li><li>Il prototipo si presenta ad Alfa il 18 dicembre.</li><li>Il rilascio di Dispatching automatico si colloca dopo il 7 gennaio.</li></ol>
+        <h3>Azioni</h3>
+        <ul><li>Gianni: regole di assegnazione definitive, entro il 4 dicembre.</li><li>Fabrizio: comunicare ad Alfa la data del prototipo, entro il 27 novembre.</li><li>Donata: piano ferie e finestra di rilascio, entro il 2 dicembre.</li></ul>
+        <h3>Prossimo SAL</h3>
+        <p>Mercoledì 2 dicembre, ore 10:00.</p>
+      </div>
+    </div>
+
+    <div class="rt" id="t-cose" style="display:none;display:none">
+      <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="sec">
+        <div class="sech"><h2>Nate da questa riunione</h2></div>
+        <div class="row"><input type="checkbox"><div class="body"><div class="tt">Comunicare ad Alfa la data del prototipo</div><div class="meta"><span class="chip"><i style="background:#0ea5e9"></i>Onboarding Cleaning</span><span class="b avv">scade oggi</span></div></div></div>
+        <div class="row"><input type="checkbox"><div class="body"><div class="tt">Regole di assegnazione definitive</div><div class="meta"><span class="chip"><i style="background:#0ea5e9"></i>Onboarding Cleaning</span><span class="b viola">delegata a Gianni · sollecito 4 dic</span></div></div></div>
+        <div class="row"><input type="checkbox" checked><div class="body"><div class="tt done">Chiedere a Donata il piano ferie</div><div class="meta"><span class="chip"><i style="background:#14b8a6"></i>Dispatching automatico</span><span>fatta ieri</span></div></div></div>
+      </div>
+      <div class="sec">
+        <div class="sech"><h2>Ancora da smistare</h2><a href="#">Vai all'Inbox →</a></div>
+        <div class="row"><div class="body"><div class="tt">Valutare se anticipare i test di carico</div><div class="meta">proposta: Dispatching automatico</div></div></div>
+      </div>
+      <div class="sec">
+        <div class="sech"><h2>Ancora aperte dalla precedente · 18 nov</h2></div>
+        <div class="row"><input type="checkbox"><div class="body"><div class="tt">Mandare ad Alfa il piano dei test di integrazione</div><div class="meta"><span class="chip"><i style="background:#14b8a6"></i>Dispatching automatico</span><span class="b rosso">scaduta il 23 nov</span><span>rinviata 3 volte</span></div></div></div>
+      </div>
+      </div>
+    </div>
+  </main>
+</div></section>
+
+<!-- ============ 4 INBOX ============ -->
+<section class="scr" id="inbox"><div class="app">
+  <aside class="side" data-on="inbox"></aside>
+  <main class="main">
+    <div class="nb"><b>Novità</b>Le voci nate dalla stessa riunione stanno insieme sotto «Dalla riunione», con il resoconto a un clic. Le voci del giro della posta portano il motivo. Per il resto la voce è quella di oggi (appunto veloce in cima compreso, qui omesso).</div>
+    <div class="head"><div><h1>Inbox</h1><div class="sub">4 da smistare · ultimo giro della posta alle 15:02</div></div></div>
+
+    <div class="grp">
+      <div class="grph">
+        <div class="t"><span class="k">Dalla riunione</span><span class="n">SAL Progetto Gaia · mer 25 nov</span><div class="meta"><span class="chip">Alfa</span><span class="chip pj"><i></i>Progetto Gaia</span></div></div>
+        <button class="btn">Apri il resoconto</button>
+      </div>
+      <div class="voce">
+        <div class="src"><span class="b info">Claude</span><span>da fare</span><span>· oggi 11:12</span></div>
+        <div class="da"><b>Da:</b> Gianni Fabbri</div>
+        <div class="quote">«Fabrizio, la data del prototipo ad Alfa la comunichi tu? Se diciamo il 18 dobbiamo chiudere le regole il 4.»</div>
+        <div class="prop">Proposta: <span class="chip"><i style="background:#0ea5e9"></i>Onboarding Cleaning</span> <b>Comunicare ad Alfa la data del prototipo</b> · scadenza 27 nov</div>
+        <div class="vcmd"><button class="btn pri">Crea l'attività</button><button class="btn">Altra scheda…</button><button class="btn">Senza scheda</button><button class="btn">Un giorno</button><button class="btn ghost">Scarta</button></div>
+      </div>
+      <div class="voce">
+        <div class="src"><span class="b info">Claude</span><span>da fare</span><span>· oggi 11:12</span></div>
+        <div class="da"><b>Da:</b> Donata Gatti</div>
+        <div class="quote">«Valutiamo se anticipare i test di carico prima delle ferie, altrimenti slitta tutto a fine gennaio.»</div>
+        <div class="prop">Proposta: <span class="chip"><i style="background:#14b8a6"></i>Dispatching automatico</span> <b>Valutare se anticipare i test di carico</b></div>
+        <div class="vcmd"><button class="btn pri">Crea l'attività</button><button class="btn">Altra scheda…</button><button class="btn">Senza scheda</button><button class="btn">Un giorno</button><button class="btn ghost">Scarta</button></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="voce">
+        <div class="src"><span class="b info">Outlook</span><span>da rispondere</span><span>· ieri 18:42</span><span class="motivo">Ti chiede una risposta da due giorni lavorativi</span></div>
+        <div class="da"><b>Da:</b> Giovanni Costa &lt;g.costa@nordlab.example&gt; · <b>Oggetto:</b> Listino GAIA</div>
+        <div class="quote">«Fabrizio, mi mandi entro venerdì la versione del listino con le fasce per sede?»</div>
+        <div class="prop">Proposta: <span class="chip">Prodotto GAIA</span> <b>Mandare a Costa il listino con le fasce per sede</b> · scadenza ven 27 nov</div>
+        <div class="vcmd"><button class="btn pri">Crea l'attività</button><button class="btn">Altra scheda…</button><button class="btn">Senza scheda</button><button class="btn">Un giorno</button><button class="btn ghost">Scarta</button></div>
+      </div>
+    </div>
+  </main>
+</div></section>
+
+<!-- ============ 5 OGGI ============ -->
+<section class="scr" id="oggi"><div class="app">
+  <aside class="side" data-on="oggi"></aside>
+  <main class="main">
+    <div class="nb"><b>Novità</b>Riquadro «Riunioni nuove» in cima al pannello di Oggi: le riunioni arrivate e non ancora aperte. Sparisce quando non ce ne sono. La colonna di sinistra qui è abbreviata: in Varde resta identica alla 0.9.0 (striscia In corso, Prima di tutto, Scaduto, Solleciti, Ricorrenti, Da fare oggi, Fatte oggi).</div>
+    <div class="head"><div><div class="sub">Venerdì 27 novembre · Lavoro</div><h1>Oggi</h1></div><div class="cmds"><div class="sel" style="padding:4px"><span style="background:#e8ebef;color:#131a24;padding:3px 10px;border-radius:6px;font-weight:600">Oggi</span> <span style="padding:3px 10px">Domani</span> <span style="padding:3px 10px">Settimana</span></div></div></div>
+    <div class="two">
+      <div class="l">
+        <div class="sec"><div class="sech"><h2>Prima di tutto</h2></div>
+          <div class="row"><span class="b acc">1</span><div class="body"><div class="tt">Comunicare ad Alfa la data del prototipo</div><div class="meta"><span class="chip"><i style="background:#0ea5e9"></i>Onboarding Cleaning</span></div></div></div>
+          <div class="row"><span class="b acc">2</span><div class="body"><div class="tt">Mandare a Costa il listino con le fasce per sede</div><div class="meta"><span class="chip">Prodotto GAIA</span><span class="b avv">scade oggi</span></div></div></div>
+        </div>
+        <div class="sec"><div class="sech"><h2>Da fare oggi</h2></div>
+          <div class="row"><input type="checkbox"><div class="body"><div class="tt">Rivedere la bozza dell'offerta di gruppo</div><div class="meta"><span class="chip"><i style="background:#f59e0b"></i>Offerta Avialink Servizi</span></div></div></div>
+          <div class="row"><input type="checkbox"><div class="body"><div class="tt">Preparare le domande per il colloquio help desk</div><div class="meta"><span class="chip"><i style="background:#64748b"></i>Ricerca help desk Alfa</span></div></div></div>
+        </div>
+      </div>
+      <div class="r">
+        <div class="sec" style="border-color:#b7e4dc">
+          <div class="sech" style="background:#effaf7"><h2 style="color:#0f766e">Riunioni nuove</h2></div>
+          <div class="row"><div class="body"><div class="tt">Offerta di gruppo Avialink Servizi</div><div class="meta">gio 26 nov · <span class="chip"><i style="background:#f59e0b"></i>Avialink Servizi</span><span class="b avv">minuta da inviare</span></div></div></div>
+          <div class="row"><div class="body"><div class="tt">SAL Progetto Gaia</div><div class="meta">mer 25 nov · <span class="chip pj"><i></i>Progetto Gaia</span><span class="b avv">minuta da inviare</span></div></div></div>
+        </div>
+        <div class="sec"><div class="sech"><h2>In attesa</h2><span class="c">5</span></div>
+          <div class="row"><div class="body"><div class="tt">Regole di assegnazione definitive</div><div class="meta">da Gianni · dal 25 nov · <span>sollecito 4 dic</span></div></div></div>
+          <div class="row"><div class="body"><div class="tt">Parere di Legal sul DPA</div><div class="meta">aspetti la risposta di Legal · <span class="b avv">oggi</span></div></div></div>
+        </div>
+        <div class="sec"><div class="sech"><h2>Prossime azioni senza data</h2></div>
+          <div class="row"><div class="body"><div class="tt">Raccogliere i dati storici 2025</div><div class="meta"><span class="chip"><i style="background:#84cc16"></i>Forecasting volumi</span></div></div><button class="btn">Oggi</button></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div></section>
+
+<!-- ============ 6 FINESTRE ============ -->
+<section class="scr" id="finestre"><div class="app">
+  <aside class="side" data-on="pg"></aside>
+  <main class="main" style="background:rgba(19,26,36,.35)">
+    <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
+      <div class="modal">
+        <h3>Nuova scheda</h3>
+        <div class="field"><span>Parti da</span><div class="in">Scheda vuota ▾</div></div>
+        <div class="field"><span>Titolo</span><div class="in">Onboarding Cleaning</div></div>
+        <div class="frow"><div class="field"><span>Area</span><div class="in">Alfa</div></div><div class="field"><span>Progetto</span><div class="in">Progetto Gaia ▾</div></div></div>
+        <div class="field"><span>Scadenza</span><div class="in" style="color:#a0a8b1">facoltativa</div></div>
+        <div class="sub">Novità: il campo Progetto, dopo l'Area. Compare solo se l'Area ha almeno un progetto; da un modello si chiedono come oggi i segnaposto, poi Area, Progetto e scadenza.</div>
+        <div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn">Annulla</button><button class="btn pri">Crea la scheda</button></div>
+      </div>
+      <div class="modal na">
+        <div class="nb" style="margin:16px 22px 0">Finestra invariata, tranne il menu <b style="display:inline">Scheda</b>: le schede si raggruppano per progetto dell'Area scelta, poi «Fuori dai progetti». Con «Senza area» il menu resta com'è oggi.</div>
+        <div class="nah"><h3>Nuova attività</h3><span class="sub">Lavoro &nbsp; ×</span></div>
+        <div class="nab">
+          <div class="field"><span>Titolo</span><div class="in foc">Mandare ad Alfa il verbale firmato</div></div>
+          <div class="frow">
+            <div class="field"><span>Area</span><div class="in sel2">Alfa <i>⌃⌄</i></div></div>
+            <div class="field"><span>Scheda</span><div class="dd"><div class="in sel2 aperto">Onboarding Cleaning <i>⌃⌄</i></div>
+              <div class="optg"><div class="g">Progetto Gaia</div><div class="o on">✓ Onboarding Cleaning</div><div class="o">Dispatching automatico</div><div class="o">Forecasting volumi</div><div class="g">Stanze &amp; Uffici</div><div class="o">Varchi automatici</div><div class="g">Fuori dai progetti</div><div class="o">Valutazione CR Facility Cleaning</div><div class="o">Nessuna</div></div></div>
+            </div>
+          </div>
+          <div class="field"><span>Quando</span><div class="qd"><b class="on">Oggi</b><b>Domani</b><b>Scegli giorno…</b><b>Senza data</b><b>Un giorno</b></div></div>
+          <div class="frow"><div class="field"><span>Scadenza (facoltativa)</span><div class="in" style="color:#a0a8b1">gg/mm/aaaa</div></div><div class="field"><span>Delega a (facoltativa)</span><div class="in" style="color:#a0a8b1">Persona</div></div></div>
+        </div>
+        <div class="naf"><span class="sub">Invio per aggiungere · Esc per chiudere</span><div style="display:flex;gap:8px"><button class="btn">Annulla</button><button class="btn pri">Aggiungi</button></div></div>
+      </div>
+      <div class="modal">
+        <h3>Chiudere Progetto Gaia?</h3>
+        <p style="margin:0;font-size:13px;line-height:1.5">Il progetto non si può chiudere: dentro ci sono ancora <b>3 schede aperte</b>, <b>1 attività</b> e <b>1 ricorrente attiva</b>. Chiudile o spostale, poi chiudi il progetto.</p>
+        <div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn pri">Va bene</button></div>
+      </div>
+    </div>
+  </main>
+</div></section>
+
+<script>
+const SIDE = on => `
+  <div class="brand"><i></i>Varde</div>
+  <div class="seg"><span class="on">Lavoro</span><span>Personale</span></div>
+  <nav class="nav">
+    <a ${on==='inbox'?'class="on"':''}>Inbox <span class="n">4</span></a>
+    <a ${on==='oggi'?'class="on"':''}>Oggi <span class="n">7</span></a>
+    <a>Domani <span class="n">3</span></a>
+    <a>Settimana</a>
+    <a>Tutte le attività</a>
+    <a>In attesa <span class="n">5</span></a>
+    <a class="nuovo${on==='riunioni'?' on':''}">Riunioni <span class="tag">NUOVA</span></a>
+    <a>Un giorno</a>
+    <a>Revisione settimanale</a>
+    <a>Impostazioni</a>
+  </nav>
+  <div class="lbl">Aree · 8</div>
+  <div class="tree">
+    <div class="ar"><span class="fr">▾</span>Alfa</div>
+    <div class="pr nuovo${on==='pg'?' on':''}"><span class="fr">▾</span><span class="ic"></span>Progetto Gaia</div>
+    <div class="sch in forte"><span class="dot" style="background:#0ea5e9"></span><span class="t">Onboarding Cleaning</span><span class="p">2/6</span></div>
+    <div class="sch in forte"><span class="dot" style="background:#14b8a6"></span><span class="t">Dispatching automatico</span><span class="p">3/5</span></div>
+    <div class="sch in"><span class="dot" style="background:#84cc16"></span><span class="t">Forecasting volumi</span><span class="p">0/4</span></div>
+    <div class="pr"><span class="fr">▸</span><span class="ic"></span>Stanze &amp; Uffici</div>
+    <div class="pr"><span class="fr"></span><span class="ic"></span>Manutenzione</div>
+    <div class="sch"><span class="dot" style="background:#f43f5e"></span><span class="t">Valutazione CR Facility Cleaning</span><span class="p">1/3</span></div>
+    <div class="ar"><span class="fr">▸</span>nimbo</div>
+    <div class="ar"><span class="fr">▸</span>SAE Catania</div>
+    <div class="ar"><span class="fr">▾</span>Avialink Servizi</div>
+    <div class="sch forte"><span class="dot" style="background:#f59e0b"></span><span class="t">Offerta Avialink Servizi</span><span class="p">1/4</span></div>
+    <div class="ar"><span class="fr">▸</span>Commerciale</div>
+    <div class="ar"><span class="fr">▸</span>Prodotto GAIA</div>
+    <div class="ar"><span class="fr">▸</span>Team</div>
+    <div class="ar"><span class="fr">▸</span>Nordlab</div>
+  </div>
+  <div class="lbl">Ricorrenti</div>
+  <div class="ver">+ Nuova scheda · 0.10.0</div>`;
+document.querySelectorAll('aside.side').forEach(a => a.innerHTML = SIDE(a.dataset.on));
+document.querySelectorAll('.switch button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.switch button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === b.dataset.s));
+  window.scrollTo(0, 0);
+});
+document.querySelectorAll('#rtabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#rtabs button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.rt').forEach(t => t.style.display = t.id === 't-' + b.dataset.t ? 'block' : 'none');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Oggi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+.app{display:flex;flex-wrap:wrap;min-height:960px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:13px;color:#131a24;background:#f6f7f9;font-variant-numeric:tabular-nums}
+.side{flex:0 0 248px;background:#0b1f1d;color:rgba(255,255,255,.88);padding:16px 10px;display:flex;flex-direction:column;gap:16px}
+.brand{font-size:16px;font-weight:800;color:#ecf1f4;padding:0 8px;display:flex;align-items:center;gap:8px}
+.brand i{width:22px;height:22px;border-radius:6px;background:#0c857a;display:inline-block}
+.seg{display:flex;background:rgba(255,255,255,.08);border-radius:8px;padding:2px;gap:2px}
+.seg button{flex:1;border:0;background:transparent;color:rgba(255,255,255,.72);font:600 12px 'Plus Jakarta Sans';padding:7px 0;border-radius:6px;cursor:pointer}
+.seg button.on{background:#0c857a;color:#fff}
+.nav{display:flex;flex-direction:column;gap:1px}
+.nav a{display:flex;justify-content:space-between;align-items:center;color:rgba(255,255,255,.86);text-decoration:none;padding:7px 10px;border-radius:6px;font-size:13px}
+.nav a.on{background:rgba(255,255,255,.12);color:#fff;font-weight:600}
+.nav a span.n{font-size:11px;color:rgba(255,255,255,.62)}
+.nav a span.n.hot{background:#ca4136;color:#fff;border-radius:999px;padding:1px 7px}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.62);padding:0 10px}
+.area{font-size:11px;color:rgba(255,255,255,.62);padding:6px 10px 2px}
+.sch{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:6px;color:rgba(255,255,255,.88);text-decoration:none;font-size:13px}
+.sch.on{background:rgba(255,255,255,.12)}
+.sch .dot{width:10px;height:10px;border-radius:3px;flex:0 0 10px}
+.sch .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sch .p{font-size:11px;color:rgba(255,255,255,.62)}
+.newb{margin-top:auto;border:1px dashed rgba(255,255,255,.3);background:transparent;color:rgba(255,255,255,.86);font:600 12px 'Plus Jakarta Sans';padding:8px;border-radius:8px;cursor:pointer}
+.main{flex:999 1 560px;min-width:0;padding:20px 28px 32px;display:flex;flex-direction:column;gap:18px}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.head h1{margin:0;font-size:24px;font-weight:700}
+.sub{font-size:12px;color:#5f6974}
+.quick{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid #e8ebef;border-radius:8px;padding:8px 12px}
+.quick input{flex:1;border:0;font:13px 'Plus Jakarta Sans';outline:none;background:transparent;color:#131a24}
+.quick .hint{font-size:11px;color:#5f6974}
+.sec{display:flex;flex-direction:column;gap:0;background:#fff;border:1px solid #e8ebef;border-radius:12px;overflow:hidden}
+.sech{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;border-bottom:1px solid #e8ebef;background:#fafbfc}
+.sech h2{margin:0;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5f6974}
+.sech h2.red{color:#8f2018}
+.sech .c{font-size:11px;color:#5f6974}
+.row{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid #f0f2f5}
+.row:last-child{border-bottom:0}
+.row:hover{background:#eceff4}
+.row input[type=checkbox]{width:18px;height:18px;accent-color:#0c857a;flex:0 0 18px;margin:0}
+.row .body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.row .tt{font-size:13px;font-weight:500}
+.row .tt.done{text-decoration:line-through;color:#5f6974}
+.meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:11px;color:#5f6974}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#131a24;padding:1px 7px 1px 5px;border-radius:6px;background:#f0f2f5}
+.chip i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.b{display:inline-flex;align-items:center;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.b.rosso{background:#fdecea;color:#8f2018}
+.b.avv{background:rgba(245,158,11,.16);color:#8a3f06}
+.b.ok{background:#dcfce7;color:#14532d}
+.b.info{background:rgba(71,85,105,.1);color:#334155}
+.b.acc{background:#d8f3ee;color:#0f766e}
+.act{display:flex;gap:4px}
+.act button,.btn{border:1px solid #e8ebef;background:#fff;color:#131a24;font:500 12px 'Plus Jakarta Sans';padding:5px 10px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.btn.pri{background:#0c857a;border-color:#0c857a;color:#fff;font-weight:600}
+.star{font-size:11px;font-weight:700;color:#0f766e;width:18px;text-align:center}
+.note{font-size:11px;color:#5f6974;display:flex;gap:6px;align-items:center}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{border:1px solid #e8ebef;background:#fff;font:500 12px 'Plus Jakarta Sans';padding:5px 10px;border-radius:999px;cursor:pointer;color:#131a24}
+.tabs button.on{background:#131a24;color:#fff;border-color:#131a24}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{text-align:left;font-size:11px;font-weight:700;color:#5f6974;padding:7px 10px;border-bottom:1px solid #e8ebef;background:#fafbfc;white-space:nowrap}
+.tbl td{padding:8px 10px;border-bottom:1px solid #f0f2f5;vertical-align:middle}
+.tbl tr:hover td{background:#eceff4}
+.tbl tr.grp td{background:#f6f7f9;font-size:11px;font-weight:700;color:#5f6974;letter-spacing:.04em;text-transform:uppercase}
+.tbl tr.grp.red td{color:#8f2018}
+.scroll{overflow-x:auto}
+.quote{border-radius:8px;background:#f6f7f9;padding:8px 12px;font-size:13px;line-height:1.5;color:#131a24}
+.focus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fc{background:#fff;border:1px solid #e8ebef;border-radius:12px;padding:10px 12px 10px 14px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}
+.fc .bar{position:absolute;left:0;top:0;bottom:0;width:4px}
+.fc .nm{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:13px}
+.fc .nx{font-size:12px}
+.fc .nx b{font-weight:600}
+.fc .rip{font-size:12px;line-height:1.45;color:#131a24;background:#f6f7f9;border-radius:8px;padding:6px 8px}
+.fc .who{font-size:11px;color:#5f6974;display:flex;justify-content:space-between;gap:6px}
+.fc .who button{border:0;background:transparent;color:#0f766e;font:600 11px 'Plus Jakarta Sans';cursor:pointer;padding:0}
+.fc.stale{border-color:rgba(245,158,11,.5)}
+.dur{display:flex;gap:4px;flex-wrap:wrap}
+.dur button{border:1px solid #e8ebef;background:#fff;font:600 12px 'Plus Jakarta Sans';padding:5px 9px;border-radius:8px;cursor:pointer;color:#131a24}
+.dur button.pri{background:#0c857a;border-color:#0c857a;color:#fff}
+.timer{font-size:24px;font-weight:700;color:#0f766e}
+.fstrip{display:flex;gap:8px;flex-wrap:wrap}
+.fstrip a{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #e8ebef;border-radius:8px;padding:5px 10px;text-decoration:none;color:#131a24;font-size:12px;max-width:100%}
+.fstrip a i{width:8px;height:8px;border-radius:2px;display:inline-block;flex:0 0 8px}
+.fstrip a span{color:#5f6974;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+</helmet>
+<div class="app"><nav class="side" aria-label="Navigazione">
+<div class="brand"><i aria-hidden="true"></i>Cose da fare</div>
+<div class="seg" role="group" aria-label="Contesto"><button class="on" type="button">Lavoro</button><button type="button">Personale</button></div>
+<div class="nav"><a href="Inbox.dc.html"><span>Inbox</span><span class="n hot">5</span></a><a href="Main.dc.html" class="on"><span>Oggi</span><span class="n">8</span></a><a href="Tutte.dc.html"><span>Tutte le attività</span><span class="n">23</span></a><a href="InAttesa.dc.html"><span>In attesa</span><span class="n">4</span></a><a href="#"><span>Un giorno</span><span class="n">9</span></a><a href="#"><span>Revisione settimanale</span></a></div>
+<div style="display:flex;flex-direction:column;gap:1px"><div class="lbl">In corso · 6</div><a class="sch" href="Scheda.dc.html"><span class="dot" style="background:#2f68c4"></span><span class="t">Offerta Nimbo</span><span class="p">2/6</span></a><a class="sch" href="#"><span class="dot" style="background:#15803d"></span><span class="t">Analisi tecnica GAIA</span><span class="p">4/9</span></a><a class="sch" href="#"><span class="dot" style="background:#c2410c"></span><span class="t">Analisi funzionale CR</span><span class="p">1/5</span></a><a class="sch" href="#"><span class="dot" style="background:#0e7490"></span><span class="t">Fjorden</span><span class="p">3/7</span></a><a class="sch" href="#"><span class="dot" style="background:#a16207"></span><span class="t">Corsi</span><span class="p">3 oggi</span></a><a class="sch" href="#"><span class="dot" style="background:#be185d"></span><span class="t">Security Suite</span><span class="p">6/12</span></a><div class="lbl" style="margin-top:12px">Altre attive · 9</div><a class="sch" href="#"><span aria-hidden="true" style="width:10px;font-size:10px;color:rgba(255,255,255,.62)">&#9656;</span><span class="t">Clienti</span><span class="p">3</span></a><a class="sch" href="#"><span aria-hidden="true" style="width:10px;font-size:10px;color:rgba(255,255,255,.62)">&#9656;</span><span class="t">Prodotto</span><span class="p">3</span></a><a class="sch" href="#"><span aria-hidden="true" style="width:10px;font-size:10px;color:rgba(255,255,255,.62)">&#9656;</span><span class="t">Team</span><span class="p">2</span></a><a class="sch" href="#"><span aria-hidden="true" style="width:10px;font-size:10px;color:rgba(255,255,255,.62)">&#9656;</span><span class="t">Ricorrenti</span><span class="p">5</span></a></div>
+<button class="newb" type="button">+ Nuova scheda</button>
+</nav>
+<main class="main">
+<div class="head"><div><div class="sub">Martedì 17 novembre · Lavoro</div><h1>Oggi</h1></div>
+<div class="note">Alle 24:00 le attività aperte passano a domani</div></div>
+<section aria-label="In corso" style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5f6974">In corso · 6</h2><button class="btn" type="button">Riduci</button></div>
+<div class="focus">
+<div class="fc"><span class="bar" style="background:#2f68c4"></span>
+<div class="nm"><span>Offerta Nimbo</span></div>
+<div class="nx"><span class="sub">Prossima:</span> <b>Far visionare la bozza a Giulia Verdi</b></div>
+<div class="rip">Bozza completa fino al capitolo 4. Mancano la tabella dei costi del secondo anno e i livelli di servizio.</div>
+<div class="who"><span>Claude · 2 ore fa</span><button type="button">Aggiorna</button></div></div>
+<div class="fc"><span class="bar" style="background:#15803d"></span>
+<div class="nm"><span>Analisi tecnica GAIA</span></div>
+<div class="nx"><span class="sub">Prossima:</span> <b>Definire lo schema delle code di integrazione</b></div>
+<div class="rip">Confrontate le due opzioni di messaggistica; scelta da fare dopo il confronto con il team.</div>
+<div class="who"><span>tu · ieri 18:20</span><button type="button">Aggiorna</button></div></div>
+<div class="fc stale"><span class="bar" style="background:#c2410c"></span>
+<div class="nm"><span>Analisi funzionale CR</span><span class="b avv">ferma da 3 giorni</span></div>
+<div class="nx"><span class="sub">Prossima:</span> <b>Scrivere i casi d&#39;uso del cambio turno</b></div>
+<div class="rip">Raccolti i requisiti dalla mail del cliente; mancano le regole di validazione.</div>
+<div class="who"><span>Claude · 3 giorni fa</span><button type="button">Aggiorna</button></div></div>
+<div class="fc"><span class="bar" style="background:#0e7490"></span>
+<div class="nm"><span>Fjorden</span></div>
+<div class="nx"><span class="sub">Prossima:</span> <b>Rivedere la PR del filtro per Area</b></div>
+<div class="rip">PR aperta, test di montaggio da aggiungere sulla vista Backlog.</div>
+<div class="who"><span>Claude · 40 minuti fa</span><button type="button">Aggiorna</button></div></div>
+<div class="fc" style="background:#fffbf2"><span class="bar" style="background:#a16207"></span>
+<div class="nm"><span>Corsi</span><span class="b acc">lezione avviata</span></div>
+<div class="nx"><span class="sub">Corso B · Sicurezza applicativa</span> · <b>oggi 3 lezioni</b></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="timer">06:12</span><span class="sub">al controllo<br>(avviso dopo 15′)</span></div>
+<div class="dur"><button type="button" class="pri">Finita, avviata la successiva</button><button type="button">Ancora 5′</button><button type="button">Ancora 10′</button></div>
+<div class="who"><span>Promemoria lun–ven 8:30–20:00</span><button type="button">Pausa corsi</button></div></div>
+<div class="fc"><span class="bar" style="background:#be185d"></span>
+<div class="nm"><span>Security Suite</span></div>
+<div class="nx"><span class="sub">Prossima:</span> <b>Completare il modulo di scansione dipendenze</b></div>
+<div class="rip">Parser dei manifest npm fatto; resta Maven.</div>
+<div class="who"><span>Claude · stamattina 10:05</span><button type="button">Aggiorna</button></div></div>
+</div></section>
+<div class="quick"><input type="text" aria-label="Nuova attività" placeholder="Nuova attività per oggi…"><span class="hint">Invio per aggiungere · Tab per scegliere la scheda</span></div>
+<section class="sec"><div class="sech"><h2>Prima di tutto</h2><span class="c">2 di 3</span></div><div class="row"><span class="star">1</span><input type="checkbox" id="t1"><div class="body"><label for="t1" class="tt">Finalizzare la bozza dell'offerta</label><div class="meta"><span class="chip"><i style="background:#2f68c4"></i>Offerta Nimbo</span><span class="b avv">scade ven 20 nov</span></div></div><div class="act"><button type="button">Domani</button><button type="button">Scegli giorno…</button></div></div><div class="row"><span class="star">2</span><input type="checkbox" id="t2"><div class="body"><label for="t2" class="tt">Rispondere a Paolo Neri sulla proroga dei termini</label><div class="meta"><span class="b info">da rispondere</span><span>Outlook · ricevuta ieri 18:42</span></div></div><div class="act"><button type="button">Domani</button><button type="button">Scegli giorno…</button></div></div><div class="row" style="justify-content:center;color:#5f6974;font-size:12px">Trascina qui una terza attività, oppure lascia il posto libero</div></section>
+<section class="sec"><div class="sech"><h2 class="red">Scaduto</h2><span class="c">1</span></div><div class="row"><input type="checkbox" id="t3"><div class="body"><label for="t3" class="tt">Inviare il verbale del SAL</label><div class="meta"><span class="chip"><i style="background:#15803d"></i>Release 3.2</span><span class="b rosso">scaduta sab 14 nov</span><span class="b avv">rinviata 4 volte</span></div></div><div class="act"><button type="button">Domani</button><button type="button">Scegli giorno…</button></div></div></section>
+<section class="sec"><div class="sech"><h2>Solleciti delle deleghe</h2><span class="c">2</span></div><div class="row"><input type="checkbox" id="t4"><div class="body"><label for="t4" class="tt">Dati di consumo per l'offerta</label><div class="meta"><span class="chip"><i style="background:#2f68c4"></i>Offerta Nimbo</span><span>delegata a <b>Marco Bianchi</b> il 12 nov · mail</span><span class="b ok">risposta arrivata</span></div></div><div class="act"><button type="button">Domani</button><button type="button">Scegli giorno…</button></div></div><div class="row"><input type="checkbox" id="t5"><div class="body"><label for="t5" class="tt">Revisione del capitolato tecnico</label><div class="meta"><span class="chip"><i style="background:#c2410c"></i>Rinnovo contratto Cliente Beta</span><span>delegata a <b>Giulia Verdi</b> il 11 nov · Teams</span><span class="b avv">nessuna risposta da 6 giorni</span></div></div><div class="act"><button type="button">Domani</button><button type="button">Scegli giorno…</button></div></div></section>
+<section class="sec"><div class="sech"><h2>Ricorrenti</h2><span class="c">2</span></div><div class="row"><input type="checkbox" id="t6"><div class="body"><label for="t6" class="tt">Aggiornare il piano settimanale</label><div class="meta"><span class="chip">Team</span><span class="b info">ogni lunedì</span><span class="b avv">da ieri</span></div></div><div class="act"><button type="button">Domani</button><button type="button">Scegli giorno…</button></div></div><div class="row"><input type="checkbox" id="t7"><div class="body"><label for="t7" class="tt">Verificare il lavoro di Gianni</label><div class="meta"><span class="chip">Team</span><span class="b info">4 giorni dopo l&#39;ultima verifica</span><span>ultima: ven 13 nov</span></div></div><div class="act"><button type="button">Domani</button><button type="button">Scegli giorno…</button></div></div></section>
+<section class="sec"><div class="sech"><h2>Da fare oggi</h2><span class="c">4</span></div><div class="row"><input type="checkbox" id="t8"><div class="body"><label for="t8" class="tt">Preparare l'agenda del punto settimanale</label><div class="meta"><span class="chip"><i style="background:#0e7490"></i>Inserimento coordinatrice</span></div></div><div class="act"><button type="button">Domani</button><button type="button">Scegli giorno…</button></div></div><div style="display:flex;justify-content:flex-end;padding:0 14px 10px;border-bottom:1px solid #f0f2f5"><div role="dialog" aria-label="Scegli giorno" style="width:300px;background:#fff;border:1px solid #b9c2cc;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.18);padding:12px;display:flex;flex-direction:column;gap:10px">
+<div style="font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5f6974">Sposta a</div>
+<div class="dur"><button type="button">Gio 19</button><button type="button">Ven 20</button><button type="button">Lun 23</button><button type="button">Un giorno</button></div>
+<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center;font-size:12px">
+<span class="sub">L</span><span class="sub">M</span><span class="sub">M</span><span class="sub">G</span><span class="sub">V</span><span class="sub">S</span><span class="sub">D</span>
+<span class="sub">16</span><span style="background:#131a24;color:#fff;border-radius:6px;padding:4px 0">17</span><span style="padding:4px 0">18</span><span style="padding:4px 0">19</span><span style="padding:4px 0">20</span><span class="sub" style="padding:4px 0">21</span><span class="sub" style="padding:4px 0">22</span>
+<span style="padding:4px 0">23</span><span style="padding:4px 0">24</span><span style="padding:4px 0">25</span><span style="padding:4px 0">26</span><span style="padding:4px 0;background:#d8f3ee;color:#0f766e;border-radius:6px;font-weight:700">27</span><span class="sub" style="padding:4px 0">28</span><span class="sub" style="padding:4px 0">29</span>
+</div>
+<div class="sub">Ven 27 è la scadenza dell&#39;attività: è segnata in teal.</div>
+</div></div><div class="row"><input type="checkbox" id="t9"><div class="body"><label for="t9" class="tt">Leggere la bozza della procedura di gestione incidenti</label><div class="meta"><span class="chip"><i style="background:#be185d"></i>Documentazione NIS2</span><span class="b avv">rinviata 2 volte</span></div></div><div class="act"><button type="button">Domani</button><button type="button">Scegli giorno…</button></div></div><div class="row"><input type="checkbox" id="t10"><div class="body"><label for="t10" class="tt">Rivedere le note di versione</label><div class="meta"><span class="chip"><i style="background:#15803d"></i>Release 3.2</span></div></div><div class="act"><button type="button">Domani</button><button type="button">Scegli giorno…</button></div></div><div class="row"><input type="checkbox" id="t11"><div class="body"><label for="t11" class="tt">Chiedere a Luca Ferro la disponibilità per giovedì</label><div class="meta"><span class="chip">Attività sciolta</span></div></div><div class="act"><button type="button">Domani</button><button type="button">Scegli giorno…</button></div></div></section>
+<section class="sec"><div class="sech"><h2>Fatte oggi</h2><span class="c">2</span></div><div class="row"><input type="checkbox" id="t12" checked><div class="body"><label for="t12" class="tt done">Inviare il preventivo hardware</label><div class="meta"><span class="chip"><i style="background:#c2410c"></i>Rinnovo contratto Cliente Beta</span></div></div></div><div class="row"><input type="checkbox" id="t13" checked><div class="body"><label for="t13" class="tt done">Approvare le ferie di dicembre</label><div class="meta"><span class="chip"><i style="background:#0e7490"></i>Inserimento coordinatrice</span></div></div></div></section>
+</main></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

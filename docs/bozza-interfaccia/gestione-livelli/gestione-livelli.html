@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Varde · Aree, cartelle, progetti, attività e task</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#e9ecf0;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+.switch{position:sticky;top:0;z-index:10;display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:10px 16px;background:#131a24;color:#fff;font-size:12px}
+.switch b{margin-right:8px;font-weight:700}
+.switch button{border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font:600 12px 'Plus Jakarta Sans';padding:6px 11px;border-radius:999px;cursor:pointer}
+.switch button.on{background:#0c857a;border-color:#0c857a}
+.app{display:flex;min-height:900px;font-size:13px;color:#131a24;background:#f6f7f9;font-variant-numeric:tabular-nums}
+.side{flex:0 0 270px;background:#0b1f1d;color:rgba(255,255,255,.88);padding:16px 10px;display:flex;flex-direction:column;gap:14px}
+.brand{font-size:16px;font-weight:800;color:#ecf1f4;padding:0 8px;display:flex;align-items:center;gap:8px}
+.brand i{width:22px;height:22px;border-radius:6px;background:#0c857a;display:inline-block}
+.seg{display:flex;background:rgba(255,255,255,.08);border-radius:8px;padding:2px;gap:2px}
+.seg span{flex:1;text-align:center;color:rgba(255,255,255,.72);font:600 12px 'Plus Jakarta Sans';padding:7px 0;border-radius:6px}
+.seg span.on{background:#0c857a;color:#fff}
+.nav{display:flex;flex-direction:column;gap:1px}
+.nav a{display:flex;justify-content:space-between;align-items:center;color:rgba(255,255,255,.86);text-decoration:none;padding:7px 10px;border-radius:6px;font-size:13px}
+.nav a.on{background:rgba(255,255,255,.12);color:#fff;font-weight:600}
+.nav a span.n{font-size:11px;color:rgba(255,255,255,.62)}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.62);padding:0 10px}
+.tree{display:flex;flex-direction:column;gap:1px}
+.t{display:flex;align-items:center;gap:7px;padding:5px 10px;border-radius:6px;color:rgba(255,255,255,.88);font-size:13px;white-space:nowrap}
+.t .fr{width:10px;color:rgba(255,255,255,.55);font-size:9px;flex:0 0 10px}
+.t .x{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.t .n{font-size:11px;color:rgba(255,255,255,.6)}
+.t.on{background:rgba(255,255,255,.12);color:#fff}
+.t.ar{font-weight:700}
+.l1{padding-left:24px}.l2{padding-left:40px}.l3{padding-left:56px}
+.ic-area{width:10px;height:10px;border-radius:3px;flex:0 0 10px}
+.ic-cart{width:14px;height:11px;flex:0 0 14px;position:relative;border:1.5px solid rgba(255,255,255,.6);border-radius:1px 3px 3px 3px}
+.ic-cart:before{content:"";position:absolute;left:-1.5px;top:-4px;width:6px;height:3px;border:1.5px solid rgba(255,255,255,.6);border-bottom:0;border-radius:2px 2px 0 0}
+.ic-prog{width:12px;height:12px;flex:0 0 12px;border:1.5px solid rgba(255,255,255,.6);border-radius:3px}
+.ic-att{width:9px;height:9px;flex:0 0 9px;border-radius:50%}
+.ver{margin-top:auto;font-size:11px;color:rgba(255,255,255,.5);padding:0 10px}
+.main{flex:1;min-width:0;padding:20px 28px 40px;display:flex;flex-direction:column;gap:18px}
+.path{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:#5f6974}
+.path a{color:#0f766e;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:5px}
+.path .sep{color:#a3acb6}
+.path i.a{width:9px;height:9px;border-radius:2px;display:inline-block}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.head h1{margin:0;font-size:24px;font-weight:700;display:flex;align-items:center;gap:10px}
+.kind{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5f6974;background:#eceff4;border-radius:6px;padding:2px 8px}
+.sub{font-size:12px;color:#5f6974;margin-top:4px}
+.cmds{display:flex;gap:6px;flex-wrap:wrap}
+.btn{border:1px solid #e8ebef;background:#fff;color:#131a24;font:500 12px 'Plus Jakarta Sans';padding:6px 11px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.btn.pri{background:#0c857a;border-color:#0c857a;color:#fff;font-weight:600}
+.btn.danger{color:#8f2018}
+.sec{background:#fff;border:1px solid #e8ebef;border-radius:12px;overflow:hidden}
+.sech{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;border-bottom:1px solid #e8ebef;background:#fafbfc}
+.sech h2{margin:0;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5f6974;display:flex;align-items:center;gap:8px}
+.sech .c{font-size:11px;color:#5f6974}
+.sech a{font-size:12px;color:#0f766e;font-weight:600;text-decoration:none}
+.row{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid #f0f2f5}
+.row:last-child{border-bottom:0}
+.row input[type=checkbox]{width:18px;height:18px;accent-color:#0c857a;flex:0 0 18px;margin:0}
+.row .body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.row .tt{font-size:13px;font-weight:500}
+.row .tt.done{text-decoration:line-through;color:#5f6974}
+.row .tt.next{font-weight:700}
+.meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:11px;color:#5f6974}
+.loc{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:#334155;background:#f0f2f5;border-radius:6px;padding:1px 7px 1px 5px;white-space:nowrap}
+.loc i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.loc .s{color:#a3acb6}
+.b{display:inline-flex;align-items:center;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.b.rosso{background:#fdecea;color:#8f2018}
+.b.avv{background:rgba(245,158,11,.16);color:#8a3f06}
+.b.ok{background:#dcfce7;color:#14532d}
+.b.info{background:rgba(71,85,105,.1);color:#334155}
+.b.acc{background:#d8f3ee;color:#0f766e}
+.b.nuova{background:#0c857a;color:#fff}
+.bar{height:6px;border-radius:999px;background:#eceff4;overflow:hidden;width:80px}
+.bar i{display:block;height:100%;background:#0c857a}
+.prog{font-size:11px;color:#5f6974;display:flex;gap:6px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;padding:12px 14px}
+.card{background:#fff;border:1px solid #e8ebef;border-radius:12px;padding:10px 12px 10px 14px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}
+.card .lb{position:absolute;left:0;top:0;bottom:0;width:4px}
+.card .nm{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:13px}
+.card .nx{font-size:12px}
+.card .nx b{font-weight:600}
+.cart{border:1px solid #e8ebef;border-radius:12px;background:#fafbfc;margin:12px 14px 0}
+.cart:last-child{margin-bottom:12px}
+.carth{display:flex;align-items:center;gap:8px;padding:8px 12px;font-weight:700;font-size:13px;border-bottom:1px solid #e8ebef}
+.carth .ic-cart{border-color:#5f6974}.carth .ic-cart:before{border-color:#5f6974}
+.carth .c{margin-left:auto;font-weight:500;font-size:11px;color:#5f6974}
+.cart .grid{padding:10px 12px}
+.ic-prog.k{border-color:#5f6974}
+.two{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.two .l{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.two .r{flex:0 0 320px;display:flex;flex-direction:column;gap:14px}
+.ripresa{background:#effaf7;border:1px solid #b7e4dc;border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.5}
+.ripresa .k{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#0f766e;margin-bottom:3px}
+.ripresa .w{font-size:11px;color:#5f6974;margin-top:3px}
+.nb{background:#fffbe6;border:1px solid #f5d77a;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.45;color:#5c4a06}
+.nb b{display:block;margin-bottom:3px}
+.info{display:grid;grid-template-columns:110px 1fr;gap:8px 12px;padding:12px 14px;font-size:12px}
+.info span{color:#5f6974;font-weight:600}
+.rr{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;padding:9px 14px;border-bottom:1px solid #f0f2f5}
+.rr:last-child{border-bottom:0}
+.rr .dt{font-size:12px;color:#5f6974}
+.rr .tt{font-size:13px;font-weight:600}
+.rr .pp{font-size:12px;color:#334155}
+.field{display:flex;flex-direction:column;gap:4px;font-size:12px}
+.field>span{color:#5f6974;font-weight:600}
+.field .in{border:1px solid #e8ebef;border-radius:8px;padding:7px 10px;background:#fff;font-size:13px}
+.modal{width:540px;background:#fff;border-radius:14px;box-shadow:0 20px 50px rgba(15,23,42,.18);padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.modal h3{margin:0;font-size:16px}
+.modal p{margin:0;font-size:13px;line-height:1.5}
+.modal ul{margin:0;padding-left:18px;font-size:13px;line-height:1.55}
+.mfoot{display:flex;justify-content:flex-end;gap:6px;margin-top:4px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid #e8ebef;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45}
+.opt.on{border-color:#0c857a;background:#effaf7}
+.opt input{margin-top:3px;accent-color:#0c857a}
+.opt small{display:block;color:#5f6974;font-size:12px}
+.menu{border:1px solid #e8ebef;border-radius:8px;background:#fff;font-size:13px;overflow:hidden;box-shadow:0 8px 24px rgba(15,23,42,.08)}
+.menu .g{font-size:11px;font-weight:700;color:#5f6974;padding:7px 10px 3px;background:#fafbfc;display:flex;align-items:center;gap:6px}
+.menu .o{padding:5px 10px;display:flex;align-items:center;gap:7px}
+.menu .o.i1{padding-left:24px}.menu .o.i2{padding-left:40px}
+.menu .o.sel{background:#d8f3ee}
+.menu .ic-prog,.menu .ic-cart{border-color:#5f6974}.menu .ic-cart:before{border-color:#5f6974}
+.modals{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
+.screen{display:none}.screen.on{display:block}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#334155;align-items:center}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend .ic-cart,.legend .ic-prog{border-color:#5f6974}.legend .ic-cart:before{border-color:#5f6974}
+</style>
+</head>
+<body>
+<div class="switch">
+  <b>Varde · nuova gerarchia</b>
+  <button class="on" data-s="s1">1 · Area</button>
+  <button data-s="s2">2 · Progetto</button>
+  <button data-s="s3">3 · Attività con task</button>
+  <button data-s="s4">4 · Task</button>
+  <button data-s="s5">5 · Oggi</button>
+  <button data-s="s6">6 · Riunioni</button>
+  <button data-s="s7">7 · Finestre</button>
+</div>
+
+<!-- Barra laterale, uguale in tutte le schermate -->
+<template id="side">
+  <aside class="side">
+    <div class="brand"><i></i>Varde</div>
+    <div class="seg"><span class="on">Lavoro</span><span>Personale</span></div>
+    <nav class="nav">
+      <a href="#">Inbox <span class="n">4</span></a>
+      <a href="#" data-k="oggi">Oggi <span class="n">7</span></a>
+      <a href="#">Domani</a>
+      <a href="#">Settimana</a>
+      <a href="#">In attesa <span class="n">5</span></a>
+      <a href="#" data-k="riunioni">Riunioni</a>
+      <a href="#">Un giorno</a>
+    </nav>
+    <div class="lbl">Aree</div>
+    <div class="tree">
+      <div class="t ar" data-k="area"><span class="fr">▾</span><i class="ic-area" style="background:#2563eb"></i><span class="x">Alfa</span><span class="n">9</span></div>
+      <div class="t l1"><span class="fr">▾</span><i class="ic-cart"></i><span class="x">GAIA</span></div>
+      <div class="t l2" data-k="prog"><span class="fr">▾</span><i class="ic-prog"></i><span class="x">Dispatching automatico</span><span class="n">3</span></div>
+      <div class="t l3" data-k="att"><i class="ic-att" style="background:#0ea5e9"></i><span class="x">Presentare piano progetto</span></div>
+      <div class="t l3"><i class="ic-att" style="background:#a855f7"></i><span class="x">Regole di assegnazione</span></div>
+      <div class="t l2"><span class="fr">▸</span><i class="ic-prog"></i><span class="x">Integrazione SAP</span><span class="n">2</span></div>
+      <div class="t l1"><span class="fr">▸</span><i class="ic-prog"></i><span class="x">Manutenzione 2026</span><span class="n">2</span></div>
+      <div class="t l1"><i class="ic-att" style="background:#f59e0b"></i><span class="x">Offerta Avialink Servizi</span></div>
+      <div class="t ar"><span class="fr">▸</span><i class="ic-area" style="background:#0c857a"></i><span class="x">Gestione Area Avialink</span><span class="n">6</span></div>
+      <div class="t ar"><span class="fr">▸</span><i class="ic-area" style="background:#d97706"></i><span class="x">NIMBO</span><span class="n">3</span></div>
+      <div class="t ar"><span class="fr">▸</span><i class="ic-area" style="background:#dc2626"></i><span class="x">Impulso</span><span class="n">2</span></div>
+      <div class="t ar"><span class="fr">▸</span><i class="ic-area" style="background:#be123c"></i><span class="x">Nordlab</span><span class="n">1</span></div>
+    </div>
+    <div class="ver">0.9.x</div>
+  </aside>
+</template>
+
+<!-- 1 · AREA -->
+<section class="screen on" id="s1"><div class="app" data-on="area">
+  <div class="main">
+    <div class="path"><a href="#">Lavoro</a></div>
+    <div class="head">
+      <div><h1><span class="kind">Area</span>Alfa</h1><div class="sub">1 cartella · 3 progetti attivi · 1 attività e 2 task fuori dai progetti</div></div>
+      <div class="cmds"><button class="btn pri">+ Nuovo task</button><button class="btn">+ Nuova attività</button><button class="btn">+ Nuovo progetto</button><button class="btn">+ Nuova cartella</button><button class="btn">Modifica…</button></div>
+    </div>
+    <div class="legend"><span><i class="ic-cart"></i>Cartella: raggruppa progetti, non finisce</span><span><i class="ic-prog k"></i>Progetto: ha un fine, si chiude a mano</span><span><i class="ic-att" style="background:#0ea5e9"></i>Attività: si chiude quando i suoi task sono fatti</span><span>☐ Task: azione singola</span></div>
+
+    <div class="sec">
+      <div class="sech"><h2>Progetti</h2><a href="#">Progetti chiusi (4)</a></div>
+      <div class="cart">
+        <div class="carth"><i class="ic-cart"></i>GAIA<span class="c">2 progetti</span></div>
+        <div class="grid">
+          <div class="card"><div class="nm"><span style="display:flex;gap:7px;align-items:center"><i class="ic-prog k"></i>Dispatching automatico</span><span class="b acc">2 in corso</span></div>
+            <div class="nx">Prossimo: <b>Inviare il piano a Bisi</b></div>
+            <div class="prog"><span class="bar"><i style="width:30%"></i></span>3 attività · 4 task · 2 riunioni</div></div>
+          <div class="card"><div class="nm"><span style="display:flex;gap:7px;align-items:center"><i class="ic-prog k"></i>Integrazione SAP</span></div>
+            <div class="nx">Prossimo: <b>Verificare il tracciato degli ordini</b></div>
+            <div class="prog"><span class="bar"><i style="width:60%"></i></span>2 attività · 1 task · 5 riunioni</div></div>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="nm"><span style="display:flex;gap:7px;align-items:center"><i class="ic-prog k"></i>Manutenzione 2026</span><span class="b avv">scade 31/12</span></div>
+          <div class="nx">Prossimo: <b>Rinnovo del contratto 2027</b></div>
+          <div class="prog"><span class="bar"><i style="width:85%"></i></span>1 attività · 3 task · 1 riunione</div></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sech"><h2>Attività fuori dai progetti</h2><span class="c">1</span></div>
+      <div class="row"><i class="ic-att" style="background:#f59e0b"></i><div class="body"><div class="tt">Offerta Avialink Servizi</div><div class="meta"><span class="b acc">In corso</span>2 di 6 task · prossimo: Chiedere il listino a Davide</div></div><button class="btn">Trasforma in progetto…</button></div>
+    </div>
+    <div class="sec">
+      <div class="sech"><h2>Task fuori dai progetti</h2><span class="c">2</span></div>
+      <div class="row"><input type="checkbox"><div class="body"><div class="tt">Rispondere a Ferro sul badge di accesso</div><div class="meta"><span class="b rosso">scaduto ieri</span></div></div></div>
+      <div class="row"><input type="checkbox"><div class="body"><div class="tt">Mandare a Gianni il verbale del SAL</div><div class="meta">pianificato giovedì</div></div></div>
+    </div>
+    <div class="nb"><b>Note per lo sviluppo</b>La Cartella è facoltativa e sta solo dentro un'Area: raggruppa progetti, non contiene attività o task propri. Un'Area senza cartelle mostra i progetti direttamente. Ogni contenitore mostra prima i progetti, poi le attività, poi i task fuori dai progetti.</div>
+  </div>
+</div></section>
+
+<!-- 2 · PROGETTO -->
+<section class="screen" id="s2"><div class="app" data-on="prog">
+  <div class="main">
+    <div class="path"><a href="#">Lavoro</a><span class="sep">›</span><a href="#"><i class="a" style="background:#2563eb"></i>Alfa</a><span class="sep">›</span><a href="#">GAIA</a></div>
+    <div class="head">
+      <div><h1><span class="kind">Progetto</span>Dispatching automatico</h1><div class="sub">Aperto il 3 novembre 2026 · scadenza 31 gennaio 2027 · 3 attività, 4 task, 2 riunioni</div></div>
+      <div class="cmds"><button class="btn pri">+ Nuovo task</button><button class="btn">+ Nuova attività</button><button class="btn">Modifica…</button><button class="btn">Chiudi il progetto…</button></div>
+    </div>
+    <div class="two">
+      <div class="l">
+        <div class="sec">
+          <div class="sech"><h2>Attività</h2><span class="c">3</span></div>
+          <div class="grid">
+            <div class="card"><span class="lb" style="background:#0ea5e9"></span><div class="nm">Presentare piano progetto<span class="b acc">In corso</span></div>
+              <div class="nx">Prossimo: <b>Inviare il piano a Bisi</b></div>
+              <div class="prog"><span class="bar"><i style="width:33%"></i></span>2 di 6 · sequenziale</div></div>
+            <div class="card"><span class="lb" style="background:#a855f7"></span><div class="nm">Regole di assegnazione<span class="b acc">In corso</span></div>
+              <div class="nx">Prossimo: <b>Raccogliere i vincoli dei turni</b></div>
+              <div class="prog"><span class="bar"><i style="width:0%"></i></span>0 di 3 · parallela</div></div>
+            <div class="card"><span class="lb" style="background:#64748b"></span><div class="nm">Ambiente di prova<span class="b info">Un giorno</span></div>
+              <div class="nx">Prossimo: <b>Chiedere i dati mascherati</b></div>
+              <div class="prog"><span class="bar"><i style="width:0%"></i></span>0 di 4 · sequenziale</div></div>
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sech"><h2>Task del progetto</h2><span class="c">4</span></div>
+          <div class="row"><input type="checkbox"><div class="body"><div class="tt">Rispondere alle domande sul cronoprogramma</div><div class="meta"><span class="b avv">scade domani</span>dalla riunione del 27/11</div></div></div>
+          <div class="row"><input type="checkbox"><div class="body"><div class="tt">Condividere i percorsi sulle planimetrie</div><div class="meta">pianificato venerdì</div></div></div>
+          <div class="row"><input type="checkbox"><div class="body"><div class="tt">Verificare la stima con Lorenzo</div><div class="meta"><span class="b info">In attesa di Lorenzo</span>sollecito 3/12</div></div></div>
+          <div class="row"><input type="checkbox"><div class="body"><div class="tt">Aggiornare il budget del progetto</div><div class="meta">senza data</div></div></div>
+        </div>
+      </div>
+      <div class="r">
+        <div class="sec">
+          <div class="sech"><h2>Riunioni</h2><a href="#">Tutte (2)</a></div>
+          <div class="rr"><div class="dt">ven 27/11</div><div><div class="tt">Domande sul cronoprogramma</div><div class="pp">con Bisi e Lorenzo</div></div><span class="b nuova">nuova</span></div>
+          <div class="rr"><div class="dt">mar 10/11</div><div><div class="tt">Avvio del progetto</div><div class="pp">con Bisi, Ferro e altri 3</div></div><span></span></div>
+        </div>
+        <div class="nb"><b>Note per lo sviluppo</b>Le riunioni si legano al progetto (o direttamente all'Area). Il progetto ha una scadenza facoltativa. Non ha colore, In corso, Dove eri rimasto: quelli sono delle attività.</div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 3 · ATTIVITÀ -->
+<section class="screen" id="s3"><div class="app" data-on="att">
+  <div class="main">
+    <div class="path"><a href="#">Lavoro</a><span class="sep">›</span><a href="#"><i class="a" style="background:#2563eb"></i>Alfa</a><span class="sep">›</span><a href="#">GAIA</a><span class="sep">›</span><a href="#">Dispatching automatico</a></div>
+    <div class="head">
+      <div><h1><span class="kind">Attività</span>Presentare piano progetto</h1><div class="sub"><span class="b acc">In corso</span> · sequenziale · 2 di 6 task fatti · scadenza 12 dicembre</div></div>
+      <div class="cmds"><button class="btn pri">+ Nuovo task</button><button class="btn">Modifica…</button><button class="btn">Trasforma in progetto…</button><button class="btn">Un giorno</button></div>
+    </div>
+    <div class="ripresa"><div class="k">Dove eri rimasto</div>Piano pronto in bozza, manca la parte sui costi dei server: la chiede Lorenzo entro mercoledì.<div class="w">Claude · ieri 18:42</div></div>
+    <div class="sec">
+      <div class="sech"><h2>Task</h2><span class="c">in ordine: si fa uno alla volta</span></div>
+      <div class="row"><input type="checkbox" checked><div class="body"><div class="tt done">Preparare l'indice del piano</div><div class="meta">fatto 24/11</div></div></div>
+      <div class="row"><input type="checkbox" checked><div class="body"><div class="tt done">Scrivere il piano</div><div class="meta">fatto 30/11</div></div></div>
+      <div class="row"><input type="checkbox"><div class="body"><div class="tt next">Inviare il piano a Bisi</div><div class="meta"><span class="b acc">prossimo</span>pianificato oggi</div></div><button class="btn">Domani</button></div>
+      <div class="row"><input type="checkbox"><div class="body"><div class="tt">Attendere la risposta di Alfa</div><div class="meta">delega a Bisi · sollecito 3 giorni lavorativi dopo l'invio</div></div></div>
+      <div class="row"><input type="checkbox"><div class="body"><div class="tt">Recepire le modifiche richieste</div><div class="meta">—</div></div></div>
+      <div class="row"><input type="checkbox"><div class="body"><div class="tt">Inviare la versione finale</div><div class="meta">—</div></div></div>
+    </div>
+    <div class="nb"><b>Note per lo sviluppo</b>È la scheda di oggi, rinominata: colore, In corso, Dove eri rimasto, sequenziale o parallela, modelli. Il percorso in alto c'è in ogni pagina di dettaglio e ogni voce del percorso è un collegamento. Un'attività può stare anche direttamente nell'Area, senza progetto.</div>
+  </div>
+</div></section>
+
+<!-- 4 · TASK -->
+<section class="screen" id="s4"><div class="app" data-on="att">
+  <div class="main">
+    <div class="path"><a href="#">Lavoro</a><span class="sep">›</span><a href="#"><i class="a" style="background:#2563eb"></i>Alfa</a><span class="sep">›</span><a href="#">GAIA</a><span class="sep">›</span><a href="#">Dispatching automatico</a><span class="sep">›</span><a href="#">Presentare piano progetto</a></div>
+    <div class="head">
+      <div><h1><span class="kind">Task</span>Inviare il piano a Bisi</h1><div class="sub">Prossimo task dell'attività · pianificato oggi</div></div>
+      <div class="cmds"><button class="btn pri">Fatto</button><button class="btn">Domani</button><button class="btn">Scegli giorno…</button><button class="btn">Delega…</button><button class="btn">Trasforma in attività…</button></div>
+    </div>
+    <div class="two">
+      <div class="l">
+        <div class="sec">
+          <div class="sech"><h2>Dettagli</h2></div>
+          <div class="info">
+            <span>Dove</span><div><span class="loc"><i style="background:#2563eb"></i>Alfa<span class="s">›</span>Dispatching automatico<span class="s">›</span>Presentare piano progetto</span> <a href="#" style="font-size:12px;color:#0f766e;font-weight:600;text-decoration:none">Sposta…</a></div>
+            <span>Pianificato</span><div>oggi, martedì 1 dicembre</div>
+            <span>Scadenza</span><div>—</div>
+            <span>Rinvii</span><div>1</div>
+            <span>Nota</span><div>Allegare la stima dei costi dei server.</div>
+          </div>
+        </div>
+      </div>
+      <div class="r"><div class="nb"><b>Note per lo sviluppo</b>«Dove» mostra sempre il percorso completo. Nell'etichetta compatta la cartella si omette (Area › Progetto › Attività); nel percorso in alto c'è. «Trasforma in attività…» apre la finestra della schermata 7: il task diventa un'attività con sé stesso come primo task.</div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 5 · OGGI -->
+<section class="screen" id="s5"><div class="app" data-on="oggi">
+  <div class="main">
+    <div class="head"><div><h1>Oggi</h1><div class="sub">martedì 1 dicembre</div></div></div>
+    <div class="sec">
+      <div class="sech"><h2>Da fare oggi</h2><span class="c">5</span></div>
+      <div class="row"><input type="checkbox"><div class="body"><div class="tt">Inviare il piano a Bisi</div><div class="meta"><span class="loc"><i style="background:#2563eb"></i>Alfa<span class="s">›</span>Dispatching automatico<span class="s">›</span>Presentare piano progetto</span></div></div><button class="btn">Domani</button></div>
+      <div class="row"><input type="checkbox"><div class="body"><div class="tt">Rispondere alle domande sul cronoprogramma</div><div class="meta"><span class="loc"><i style="background:#2563eb"></i>Alfa<span class="s">›</span>Dispatching automatico</span><span class="b avv">scade domani</span></div></div><button class="btn">Domani</button></div>
+      <div class="row"><input type="checkbox"><div class="body"><div class="tt">Chiedere il listino a Davide</div><div class="meta"><span class="loc"><i style="background:#2563eb"></i>Alfa<span class="s">›</span>Offerta Avialink Servizi</span></div></div><button class="btn">Domani</button></div>
+      <div class="row"><input type="checkbox"><div class="body"><div class="tt">Rivedere le voci di ricavo del budget 2027</div><div class="meta"><span class="loc"><i style="background:#0c857a"></i>Gestione Area Avialink<span class="s">›</span>Budget 2027</span></div></div><button class="btn">Domani</button></div>
+      <div class="row"><input type="checkbox"><div class="body"><div class="tt">Rispondere a Ferro sul badge di accesso</div><div class="meta"><span class="loc"><i style="background:#2563eb"></i>Alfa</span><span class="b rosso">scaduto ieri</span></div></div><button class="btn">Domani</button></div>
+    </div>
+    <div class="nb"><b>Note per lo sviluppo</b>Ogni riga di task, in tutte le viste (Oggi, Domani, Settimana, In attesa, Un giorno, Inbox con la proposta), porta l'etichetta del percorso: Area, poi progetto, poi attività, ciascuno solo se c'è. Clic su un pezzo dell'etichetta: si apre quella pagina.</div>
+  </div>
+</div></section>
+
+<!-- 6 · RIUNIONI -->
+<section class="screen" id="s6"><div class="app" data-on="riunioni">
+  <div class="main">
+    <div class="head"><div><h1>Riunioni</h1></div></div>
+    <div class="sec">
+      <div class="sech"><h2>Venerdì 27</h2></div>
+      <div class="rr"><div class="dt">17:13</div><div><div class="tt">Struttura dopo il budget</div><div class="pp">con Lorenzo · <span class="loc"><i style="background:#0c857a"></i>Gestione Area Avialink<span class="s">›</span>Budget 2027</span></div></div><span class="b nuova">nuova</span></div>
+      <div class="rr"><div class="dt">14:29</div><div><div class="tt">Infrastruttura per Avialink Servizi</div><div class="pp">con Bisi e Ferro · <span class="loc"><i style="background:#2563eb"></i>Alfa<span class="s">›</span>Offerta Avialink Servizi</span></div></div><span class="b avv">minuta da inviare</span></div>
+      <div class="rr"><div class="dt">11:00</div><div><div class="tt">Domande sul cronoprogramma</div><div class="pp">con Bisi e Lorenzo · <span class="loc"><i style="background:#2563eb"></i>Alfa<span class="s">›</span>Dispatching automatico</span></div></div><span class="b avv">minuta da inviare</span></div>
+    </div>
+    <div class="sec">
+      <div class="sech"><h2>Riunione · intestazione del dettaglio</h2></div>
+      <div style="padding:14px">
+        <div class="path"><a href="#">Lavoro</a><span class="sep">›</span><a href="#"><i class="a" style="background:#2563eb"></i>Alfa</a><span class="sep">›</span><a href="#">GAIA</a><span class="sep">›</span><a href="#">Dispatching automatico</a></div>
+        <h1 style="margin:6px 0 2px;font-size:22px">Domande sul cronoprogramma</h1>
+        <div class="sub">Venerdì 27 novembre 2026 · 11:00 · 48 min · con Bisi e Lorenzo</div>
+      </div>
+    </div>
+    <div class="nb"><b>Note per lo sviluppo</b>Le riunioni si legano a un progetto o a un'Area, non alle attività. Le riunioni già legate a una scheda passano al progetto della scheda, o all'Area se la scheda non ne ha uno. Riga dei partecipanti come da <code>docs/modifiche-riunioni.md</code>.</div>
+  </div>
+</div></section>
+
+<!-- 7 · FINESTRE -->
+<section class="screen" id="s7"><div class="app" data-on="area">
+  <div class="main">
+    <div class="modals">
+      <div class="modal">
+        <h3>Trasformare «Offerta Avialink Servizi» in progetto</h3>
+        <p>Nasce il progetto <b>Offerta Avialink Servizi</b> in <b>Alfa</b>. Le 2 riunioni legate all'attività passano al progetto.</p>
+        <div class="field"><span>Cartella</span><div class="in">Nessuna (direttamente in Alfa) ▾</div></div>
+        <div class="field"><span>I 6 task dell'attività</span></div>
+        <label class="opt on"><input type="radio" checked><div>Restano in un'attività dentro il progetto<small>L'attività «Offerta Avialink Servizi» si sposta nel progetto con i suoi task, la sequenza, In corso e Dove eri rimasto. Poi puoi rinominarla o aggiungerne altre.</small></div></label>
+        <label class="opt"><input type="radio"><div>Diventano task del progetto<small>L'attività sparisce. Si perdono la sequenza, il colore, In corso e Dove eri rimasto; date, deleghe e note dei task restano.</small></div></label>
+        <div class="mfoot"><button class="btn">Annulla</button><button class="btn pri">Trasforma</button></div>
+      </div>
+
+      <div class="modal">
+        <h3>Nuovo task</h3>
+        <div class="field"><span>Titolo</span><div class="in">Preparare la demo per Alfa</div></div>
+        <div class="field"><span>Dove</span><div class="in">Alfa › Dispatching automatico ▾</div></div>
+        <div class="menu">
+          <div class="g"><i class="ic-area" style="background:#2563eb"></i>Alfa</div>
+          <div class="o">Direttamente in Alfa</div>
+          <div class="o i1"><i class="ic-cart"></i>GAIA</div>
+          <div class="o i2 sel"><i class="ic-prog"></i>Dispatching automatico</div>
+          <div class="o i2"><i class="ic-att" style="background:#0ea5e9"></i>&nbsp;&nbsp;&nbsp;Presentare piano progetto</div>
+          <div class="o i2"><i class="ic-prog"></i>Integrazione SAP</div>
+          <div class="o i1"><i class="ic-prog"></i>Manutenzione 2026</div>
+          <div class="o i1"><i class="ic-att" style="background:#f59e0b"></i>Offerta Avialink Servizi</div>
+          <div class="g"><i class="ic-area" style="background:#0c857a"></i>Gestione Area Avialink</div>
+        </div>
+        <div class="frow" style="display:flex;gap:10px"><div class="field" style="flex:1"><span>Pianificato</span><div class="in">Oggi</div></div><div class="field" style="flex:1"><span>Scadenza</span><div class="in">—</div></div></div>
+        <div class="mfoot"><button class="btn">Annulla</button><button class="btn pri">Aggiungi</button></div>
+      </div>
+
+      <div class="modal">
+        <h3>Trasformare «Inviare il piano a Bisi» in attività</h3>
+        <p>Nasce l'attività <b>Inviare il piano a Bisi</b> nello stesso posto (Dispatching automatico). Il task diventa il suo primo task, con data e note.</p>
+        <div class="frow" style="display:flex;gap:10px"><div class="field" style="flex:1"><span>Ordine dei task</span><div class="in">Sequenziale ▾</div></div><div class="field" style="flex:1"><span>Colore</span><div class="in">● Azzurro ▾</div></div></div>
+        <div class="nb">Un task dentro un'attività non si trasforma: si trasforma l'attività, oppure si sposta prima il task fuori.</div>
+        <div class="mfoot"><button class="btn">Annulla</button><button class="btn pri">Trasforma</button></div>
+      </div>
+
+      <div class="modal">
+        <h3>Nuova cartella in Alfa</h3>
+        <div class="field"><span>Nome</span><div class="in">GAIA</div></div>
+        <div class="field"><span>Progetti da metterci dentro</span><div class="in">Dispatching automatico, Integrazione SAP ▾</div></div>
+        <p style="color:#5f6974;font-size:12px">La cartella raggruppa progetti dell'Area e non si chiude. Eliminandola, i progetti tornano direttamente nell'Area.</p>
+        <div class="mfoot"><button class="btn">Annulla</button><button class="btn pri">Crea</button></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<script>
+const side=document.getElementById('side');
+document.querySelectorAll('.app').forEach(a=>{
+  const s=side.content.cloneNode(true);
+  const k=a.dataset.on;
+  s.querySelectorAll('[data-k]').forEach(e=>{if(e.dataset.k===k)e.classList.add('on')});
+  a.prepend(s);
+});
+document.querySelectorAll('.switch button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.switch button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===b.dataset.s));
+  window.scrollTo(0,0);
+});
+</script>
+</body>
+</html>

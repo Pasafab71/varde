@@ -1,0 +1,18 @@
+# Dipendenze
+node_modules
+
+# Build
+dist
+*.tsbuildinfo
+
+# Ambiente
+.env
+.env.*
+!.env.example
+
+# Vite
+vite.config.ts.timestamp-*
+
+# Sistema
+.DS_Store
+*.local

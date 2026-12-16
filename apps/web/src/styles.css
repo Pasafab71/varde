@@ -1,0 +1,1725 @@
+/* Varde: foglio di stile unico. Prima di toccarlo leggi design.md.
+   Nessun colore scritto a mano fuori dai due blocchi di token qui sotto. */
+
+:root {
+  /* --- Tipografia: 6 gradini, niente mezzi pixel (design.md §3) --- */
+  --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --t-micro: 10px;
+  --t-piccolo: 11px;
+  --t-compatto: 12px;
+  --t-base: 13px;      /* su iPhone sale a 15px: vedi la @media in fondo */
+  --t-titolo: 16px;
+  --t-cifra: 24px;
+
+  /* --- Spazi fra blocchi: scala da 2px. Le misure dei componenti sono quelle della bozza. --- */
+  --s1: 2px;
+  --s2: 4px;
+  --s3: 6px;
+  --s4: 8px;
+  --s5: 12px;
+  --s6: 16px;
+  --s7: 24px;
+
+  /* --- Raggi --- */
+  --r-micro: 2px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-pill: 999px;
+
+  /* --- Superfici e linee --- */
+  --fondo: #f6f7f9;
+  --superficie: #ffffff;
+  --superficie-alt: #f6f7f9;     /* riquadro «dove eri rimasto», richiesta riportata, righe di gruppo */
+  --fondo-testata: #fafbfc;      /* intestazione delle sezioni e delle tabelle */
+  --chip-fondo: #f0f2f5;         /* chip della scheda nelle righe */
+  --linea: #e8ebef;
+  --linea-soft: #f0f2f5;         /* separatore fra le righe */
+  --linea-forte: #b9c2cc;        /* bordo di ciò che galleggia (Scegli giorno…) */
+  --riga-evidenza: #eceff4;      /* riga sotto il cursore */
+
+  /* --- Testo --- */
+  --testo: #131a24;
+  --testo-soffuso: #5f6974;
+
+  /* --- Accento: teal, unico --- */
+  --accento: #0c857a;
+  --accento-forte: #0f766e;
+  --accento-tenue: #d8f3ee;
+  --accento-testo: #ffffff;
+  --accento-alone: rgba(12, 133, 122, 0.4);
+
+  /* --- Stati semantici: ogni coppia è fondo tenue + testo, come i badge della bozza --- */
+  --allarme: #ca4136;
+  --allarme-tenue: #fdecea;
+  --allarme-linea: #f1c9c3;
+  --allarme-testo: #8f2018;      /* «Scaduto», «scaduto sab 14 nov» */
+  --avviso-tenue: rgba(245, 158, 11, 0.16);
+  --avviso-linea: rgba(245, 158, 11, 0.5);   /* bordo dell'attività ferma */
+  --avviso-testo: #8a3f06;       /* «rinviato 4 volte», «ferma da 3 giorni» */
+  --positivo-tenue: #dcfce7;
+  --positivo-testo: #14532d;     /* «risposta arrivata» */
+  --info-tenue: rgba(71, 85, 105, 0.1);
+  --info-testo: #334155;         /* «da rispondere», «ogni lunedì» */
+  --negativo: #b91c1c;           /* testo dei comandi che cancellano */
+  /* Il sollecito nella Settimana (0.9.0): viola, per staccarsi dalle pianificate. */
+  --sollecito-tenue: #efe9fc;
+  --sollecito-testo: #5b21b6;    /* «sollecito · Legal» */
+  --sollecito-linea: #8b5cf6;    /* il bordo tratteggiato della card */
+
+  /* Il pulsante + (0.9.0): un verde voluto, diverso dal teal, perché si stacchi da tutto il resto.
+     È un'eccezione all'accento unico, decisa con Fabrizio il 26 novembre 2026 (design.md §14). Il +
+     è un segno grafico (soglia 3:1); «Aggiungi» porta testo, quindi usa il verde più scuro. */
+  --nuova: #16a34a;
+  --nuova-hover: #15803d;
+  --nuova-testo: #ffffff;
+  --nuova-bottone: #15803d;
+  --nuova-bottone-hover: #166534;
+  --ombra-nuova: 0 6px 18px rgba(22, 163, 74, 0.35);
+
+  /* Le colonne della Settimana: un poco più scure del fondo; più scure ancora i giorni non lavorativi. */
+  --colonna-fondo: #eef0f3;
+  --colonna-non-lavorativa: #e4e7eb;
+
+  /* Le riunioni (0.10.0): la testata del gruppo «Dalla riunione» in Inbox e il riquadro «Riunioni
+     nuove» di Oggi. Un velo teal sul fondo e un bordo teal chiaro: dicono «arriva da una riunione». */
+  --riunione-fondo: #effaf7;
+  --riunione-linea: #b7e4dc;
+
+  /* L'Agenda (1° dicembre 2026, mockup agenda-calendario.html): il fuori orario tratteggiato, le fasce
+     libere (un velo teal con il bordo tratteggiato), il bordo dei blocchi delle attività, la sigla P
+     delle attività personali quando l'Agenda mostra Lavoro e Personale insieme. */
+  --fuori-orario-a: #f7f8f9;
+  --fuori-orario-b: #eef0f3;
+  --libero-fondo: #ecf8f5;
+  --libero-linea: #9fd9cd;
+  --libero-testo: #155e56;
+  --blocco-linea: #cfe0dc;
+  --personale-tenue: #fdeadc;
+  --personale-testo: #9a3412;
+  /* Gli impegni di Outlook nell'Agenda: grigi, più chiari e tratteggiati se provvisori, caldi se
+     personali. Il segno di Outlook è un quadratino blu. Il bordo arancio dice che un'attività copre un
+     impegno. */
+  --impegno-fondo: #e4e7eb;
+  --impegno-linea: #cfd5db;
+  --impegno-testo: #364350;
+  --impegno-provvisorio-fondo: #f2f4f6;
+  --impegno-provvisorio-linea: #aab4be;
+  --impegno-personale-fondo: #fbeee4;
+  --impegno-personale-linea: #efc9a8;
+  --impegno-personale-testo: #7a3e12;
+  --segno-outlook: #0a64ad;
+  --conflitto-linea: #f0a35e;
+  --conflitto-alone: #fbd9b5;
+
+  /* --- Destinazioni (alias): dicono dove va un colore che esiste già --- */
+  --bottone-primario: var(--accento);
+  --bottone-primario-hover: var(--accento-forte);
+  --bottone-primario-testo: var(--accento-testo);
+  --bottone-distruttivo: var(--allarme);
+  --bottone-distruttivo-hover: #a9342b;
+  --bottone-distruttivo-testo: #ffffff;
+  --filtro-acceso: var(--testo);             /* filtri e raggruppamenti accesi: inchiostro, non teal */
+  --filtro-acceso-testo: var(--superficie);
+  --oggi-fondo: var(--testo);                /* il giorno di oggi nel calendario di Scegli giorno… */
+  --oggi-testo: var(--superficie);
+  --prossima-fondo: #f3fbf9;                 /* la riga della prossima azione nella scheda */
+  --velo: rgba(11, 31, 29, 0.42);
+
+  /* --- Barra laterale e marchio: uguali in entrambi i temi (la barra è scura sempre) --- */
+  --superficie-scura: #0b1f1d;
+  --marchio: #ecf1f4;
+  --marchio-tessera: #0c857a;
+  --su-scuro: rgba(255, 255, 255, 0.86);
+  --su-scuro-acceso: #ffffff;
+  --su-scuro-medio: rgba(255, 255, 255, 0.72);
+  --su-scuro-soffuso: rgba(255, 255, 255, 0.62);
+  --su-scuro-fondo: rgba(255, 255, 255, 0.08);
+  --su-scuro-attivo: rgba(255, 255, 255, 0.12);
+  --su-scuro-tratteggio: rgba(255, 255, 255, 0.3);
+  --su-scuro-barra: rgba(255, 255, 255, 0.18);
+  --seg-scuro-acceso: #0c857a;
+  --seg-scuro-acceso-testo: #ffffff;
+  --conteggio-urgente: #ca4136;              /* il conteggio dell'Inbox nella barra laterale */
+  --conteggio-urgente-testo: #ffffff;
+
+  /* --- Ombre --- */
+  --ombra: 0 1px 2px rgba(18, 28, 40, 0.05), 0 1px 3px rgba(18, 28, 40, 0.04);
+  --ombra-galleggiante: 0 24px 60px rgba(0, 0, 0, 0.18);
+  --ombra-modale: 0 24px 60px rgba(12, 24, 38, 0.32);
+
+  /* --- Finestre: l'unica altezza dichiarata (il velo non partecipa alla catena flex) --- */
+  --finestra-h-max: calc(100vh - 96px);
+  --finestra-s: 420px;
+  --finestra-m: 720px;
+  --finestra-l: 1100px;
+}
+
+:root[data-tema="scuro"] {
+  --fondo: #0e1116;
+  --superficie: #161b22;
+  --superficie-alt: #1b2129;
+  --fondo-testata: #1a1f27;
+  --chip-fondo: #232a33;
+  --linea: #262d36;
+  --linea-soft: #1f252d;
+  --linea-forte: #3a434f;
+  --riga-evidenza: #1e242d;
+
+  --testo: #e6edf3;
+  --testo-soffuso: #9aa7b4;
+
+  --accento: #2dd4bf;
+  --accento-forte: #5eead4;
+  --accento-tenue: rgba(45, 212, 191, 0.18);
+  --accento-testo: #06231f;
+  --accento-alone: rgba(45, 212, 191, 0.35);
+
+  --allarme: #f87171;
+  --allarme-tenue: rgba(248, 113, 113, 0.14);
+  --allarme-linea: rgba(248, 113, 113, 0.4);
+  --allarme-testo: #fca5a5;
+  --avviso-tenue: rgba(251, 191, 36, 0.14);
+  --avviso-linea: rgba(251, 191, 36, 0.35);
+  --avviso-testo: #fcd34d;
+  --positivo-tenue: rgba(74, 222, 128, 0.16);
+  --positivo-testo: #86efac;
+  --info-tenue: rgba(163, 178, 196, 0.12);
+  --info-testo: #cbd5e1;
+  --negativo: #f87171;
+
+  /* ⚠️ In scuro il rosso pieno è chiaro, quindi il testo sopra si scurisce (come --accento-testo). */
+  --bottone-distruttivo-hover: #fca5a5;
+  --bottone-distruttivo-testo: #131a24;
+  --prossima-fondo: #15262a;
+  --sollecito-tenue: rgba(167, 139, 250, 0.16);
+  --sollecito-testo: #c4b5fd;
+  --sollecito-linea: rgba(167, 139, 250, 0.6);
+  --ombra-nuova: 0 6px 18px rgba(0, 0, 0, 0.55);
+  --colonna-fondo: #12161c;
+  --colonna-non-lavorativa: #0b0e12;
+  --riunione-fondo: #13262a;
+  --riunione-linea: rgba(45, 212, 191, 0.35);
+  --fuori-orario-a: #12161c;
+  --fuori-orario-b: #0e1116;
+  --libero-fondo: #10292a;
+  --libero-linea: rgba(45, 212, 191, 0.4);
+  --libero-testo: #5eead4;
+  --blocco-linea: #2c3a40;
+  --personale-tenue: rgba(251, 146, 60, 0.18);
+  --personale-testo: #fdba74;
+  --impegno-fondo: #29313b;
+  --impegno-linea: #3a444f;
+  --impegno-testo: #d2dae2;
+  --impegno-provvisorio-fondo: #1d232b;
+  --impegno-provvisorio-linea: #56616e;
+  --impegno-personale-fondo: #3a2a1f;
+  --impegno-personale-linea: #6b4a30;
+  --impegno-personale-testo: #fdba74;
+  --segno-outlook: #4a9ae0;
+  --conflitto-linea: #f59e0b;
+  --conflitto-alone: rgba(245, 158, 11, 0.3);
+  --velo: rgba(0, 0, 0, 0.62);
+
+  --ombra: 0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --ombra-galleggiante: 0 24px 60px rgba(0, 0, 0, 0.5);
+  --ombra-modale: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* Barre di scorrimento e controlli nativi coerenti col tema. */
+:root { color-scheme: light; }
+:root[data-tema="scuro"] { color-scheme: dark; }
+
+* { box-sizing: border-box; }
+
+/* Il documento non scorre: scorre la vista (design.md §11). */
+html, body, #root { height: 100%; }
+html, body { overflow: hidden; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--t-base);
+  line-height: 1.45;
+  background: var(--fondo);
+  color: var(--testo);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+button, input, select, textarea { font-family: var(--font); }
+
+/* ---------- Pulsanti (design.md §9) ---------- */
+button {
+  font-size: var(--t-compatto); font-weight: 500; padding: 5px 10px; border-radius: var(--r-md);
+  border: 1px solid var(--linea); background: var(--superficie); color: var(--testo);
+  cursor: pointer; white-space: nowrap;
+  transition: border-color .12s, color .12s, background .12s, box-shadow .12s;
+}
+button:hover:not(:disabled) { border-color: var(--accento); color: var(--accento); }
+button:focus-visible { outline: none; border-color: var(--accento); box-shadow: 0 0 0 3px var(--accento-tenue); }
+button:disabled { opacity: 0.45; cursor: default; }
+button.primario { background: var(--bottone-primario); color: var(--bottone-primario-testo); border-color: var(--bottone-primario); font-weight: 600; }
+button.primario:hover:not(:disabled) { background: var(--bottone-primario-hover); border-color: var(--bottone-primario-hover); color: var(--bottone-primario-testo); }
+button.pericolo { color: var(--negativo); }
+button.pericolo:hover:not(:disabled) { border-color: var(--negativo); color: var(--negativo); }
+button.distruttivo { background: var(--bottone-distruttivo); color: var(--bottone-distruttivo-testo); border-color: var(--bottone-distruttivo); font-weight: 600; }
+button.distruttivo:hover:not(:disabled) { background: var(--bottone-distruttivo-hover); border-color: var(--bottone-distruttivo-hover); color: var(--bottone-distruttivo-testo); }
+
+a:focus-visible { outline: 2px solid var(--accento); outline-offset: 2px; }
+
+/* ---------- Guscio ---------- */
+.app { height: 100%; display: flex; overflow: hidden; }
+.principale { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
+
+/* Barra laterale: scura in entrambi i temi (bozza: .side). Larga quanto la riga più lunga fra quelle
+   aperte, da 248 px (la bozza) fino a 400 px e mai più di un terzo della finestra: oltre, il nome si
+   tronca con i puntini. Aprendo un gruppo con un nome più lungo la barra si allarga. */
+.barra-laterale {
+  flex: 0 0 auto; width: max-content; min-width: 248px; max-width: min(400px, 33vw); overflow-y: auto;
+  background: var(--superficie-scura); color: var(--su-scuro);
+  padding: 16px 10px; display: flex; flex-direction: column; gap: 16px;
+  scrollbar-width: thin; scrollbar-color: var(--su-scuro-barra) transparent;
+}
+.marchio {
+  display: flex; align-items: center; gap: var(--s4); padding: 0 8px;
+  font-size: var(--t-titolo); font-weight: 800; color: var(--marchio);
+}
+.marchio-tessera { width: 22px; height: 22px; flex: 0 0 22px; display: block; }
+
+/* Interruttore Lavoro/Personale (bozza: .seg). Due varianti: scura nella barra, chiara sul telefono. */
+.contesto { display: flex; border-radius: var(--r-md); padding: 2px; gap: 2px; }
+.contesto button {
+  flex: 1; border: 0; border-radius: var(--r-sm); font-weight: 600; background: transparent;
+  padding: 7px 0; transition: background .12s, color .12s;
+}
+.contesto.scura { background: var(--su-scuro-fondo); }
+.contesto.scura button { color: var(--su-scuro-medio); font-size: var(--t-compatto); }
+.contesto.scura button:hover:not([aria-pressed="true"]) { color: var(--su-scuro-acceso); background: var(--su-scuro-fondo); }
+.contesto.scura button[aria-pressed="true"] { background: var(--seg-scuro-acceso); color: var(--seg-scuro-acceso-testo); }
+.contesto.chiara { background: var(--linea); }
+.contesto.chiara button { color: var(--testo); font-size: var(--t-base); min-height: 44px; }
+.contesto.chiara button[aria-pressed="true"] { background: var(--bottone-primario); color: var(--bottone-primario-testo); }
+/* La voce già accesa non reagisce al passaggio: suggerirebbe che cliccandola succeda qualcosa. */
+.contesto button[aria-pressed="true"]:hover { cursor: default; }
+.contesto button:focus-visible { box-shadow: 0 0 0 2px var(--accento-alone); }
+/*
+ * Il numeretto sull'altro contesto: quante cose ci sono da fare oggi lì. Rosso pieno, a cavallo
+ * dell'angolo in alto a destra, come i numeretti delle app sull'iPhone. Stessi colori del conteggio
+ * dell'Inbox.
+ */
+.contesto button { position: relative; }
+.numeretto {
+  position: absolute; top: -7px; right: -4px; min-width: 18px; height: 18px; padding: 0 5px;
+  display: inline-flex; align-items: center; justify-content: center; border-radius: var(--r-pill);
+  background: var(--conteggio-urgente); color: var(--conteggio-urgente-testo);
+  font-size: var(--t-piccolo); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums;
+}
+
+/* Voci di navigazione (bozza: .nav a). */
+.nav { display: flex; flex-direction: column; gap: 1px; }
+.nav a {
+  display: flex; justify-content: space-between; align-items: center;
+  color: var(--su-scuro); text-decoration: none; padding: 7px 10px; border-radius: var(--r-sm);
+  font-size: var(--t-base);
+}
+.nav a:hover:not([aria-current="page"]) { background: var(--su-scuro-fondo); color: var(--su-scuro-acceso); }
+.nav a[aria-current="page"] { background: var(--su-scuro-attivo); color: var(--su-scuro-acceso); font-weight: 600; }
+.nav a:focus-visible { outline: 2px solid var(--accento-alone); outline-offset: 0; }
+.nav .conteggio { font-size: var(--t-piccolo); color: var(--su-scuro-soffuso); }
+.nav .conteggio.urgente { background: var(--conteggio-urgente); color: var(--conteggio-urgente-testo); border-radius: var(--r-pill); padding: 1px 7px; }
+
+/* Il numero di versione, in fondo: è un comando che apre lo storico, scritto come testo. */
+.barra-piede { margin-top: auto; padding: 0 10px; }
+.versione {
+  background: none; border: none; padding: 0; text-align: left;
+  font-size: var(--t-piccolo); font-weight: 600; color: var(--su-scuro-soffuso);
+}
+.versione:hover:not(:disabled) { color: var(--su-scuro); text-decoration: underline; border-color: transparent; }
+.versione:focus-visible { box-shadow: none; outline: 2px solid var(--accento-alone); outline-offset: 2px; }
+
+/* Banda di errore dell'accesso o della rete, in cima alla vista. */
+.banda-errore {
+  flex-shrink: 0; display: flex; align-items: center; gap: var(--s5); flex-wrap: wrap;
+  background: var(--allarme-tenue); color: var(--allarme-testo); border-bottom: 1px solid var(--allarme-linea);
+  padding: var(--s4) 28px; font-size: var(--t-compatto); font-weight: 600;
+}
+.banda-errore span { flex: 1; min-width: 0; }
+
+/* ---------- La vista (bozza: .main, .head) ---------- */
+.vista { flex: 1; min-height: 0; overflow-y: auto; padding: 20px 28px 32px; display: flex; flex-direction: column; gap: 18px; }
+.vista-testa { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s5); flex-wrap: wrap; }
+.vista-testa h1 { margin: 0; font-size: var(--t-cifra); font-weight: 700; }
+.vista-corpo { display: flex; flex-direction: column; gap: 18px; }
+/* I blocchi di una vista non si restringono: con `overflow: hidden` (le sezioni) il loro minimo
+   sarebbe zero, e quando la vista scorre (sull'iPhone) si schiaccerebbero tagliando le righe. */
+.vista-corpo > *, .colonna-principale > * { flex-shrink: 0; }
+.sotto { font-size: var(--t-compatto); color: var(--testo-soffuso); }
+.vuoto { margin: 0; font-size: var(--t-base); color: var(--testo-soffuso); }
+
+/* Sezione a riquadro con intestazione (bozza: .sec, .sech, .row). */
+.sezione { display: flex; flex-direction: column; background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--r-lg); overflow: hidden; }
+.elenco-voci a {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 9px 14px; border-bottom: 1px solid var(--linea-soft);
+  color: var(--testo); text-decoration: none; font-weight: 500;
+}
+.elenco-voci a:last-child { border-bottom: 0; }
+.elenco-voci a:hover { background: var(--riga-evidenza); }
+.elenco-voci a::after { content: "›"; color: var(--testo-soffuso); }
+.piede-versione { text-align: center; }
+.piede-versione .versione { color: var(--testo-soffuso); }
+.piede-versione .versione:hover:not(:disabled) { color: var(--testo); }
+
+/* Parti solo del telefono: nascoste sul Mac. */
+.tel-testa, .barra-in-basso { display: none; }
+
+/* ---------- Finestre (design.md §10) ---------- */
+.overlay {
+  position: fixed; inset: 0; background: var(--velo);
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: var(--s7); z-index: 50;
+}
+.modale {
+  background: var(--superficie); border-radius: var(--r-lg);
+  width: var(--finestra-m); max-width: 100%; max-height: var(--finestra-h-max);
+  box-shadow: var(--ombra-modale); display: flex; flex-direction: column; overflow: hidden;
+}
+.modale.f-s { width: var(--finestra-s); }
+.modale.f-m { width: var(--finestra-m); }
+.modale.f-l { width: var(--finestra-l); }
+.modale h2 { margin: 0; font-size: var(--t-titolo); }
+.modale-header {
+  flex-shrink: 0; background: var(--superficie); display: flex; align-items: center;
+  gap: var(--s5); padding: var(--s5) var(--s7); border-bottom: 1px solid var(--linea);
+}
+.modale-header > h2 { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.modale-sub { font-weight: 400; font-size: var(--t-base); color: var(--testo-soffuso); }
+.modale-titolo-contesto { color: var(--testo-soffuso); font-weight: 400; }
+.modale-body { flex: 1; min-height: 0; padding: var(--s6) var(--s7); overflow: auto; }
+.modale-piede {
+  flex-shrink: 0; display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap;
+  gap: var(--s4); padding: var(--s5) var(--s7); border-top: 1px solid var(--linea); background: var(--superficie);
+}
+.modale-piede .piede-distruttiva { margin-right: auto; }
+.modale-piede .piede-info { margin-right: auto; font-size: var(--t-piccolo); color: var(--testo-soffuso); min-width: 0; }
+.modale-chiudi {
+  flex-shrink: 0; border: none; background: none; padding: 0 var(--s2);
+  font-size: var(--t-base); line-height: 1; color: var(--testo-soffuso);
+}
+.modale-chiudi:hover:not(:disabled) { color: var(--testo); background: none; border-color: transparent; }
+.modale-banda-errore {
+  flex-shrink: 0; background: var(--allarme-tenue); color: var(--allarme-testo);
+  border-bottom: 1px solid var(--allarme-linea);
+  padding: var(--s4) var(--s7); font-size: var(--t-compatto); font-weight: 600; white-space: pre-line;
+}
+
+/* ---------- Storico delle versioni ---------- */
+.ver-corpo { display: flex; min-height: 0; flex: 1; padding: 0; overflow: hidden; }
+.ver-elenco {
+  flex: 0 0 260px; min-height: 0; overflow-y: auto;
+  border-right: 1px solid var(--linea); background: var(--superficie-alt); padding: var(--s4) 0;
+}
+.ver-famiglia + .ver-famiglia { margin-top: var(--s5); }
+.ver-famiglia-tit {
+  padding: var(--s2) var(--s5); font-size: var(--t-piccolo); font-weight: 700;
+  text-transform: uppercase; letter-spacing: .04em; color: var(--testo-soffuso);
+}
+.ver-voce {
+  display: grid; grid-template-columns: auto 1fr; gap: 0 var(--s3); width: 100%;
+  background: none; border: none; border-left: 2px solid transparent; border-radius: 0;
+  padding: var(--s3) var(--s5); text-align: left; cursor: pointer; color: var(--testo); white-space: normal;
+}
+.ver-voce:hover:not(:disabled) { background: var(--riga-evidenza); border-color: transparent; color: var(--testo); }
+.ver-voce.attiva, .ver-voce.attiva:hover:not(:disabled) { background: var(--superficie); border-left-color: var(--accento); }
+.ver-num { font-size: var(--t-piccolo); font-weight: 700; color: var(--testo-soffuso); }
+.ver-voce.attiva .ver-num { color: var(--accento-forte); }
+.ver-tit { grid-column: 1 / -1; font-size: var(--t-compatto); line-height: 1.35; color: var(--testo-soffuso); }
+.ver-voce.attiva .ver-tit { color: var(--testo); }
+.ver-qui { justify-self: start; font-size: var(--t-micro); font-weight: 700; color: var(--accento-forte); background: var(--accento-tenue); border-radius: var(--r-pill); padding: 0 var(--s3); }
+.ver-note { flex: 1; min-width: 0; min-height: 0; overflow-y: auto; padding: var(--s6) var(--s7); }
+.ver-note-testa { margin-bottom: var(--s6); }
+.ver-note h3 { font-size: var(--t-titolo); margin: 0; }
+.ver-meta { margin: var(--s2) 0 0; font-size: var(--t-piccolo); color: var(--testo-soffuso); }
+.ver-sez + .ver-sez { margin-top: var(--s6); }
+.ver-sez h4 {
+  margin: 0 0 var(--s3); font-size: var(--t-piccolo); font-weight: 700;
+  text-transform: uppercase; letter-spacing: .04em; color: var(--testo-soffuso);
+}
+.ver-sez ul { margin: 0; padding-left: var(--s6); }
+.ver-sez li { margin-bottom: var(--s3); line-height: 1.5; }
+.ver-sez li:last-child { margin-bottom: 0; }
+
+/* ---------- Barra laterale: elenco delle schede (bozza: .lbl, .sch, .newb) ---------- */
+.elenco-schede { display: flex; flex-direction: column; gap: 1px; }
+.etichetta-gruppo {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding: 0 10px 4px;
+  font-size: var(--t-piccolo); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--su-scuro-soffuso);
+}
+.gruppo-titolo, .voce-scheda {
+  display: flex; align-items: center; gap: var(--s4); width: 100%; text-align: left;
+  padding: 6px 10px; border: 0; border-radius: var(--r-sm); background: none;
+  color: var(--su-scuro); font-size: var(--t-base); font-weight: 400; text-decoration: none;
+}
+.gruppo-titolo:hover:not(:disabled), .voce-scheda:hover { background: var(--su-scuro-fondo); color: var(--su-scuro-acceso); border-color: transparent; }
+.voce-scheda { padding-left: 28px; }
+.voce-scheda[aria-current="page"] { background: var(--su-scuro-attivo); color: var(--su-scuro-acceso); }
+.triangolo { display: block; width: 12px; height: 12px; flex: 0 0 12px; color: var(--su-scuro-medio); transition: transform .15s ease; }
+.triangolo.aperto { transform: rotate(90deg); }
+.elenco-schede .t { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.elenco-schede .p { font-size: var(--t-piccolo); color: var(--su-scuro-soffuso); }
+.pallino { width: 9px; height: 9px; flex: 0 0 9px; border-radius: 50%; }
+.vuoto-scuro { padding: 2px 10px; font-size: var(--t-piccolo); color: var(--su-scuro-soffuso); }
+.nuova-scheda {
+  width: 100%; border: 1px dashed var(--su-scuro-tratteggio); background: transparent; color: var(--su-scuro);
+  font-size: var(--t-compatto); font-weight: 600; padding: 8px; border-radius: var(--r-md);
+}
+.nuova-scheda:hover:not(:disabled) { border-color: var(--su-scuro-acceso); color: var(--su-scuro-acceso); }
+.barra-piede { display: flex; flex-direction: column; gap: 10px; padding: 0; }
+.barra-piede .versione { padding: 0 10px; }
+
+/* Lo stesso elenco in Altro, sull'iPhone: su fondo chiaro. */
+.schede-in-altro { padding: 10px 0; }
+.schede-in-altro .etichetta-gruppo,
+.schede-in-altro .triangolo, .schede-in-altro .elenco-schede .p { color: var(--testo-soffuso); }
+.schede-in-altro .gruppo-titolo, .schede-in-altro .voce-scheda { color: var(--testo); }
+.schede-in-altro .gruppo-titolo:hover:not(:disabled), .schede-in-altro .voce-scheda:hover { background: var(--riga-evidenza); color: var(--testo); }
+.schede-in-altro .vuoto-scuro { color: var(--testo-soffuso); }
+.schede-in-altro .nuova-scheda { width: auto; margin: 10px 10px 0; border-color: var(--linea-forte); color: var(--testo); }
+.schede-in-altro .nuova-scheda:hover:not(:disabled) { border-color: var(--accento); color: var(--accento); }
+
+/* ---------- Oggi ---------- */
+.nota-testa, .nota { font-size: var(--t-piccolo); color: var(--testo-soffuso); }
+
+/* Il campo di aggiunta (bozza: .quick): nuova Area, appunto in Inbox, task di una scheda. */
+.rapida {
+  display: flex; gap: var(--s4); align-items: center;
+  background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--r-md); padding: 8px 12px;
+}
+.rapida input { flex: 1; min-width: 0; border: 0; font-size: var(--t-base); outline: none; background: transparent; color: var(--testo); padding: 0; }
+.rapida select { border: 0; background: transparent; color: var(--testo-soffuso); font-size: var(--t-compatto); max-width: 220px; }
+.rapida select:focus-visible { outline: 2px solid var(--accento-alone); border-radius: var(--r-sm); }
+.rapida .suggerimento { font-size: var(--t-piccolo); color: var(--testo-soffuso); white-space: nowrap; }
+/* La testata di un'Area: il nome con il conteggio, e i comandi a destra. */
+.testa-area { flex-wrap: wrap; }
+.testa-area h2 .conteggio-sezione { font-weight: 400; text-transform: none; letter-spacing: 0; }
+/* Le tabelle delle Aree hanno le stesse colonne, così si leggono in fila da un'Area all'altra. */
+.tabella-aree { table-layout: fixed; }
+.tabella-aree .colonna-scheda { width: 32%; }
+.tabella-aree .colonna-stato { width: 12%; }
+.tabella-aree .colonna-fatte { width: 8%; }
+.tabella-aree .colonna-scadenza { width: 13%; }
+.rapida-passo { border: 0; border-top: 1px solid var(--linea-soft); border-radius: 0; }
+
+/* Le sezioni (bozza: .sec, .sech). */
+.sezione-testa {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s4);
+  padding: 9px 14px; border-bottom: 1px solid var(--linea); background: var(--fondo-testata);
+}
+.sezione-testa h2 { margin: 0; font-size: var(--t-piccolo); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--testo-soffuso); }
+.sezione-testa h2.rossa { color: var(--allarme-testo); }
+.conteggio-sezione { font-size: var(--t-piccolo); color: var(--testo-soffuso); }
+.sezione.sopra { box-shadow: 0 0 0 2px var(--accento-alone); }
+
+/* La riga di un'attività (bozza: .row). */
+.riga { display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-bottom: 1px solid var(--linea-soft); }
+.riga:last-child { border-bottom: 0; }
+.riga:hover { background: var(--riga-evidenza); }
+.riga.prossima { background: var(--prossima-fondo); }
+.riga.selezionata { background: var(--riga-evidenza); }
+.riga.sopra { box-shadow: inset 0 2px 0 var(--accento); }
+.riga[draggable="true"] { cursor: grab; }
+input[type="checkbox"] { width: 18px; height: 18px; flex: 0 0 18px; margin: 0; accent-color: var(--accento); }
+.riga-corpo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.riga-titolo {
+  background: none; border: 0; padding: 0; border-radius: 0; text-align: left; white-space: normal;
+  font-size: var(--t-base); font-weight: 500; color: var(--testo); cursor: pointer;
+}
+.riga-titolo:hover:not(:disabled) { color: var(--testo); text-decoration: underline; border-color: transparent; }
+.riga-titolo:focus-visible { box-shadow: none; outline: 2px solid var(--accento-alone); outline-offset: 2px; }
+.riga-titolo.fatta { text-decoration: line-through; color: var(--testo-soffuso); }
+.riga-titolo.piu-avanti { color: var(--testo-soffuso); }
+.riga-comandi { display: flex; gap: var(--s2); }
+.posto { width: 18px; flex: 0 0 18px; text-align: center; font-size: var(--t-piccolo); font-weight: 700; color: var(--accento-forte); }
+.posto.numero-passo { color: var(--testo-soffuso); }
+.posto-libero {
+  width: 100%; background: none; border: 0; border-radius: 0; padding: 9px 14px; white-space: normal;
+  font-size: var(--t-compatto); font-weight: 400; color: var(--testo-soffuso); text-align: center;
+}
+.posto-libero:hover:not(:disabled) { background: var(--riga-evidenza); color: var(--testo); border-color: transparent; }
+.meta { display: flex; gap: var(--s3); flex-wrap: wrap; align-items: center; font-size: var(--t-piccolo); color: var(--testo-soffuso); }
+
+/* Il chip della scheda (bozza: .chip) e i badge (bozza: .b). */
+.chip {
+  display: inline-flex; align-items: center; gap: 5px; font-size: var(--t-piccolo); color: var(--testo); text-decoration: none;
+  padding: 1px 7px 1px 5px; border-radius: var(--r-sm); background: var(--chip-fondo);
+}
+a.chip:hover { text-decoration: underline; }
+.chip i { width: 8px; height: 8px; border-radius: var(--r-micro); display: inline-block; }
+.b { display: inline-flex; align-items: center; font-size: var(--t-piccolo); font-weight: 600; padding: 1px 7px; border-radius: var(--r-pill); white-space: nowrap; }
+.b.rosso { background: var(--allarme-tenue); color: var(--allarme-testo); }
+.b.avv { background: var(--avviso-tenue); color: var(--avviso-testo); }
+.b.ok { background: var(--positivo-tenue); color: var(--positivo-testo); }
+.b.info { background: var(--info-tenue); color: var(--info-testo); }
+.b.acc { background: var(--accento-tenue); color: var(--accento-forte); }
+
+
+/* La scelta di un'attività per Prima di tutto. */
+.scelte { display: flex; flex-direction: column; }
+.scelta {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; text-align: left; white-space: normal;
+  padding: 10px 0; border: 0; border-bottom: 1px solid var(--linea-soft); border-radius: 0; background: none;
+  font-size: var(--t-base); font-weight: 500;
+}
+.scelta:hover:not(:disabled) { background: var(--riga-evidenza); color: var(--testo); border-color: var(--linea-soft); }
+
+/* ---------- Scegli giorno… (bozza: il riquadro «Sposta a») ---------- */
+.scelta-giorno {
+  position: fixed; z-index: 60;
+  background: var(--superficie); border: 1px solid var(--linea-forte); border-radius: var(--r-lg);
+  box-shadow: var(--ombra-galleggiante); padding: 12px; display: flex; flex-direction: column; gap: 10px;
+}
+.scelta-titolo { font-size: var(--t-piccolo); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--testo-soffuso); }
+.scelta-scorciatoie { display: flex; gap: var(--s2); flex-wrap: wrap; }
+.scelta-scorciatoie button { font-weight: 600; padding: 5px 9px; }
+.calendario-testa { display: flex; align-items: center; justify-content: space-between; font-size: var(--t-compatto); font-weight: 600; }
+.calendario-freccia { border: 0; background: none; padding: 0 var(--s4); font-size: var(--t-titolo); line-height: 1; color: var(--testo-soffuso); }
+.calendario-griglia { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; text-align: center; font-size: var(--t-compatto); }
+.calendario-intestazione { color: var(--testo-soffuso); padding: 2px 0; }
+.giorno { border: 0; background: none; padding: 4px 0; border-radius: var(--r-sm); font-size: var(--t-compatto); font-weight: 400; color: var(--testo); }
+.giorno:hover:not(:disabled) { background: var(--riga-evidenza); color: var(--testo); border-color: transparent; }
+.giorno.spento { color: var(--testo-soffuso); }
+.giorno.pianificata { box-shadow: inset 0 0 0 1px var(--linea-forte); }
+.giorno.oggi, .giorno.oggi:hover:not(:disabled) { background: var(--oggi-fondo); color: var(--oggi-testo); }
+.giorno.scadenza, .giorno.scadenza:hover:not(:disabled) { background: var(--accento-tenue); color: var(--accento-forte); font-weight: 700; }
+
+/* ---------- Tutte le attività (bozza: .tabs, .tbl) ---------- */
+.filtri { display: flex; gap: var(--s2); flex-wrap: wrap; }
+.filtri button { font-weight: 500; padding: 5px 10px; border-radius: var(--r-pill); }
+.filtri button[aria-pressed="true"], .filtri button[aria-pressed="true"]:hover:not(:disabled) {
+  background: var(--filtro-acceso); color: var(--filtro-acceso-testo); border-color: var(--filtro-acceso); cursor: default;
+}
+.scorre-in-largo { overflow-x: auto; }
+.tabella { width: 100%; border-collapse: collapse; font-size: var(--t-compatto); }
+.tabella th {
+  text-align: left; font-size: var(--t-piccolo); font-weight: 700; color: var(--testo-soffuso);
+  padding: 7px 10px; border-bottom: 1px solid var(--linea); background: var(--fondo-testata); white-space: nowrap;
+}
+.tabella td { padding: 8px 10px; border-bottom: 1px solid var(--linea-soft); vertical-align: middle; }
+.tabella tr:hover td { background: var(--riga-evidenza); }
+.tabella tr.gruppo td, .tabella tr.gruppo:hover td {
+  background: var(--superficie-alt); font-size: var(--t-piccolo); font-weight: 700; color: var(--testo-soffuso);
+  letter-spacing: .04em; text-transform: uppercase;
+}
+.tabella tr.gruppo.rosso td { color: var(--allarme-testo); }
+.tabella .riga-titolo { font-size: inherit; }
+.tabella .numero { text-align: right; }
+.colonna-casella { width: 28px; }
+.nascosto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Scheda (bozza: scheda.html) ---------- */
+.testa-scheda { display: flex; flex-direction: column; gap: var(--s4); }
+.titolo-scheda { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.titolo-scheda h1 { margin: 0; font-size: var(--t-cifra); font-weight: 700; }
+.pallino-scheda { width: 14px; height: 14px; border-radius: 4px; flex: 0 0 14px; }
+.comandi-scheda { display: flex; align-items: center; gap: var(--s5); flex-wrap: wrap; }
+.avanzamento { flex: 0 0 220px; height: 6px; border-radius: var(--r-pill); background: var(--linea); overflow: hidden; }
+.avanzamento > div { height: 6px; }
+.interruttore { display: flex; background: var(--linea); border-radius: var(--r-md); padding: 2px; gap: 2px; }
+.interruttore button { border: 0; background: transparent; font-weight: 600; padding: 5px 10px; border-radius: var(--r-sm); color: var(--testo); }
+.interruttore button:hover:not(:disabled) { background: var(--superficie); color: var(--testo); }
+.interruttore button[aria-pressed="true"], .interruttore button[aria-pressed="true"]:hover:not(:disabled) {
+  background: var(--bottone-primario); color: var(--bottone-primario-testo); cursor: default;
+}
+.colonne-scheda { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
+.colonna-principale { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.colonna-dettaglio { flex: 1 1 320px; min-width: 0; }
+.dettaglio-corpo { padding: 14px; display: flex; flex-direction: column; gap: var(--s5); }
+.comandi-dettaglio { display: flex; gap: var(--s3); flex-wrap: wrap; align-items: center; }
+.comandi-dettaglio .piede-distruttiva, .comandi-dettaglio .piede-info { margin-right: auto; }
+.comandi-dettaglio .piede-info { font-size: var(--t-piccolo); color: var(--testo-soffuso); }
+.vuoto.riga { font-size: var(--t-compatto); }
+
+/* ---------- Campi (dettaglio e finestre) ---------- */
+.campi-attivita { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s5); }
+.campo { display: flex; flex-direction: column; gap: var(--s2); min-width: 0; }
+.campo.largo, .campi-attivita > .campo:only-child { grid-column: 1 / -1; }
+.modale .campi-attivita { grid-template-columns: minmax(0, 1fr); }
+.campo label { font-size: var(--t-piccolo); font-weight: 600; color: var(--testo-soffuso); }
+.campo input, .campo select, .campo textarea {
+  font-size: var(--t-base); padding: 6px 8px; border: 1px solid var(--linea); border-radius: var(--r-md);
+  background: var(--superficie); color: var(--testo); min-width: 0; width: 100%;
+}
+.campo textarea { resize: vertical; line-height: 1.45; }
+.campo input:focus, .campo select:focus, .campo textarea:focus {
+  outline: none; border-color: var(--accento); box-shadow: 0 0 0 3px var(--accento-tenue);
+}
+.campo.in-errore input, .campo.in-errore textarea { border-color: var(--negativo); }
+.campo-errore { min-height: 16px; font-size: var(--t-piccolo); color: var(--negativo); }
+.campo-con-comandi { display: flex; gap: var(--s2); flex-wrap: wrap; align-items: center; }
+.campo-con-comandi input, .campo-con-comandi select { flex: 1 1 100%; width: auto; }
+.modale p { margin: 0; }
+
+/* La tavolozza dei colori delle schede: i colori sono dati, non token (design.md §4). */
+/* 32 colori dal 1° dicembre 2026: otto per riga, per tinta. Sull'iPhone quattro per riga, alti 44 px. */
+.tavolozza { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+@media (max-width: 699px) {
+  .tavolozza { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tavolozza .tassello { aspect-ratio: auto; min-height: 44px; }
+}
+.tassello { aspect-ratio: 1; padding: 0; border: 0; border-radius: var(--r-md); }
+.tassello[aria-pressed="true"] { outline: 2px solid var(--testo); outline-offset: 2px; }
+
+/* Parti solo del telefono: nascoste sul Mac. */
+.solo-telefono { display: none; }
+
+/* ---------- iPhone: sotto i 700px (design.md §8) ---------- */
+@media (max-width: 699px) {
+  :root { --t-base: 15px; }
+
+  .app { flex-direction: column; }
+  .barra-laterale { display: none; }
+
+  /* In cima: l'interruttore del contesto (bozza: .ph .top). Fermo, non scorre con la vista. */
+  .tel-testa { display: block; flex-shrink: 0; padding: 20px 16px 0; }
+
+  .banda-errore { padding: var(--s4) 16px; }
+
+  /* La testata della vista resta ferma, scorre solo il corpo (bozza: .ph .list). */
+  .vista { overflow: hidden; padding: 0; gap: 0; }
+  .vista-testa { flex-shrink: 0; padding: 10px 16px 10px; }
+  .vista-corpo { flex: 1; min-height: 0; overflow-y: auto; padding: 0 12px 16px; gap: 12px; }
+
+  /* `:root` alza la precedenza: le parti del Mac restano nascoste anche se una regola scritta più
+     in basso dà loro un display (per esempio la striscia In corso). */
+  :root .solo-mac { display: none; }
+  span.solo-telefono { display: inline; }
+
+  .riga { padding: 12px; min-height: 56px; }
+  .testa-scheda { flex-shrink: 0; padding: 10px 16px; }
+  .avanzamento { flex-basis: 120px; }
+  .campi-attivita { grid-template-columns: minmax(0, 1fr); }
+  .giorno { padding: 10px 0; }
+
+  .elenco-voci a { padding: 12px; min-height: 56px; }
+  .piede-versione .versione { min-height: 44px; }
+
+  /* La barra in basso (bozza: .ph .tabbar). Il margine inferiore lascia libero l'indicatore Home. */
+  .barra-in-basso {
+    display: flex; flex-shrink: 0; justify-content: space-around;
+    background: var(--superficie); border-top: 1px solid var(--linea);
+    padding: 8px 0 max(26px, env(safe-area-inset-bottom));
+  }
+  .barra-in-basso a {
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 3px;
+    min-width: 56px; min-height: 44px;
+    font-size: var(--t-piccolo); color: var(--testo-soffuso); text-decoration: none;
+  }
+  .barra-in-basso a[aria-current="page"] { color: var(--accento-forte); font-weight: 700; }
+  .barra-in-basso svg { width: 22px; height: 22px; }
+
+  /* Le finestre prendono tutta la larghezza, con 8px di margine. */
+  .overlay { padding: var(--s4); }
+  .modale.f-s, .modale.f-m, .modale.f-l { width: 100%; }
+  .modale-header, .modale-body, .modale-piede { padding-left: var(--s6); padding-right: var(--s6); }
+  .ver-corpo { display: block; overflow-y: auto; }
+  .ver-elenco { border-right: none; border-bottom: 1px solid var(--linea); }
+  .ver-note { overflow: visible; padding: var(--s6); }
+  .modale-chiudi { min-width: 44px; min-height: 44px; }
+}
+
+/* ---------- Delega (bozza: scheda.html, dettaglio di un passo delegato) ---------- */
+.blocco-delega { display: flex; flex-direction: column; gap: var(--s4); margin-bottom: var(--s5); }
+.griglia-delega { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; font-size: var(--t-compatto); }
+.forte { font-weight: 600; }
+.tabella .cella-titolo { font-weight: 500; }
+
+/* ---------- In corso (bozza: oggi.html .focus e .fc; le altre viste .fstrip) ---------- */
+.striscia-completa { display: flex; flex-direction: column; gap: var(--s4); }
+.striscia-testa { display: flex; justify-content: space-between; align-items: center; gap: var(--s4); }
+.striscia-testa h2 { margin: 0; font-size: var(--t-piccolo); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--testo-soffuso); }
+.avviso-in-corso { font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--avviso-testo); }
+.barra-laterale .avviso-in-corso { color: var(--su-scuro-medio); }
+.griglia-in-corso { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.griglia-in-corso.dentro-sezione { padding: 10px 14px; }
+.card-in-corso {
+  background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--r-lg);
+  padding: 10px 12px 10px 14px; display: flex; flex-direction: column; gap: var(--s3); position: relative; overflow: hidden;
+}
+.card-in-corso.ferma { border-color: var(--avviso-linea); }
+.card-in-corso .barra-colore { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
+.card-nome { display: flex; justify-content: space-between; align-items: center; gap: var(--s4); font-weight: 700; font-size: var(--t-base); }
+.card-nome a { color: var(--testo); text-decoration: none; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-nome a:hover { text-decoration: underline; }
+.card-prossima { font-size: var(--t-compatto); }
+.card-prossima b { font-weight: 600; }
+.card-ripresa { font-size: var(--t-compatto); line-height: 1.45; color: var(--testo); background: var(--superficie-alt); border-radius: var(--r-md); padding: 6px 8px; white-space: pre-line; }
+.card-ripresa.vuota { color: var(--testo-soffuso); }
+.card-piede { font-size: var(--t-piccolo); color: var(--testo-soffuso); display: flex; justify-content: space-between; align-items: center; gap: var(--s3); }
+.card-piede button { border: 0; background: transparent; color: var(--accento-forte); font-weight: 600; font-size: var(--t-piccolo); padding: 0; }
+.card-piede button:hover:not(:disabled) { text-decoration: underline; color: var(--accento-forte); }
+.striscia-compatta { display: flex; gap: var(--s4); flex-wrap: wrap; }
+.striscia-compatta a {
+  display: flex; align-items: center; gap: var(--s3); background: var(--superficie); border: 1px solid var(--linea);
+  border-radius: var(--r-md); padding: 5px 10px; text-decoration: none; color: var(--testo); font-size: var(--t-compatto); max-width: 100%;
+}
+.striscia-compatta a:hover { border-color: var(--accento); }
+.striscia-compatta i { width: 8px; height: 8px; border-radius: var(--r-micro); display: inline-block; flex: 0 0 8px; }
+.striscia-compatta span { color: var(--testo-soffuso); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* «Dove eri rimasto» nella scheda */
+.riquadro-ripresa { border-color: var(--linea-forte); }
+.ripresa-corpo { padding: 10px 14px; display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+.ripresa-testo { flex: 1; min-width: 240px; line-height: 1.5; font-size: var(--t-base); white-space: pre-line; }
+.ripresa-testo.vuota { color: var(--testo-soffuso); font-size: var(--t-compatto); }
+
+/* Barra laterale: l'elenco delle Aree (design.md §14). Il titolo «Aree» apre la vista Aree e il nome
+   di un'Area apre la sua pagina. La freccia accanto apre e chiude l'elenco o il gruppo. */
+.elenco-schede .freccia {
+  display: flex; align-items: center; align-self: stretch; flex: 0 0 auto;
+  border: 0; border-radius: var(--r-sm); background: none; color: inherit; font-size: inherit; text-align: left;
+}
+.elenco-schede .freccia:hover:not(:disabled) { background: none; }
+.elenco-schede .freccia:hover:not(:disabled) .triangolo { color: var(--su-scuro-acceso); }
+.elenco-schede .freccia:focus-visible { box-shadow: none; outline: 2px solid var(--accento-alone); outline-offset: -2px; }
+.testa-aree { justify-content: flex-start; gap: 0; padding-left: 0; }
+.testa-aree .freccia { padding: 2px var(--s4) 2px 10px; }
+.testa-aree a { color: inherit; text-decoration: none; }
+.testa-aree a:hover, .testa-aree a[aria-current="page"] { color: var(--su-scuro-acceso); }
+.gruppo-area { padding: 0; gap: 0; }
+.gruppo-area .vai-area {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--s4);
+  padding: 6px 10px 6px 0; color: inherit; text-decoration: none;
+}
+.gruppo-area .vai-area:focus-visible { outline: 2px solid var(--accento-alone); outline-offset: -2px; }
+.gruppo-titolo.attuale { background: var(--su-scuro-attivo); color: var(--su-scuro-acceso); }
+/* Le schede in corso stanno in cima alla loro Area, in evidenza. */
+.voce-scheda.in-corso { font-weight: 600; color: var(--su-scuro-acceso); }
+.elenco-schede .separata { display: flex; flex-direction: column; gap: 1px; margin-top: var(--s5); }
+
+/* Lo stesso elenco in Altro, sull'iPhone. */
+.schede-in-altro .testa-aree a:hover { color: var(--testo); }
+.schede-in-altro .freccia:hover:not(:disabled) .triangolo { color: var(--testo); }
+.schede-in-altro .voce-scheda.in-corso { color: var(--testo); }
+
+/* Pagina di un'Area: le schede chiuse. */
+.riga-chiusa { justify-content: space-between; flex-wrap: wrap; }
+
+/* Un giorno: la data «riguarda il» si cambia sul posto */
+.data-in-riga { font-size: var(--t-compatto); padding: 3px 6px; border: 1px solid var(--linea); border-radius: var(--r-sm); background: var(--superficie); color: var(--testo); }
+
+@media (max-width: 1100px) {
+  .griglia-in-corso { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 699px) {
+  .griglia-in-corso { grid-template-columns: minmax(0, 1fr); }
+  .card-piede button { min-height: 44px; }
+}
+
+/* ---------- Ricorrenti ---------- */
+.voce-ricorrente { width: 100%; border: 0; background: transparent; text-align: left; font-weight: 400; }
+.voce-ricorrente .p { max-width: 50%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nuova-ricorrente { color: var(--su-scuro-soffuso); }
+.schede-in-altro .nuova-ricorrente { color: var(--testo-soffuso); }
+.giorni-settimana { display: flex; gap: var(--s2); margin-bottom: var(--s5); }
+.giorni-settimana button { flex: 1; padding: 6px 0; font-weight: 600; }
+.giorni-settimana button[aria-pressed="true"], .giorni-settimana button[aria-pressed="true"]:hover:not(:disabled) {
+  background: var(--bottone-primario); color: var(--bottone-primario-testo); border-color: var(--bottone-primario);
+}
+@media (max-width: 699px) {
+  .giorni-settimana button { min-height: 44px; }
+}
+
+/* ---------- Inbox (bozza: inbox.html) ---------- */
+.voce-corpo { padding: 12px 14px; display: flex; flex-direction: column; gap: var(--s4); }
+.voce-intestazione { font-size: var(--t-compatto); line-height: 1.5; overflow-wrap: anywhere; }
+.citazione { border-radius: var(--r-md); background: var(--superficie-alt); padding: 8px 12px; font-size: var(--t-base); line-height: 1.5; color: var(--testo); white-space: pre-line; }
+.voce-piede { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; }
+.voce-comandi { flex-wrap: wrap; }
+.risposta-thread { display: flex; flex-direction: column; gap: var(--s3); }
+a.pulsante {
+  display: inline-flex; align-items: center; border: 1px solid var(--linea); background: var(--superficie); color: var(--testo);
+  border-radius: var(--r-md); padding: 5px 10px; font-size: var(--t-compatto); font-weight: 500; text-decoration: none;
+}
+a.pulsante:hover { border-color: var(--accento); color: var(--accento); }
+/* In testa alla voce: fonte, tipo e quando a sinistra, «Apri la mail» a destra. */
+.voce-testa { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); flex-wrap: wrap; }
+/*
+ * Dopo «Crea l'attività» la voce sparisce: la riga sotto l'appunto veloce dice dove è finita
+ * l'attività. Resta ferma in cima mentre si scorre, perché la voce poteva essere in fondo all'Inbox.
+ */
+.esito-inbox {
+  position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: var(--s3);
+  background: var(--accento-tenue); color: var(--testo); border: 1px solid var(--linea); border-radius: var(--r-md);
+  padding: var(--s3) 12px; font-size: var(--t-compatto);
+}
+.esito-inbox span { flex: 1; min-width: 0; }
+/* Il riquadro «Dalla mail» nel dettaglio di un'attività nata da una mail. */
+.blocco-mail { display: flex; flex-direction: column; gap: var(--s3); margin-bottom: var(--s5); }
+.blocco-mail .riga-comandi { flex-wrap: wrap; }
+@media (max-width: 699px) {
+  .voce-comandi button, .voce-testa a.pulsante, .voce-testa button, .esito-inbox button { min-height: 44px; }
+  .blocco-mail a.pulsante, .blocco-mail button { min-height: 44px; }
+}
+
+/* ---------- Impostazioni ---------- */
+.impostazioni-corpo { padding: 12px 14px; display: flex; flex-direction: column; gap: var(--s4); }
+.impostazioni-corpo.campi-attivita { display: grid; }
+.campi-in-riga { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.elenco-ferie { display: flex; gap: var(--s2); flex-wrap: wrap; }
+.elenco-ferie .togli { border: 0; background: none; padding: 0 0 0 var(--s2); font-size: var(--t-piccolo); color: var(--testo-soffuso); }
+@media (max-width: 699px) {
+  .campi-in-riga { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Senza rete: la coda delle modifiche (Fase 7) ---------- */
+.banda-coda {
+  flex-shrink: 0; display: flex; align-items: center; gap: var(--s5);
+  background: var(--avviso-tenue); color: var(--avviso-testo); border-bottom: 1px solid var(--avviso-linea);
+  padding: var(--s4) 28px; font-size: var(--t-compatto); font-weight: 600;
+}
+.banda-coda span { flex: 1; min-width: 0; }
+@media (max-width: 699px) {
+  .banda-coda { padding: var(--s4) 16px; }
+}
+
+/* ---------- iPhone (Fase 7): scorrimento delle righe e tabelle che vanno a capo ---------- */
+.riga-cornice { position: relative; border-bottom: 1px solid var(--linea-soft); }
+.riga-cornice:last-child { border-bottom: 0; }
+.riga-cornice > .riga { border-bottom: 0; position: relative; z-index: 1; background: var(--superficie); transition: transform .18s ease; }
+.riga-cornice > .riga:hover { background: var(--riga-evidenza); }
+.riga-cornice > .riga.trascinata { transition: none; }
+.azioni-scorrimento { position: absolute; top: 0; right: 0; bottom: 0; width: 200px; display: flex; z-index: 0; }
+.azioni-scorrimento > button { flex: 1; border: 0; border-radius: 0; font-weight: 600; background: var(--chip-fondo); color: var(--testo); }
+.azioni-scorrimento > button.primario { background: var(--bottone-primario); color: var(--bottone-primario-testo); }
+
+@media (max-width: 699px) {
+  p.solo-telefono, div.solo-telefono { display: block; }
+  .nota-scorrimento { text-align: center; }
+
+  /* Le tabelle (Tutte, In attesa, Un giorno) diventano righe che vanno a capo, senza intestazione. */
+  .tabella thead { display: none; }
+  .tabella, .tabella tbody { display: block; }
+  .tabella tr.gruppo, .tabella tr.gruppo td { display: block; }
+  .tabella tr:not(.gruppo) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 10px 12px; border-bottom: 1px solid var(--linea-soft); }
+  .tabella tr:not(.gruppo) td { display: block; border: 0; padding: 0; }
+  .tabella tr:hover td { background: none; }
+  .tabella td:empty { display: none; }
+  .tabella td.cella-titolo { flex: 1 1 calc(100% - 40px); font-size: var(--t-base); }
+  .tabella td.cella-comandi { flex: 1 1 100%; }
+  .tabella td[data-etichetta]::before { content: attr(data-etichetta) " "; color: var(--testo-soffuso); }
+  .tabella td.numero { text-align: left; }
+  .tabella .riga-comandi button, .tabella .riga-titolo { min-height: 44px; }
+  /* I comandi delle Aree e quelli accanto ai campi (Giorno, Trasforma in scheda…). */
+  .testa-area .riga-comandi { flex-wrap: wrap; }
+
+  /* L'elenco delle Aree in Altro: righe alte 44px, frecce larghe 44px, nomi allineati. */
+  .schede-in-altro .gruppo-titolo, .schede-in-altro .voce-scheda, .schede-in-altro .testa-aree { min-height: 44px; }
+  .schede-in-altro .testa-aree { padding-bottom: 0; }
+  .schede-in-altro .freccia, .schede-in-altro .testa-aree .freccia { min-width: 44px; justify-content: flex-end; padding: 0 6px 0 0; }
+  .schede-in-altro .testa-aree a, .schede-in-altro .vai-area { display: flex; align-items: center; align-self: stretch; }
+  .testa-area .riga-comandi button, .campo-con-comandi button, .scelta-scorciatoie button, .comandi-area button { min-height: 44px; }
+  .scorre-in-largo { overflow-x: visible; }
+}
+
+/* ---------- Oggi, Domani e Settimana (0.9.0, specifica del 26 novembre 2026) ---------- */
+
+/* Il pulsante + passa sopra al contenuto: la vista lascia in fondo lo spazio per finire di scorrere. */
+.vista { padding-bottom: 104px; }
+
+/* Il selettore Oggi | Domani | Settimana: il segmento acceso è chiaro su fondo grigio. */
+.selettore-giorni { display: flex; gap: 2px; padding: 3px; border-radius: var(--r-lg); background: var(--linea); }
+.selettore-giorni a {
+  display: flex; align-items: center; padding: 6px 14px; border-radius: var(--r-md);
+  color: var(--testo); text-decoration: none; font-size: var(--t-base); font-weight: 500;
+}
+.selettore-giorni a:hover:not([aria-current="page"]) { text-decoration: underline; }
+.selettore-giorni a[aria-current="page"] { background: var(--superficie); font-weight: 600; box-shadow: var(--ombra); }
+.selettore-giorni a:focus-visible { outline: 2px solid var(--accento-alone); outline-offset: 0; }
+
+/* Le due colonne di Oggi e Domani: sotto i 1100px il pannello scende sotto. */
+.con-pannello { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 26vw, 380px); gap: 18px; align-items: start; }
+.colonna-principale { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.pannello { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.pannello.solo-telefono { display: none; }
+@media (max-width: 1100px) {
+  .con-pannello { grid-template-columns: minmax(0, 1fr); }
+}
+.riga-vuota { padding: 10px 14px; font-size: var(--t-compatto); }
+
+/* I riquadri del pannello: In attesa e Prossime azioni senza data. */
+.riquadro { background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--r-lg); overflow: hidden; }
+.riquadro-testa {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s4);
+  padding: 10px 14px; border-bottom: 1px solid var(--linea);
+}
+.riquadro-testa h2 { margin: 0; font-size: var(--t-piccolo); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--testo-soffuso); }
+.riquadro-sotto { margin: 2px 0 0; font-size: var(--t-compatto); color: var(--testo-soffuso); }
+.riquadro-vuoto { padding: 10px 14px; font-size: var(--t-compatto); }
+details.riquadro > summary { cursor: pointer; list-style: none; align-items: center; }
+details.riquadro > summary::-webkit-details-marker { display: none; }
+details.riquadro > summary::after { content: "›"; color: var(--testo-soffuso); transition: transform .12s; }
+details.riquadro[open] > summary::after { transform: rotate(90deg); }
+details.riquadro > summary h2 { flex: 1; }
+details.riquadro > .riquadro-sotto { padding: 8px 14px 4px; margin: 0; }
+.voce-pannello {
+  display: flex; flex-direction: column; gap: 3px; width: 100%; padding: 10px 14px;
+  border: 0; border-bottom: 1px solid var(--linea-soft); border-radius: 0; background: none;
+  text-align: left; white-space: normal; font-size: var(--t-base); font-weight: 400; color: var(--testo);
+}
+.voce-pannello:last-child { border-bottom: 0; }
+button.voce-pannello:hover:not(:disabled) { background: var(--riga-evidenza); color: var(--testo); border-color: var(--linea-soft); }
+.voce-riga { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s4); }
+.voce-titolo { font-weight: 500; }
+.voce-meta { font-size: var(--t-compatto); color: var(--testo-soffuso); }
+.voce-meta b { color: var(--testo); font-weight: 600; }
+.nome-scheda { display: flex; align-items: baseline; gap: 5px; font-size: var(--t-compatto); color: var(--testo-soffuso); }
+.nome-scheda i { width: 8px; height: 8px; flex: 0 0 8px; border-radius: var(--r-micro); }
+.voce-prossima { flex-direction: row; align-items: center; gap: var(--s4); }
+.voce-prossima[draggable="true"] { cursor: grab; }
+.voce-prossima .voce-corpo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.voce-prossima button.voce-titolo {
+  background: none; border: 0; padding: 0; border-radius: 0; text-align: left; white-space: normal;
+  font-size: var(--t-base); color: var(--testo);
+}
+.voce-prossima button.voce-titolo:hover:not(:disabled) { color: var(--testo); text-decoration: underline; border-color: transparent; }
+.maniglia { display: block; width: 10px; height: 16px; fill: var(--testo-soffuso); }
+.b.neutro { background: var(--chip-fondo); color: var(--testo-soffuso); font-weight: 500; }
+.b.sollecito { background: var(--sollecito-tenue); color: var(--sollecito-testo); }
+
+/* La Settimana: sette colonne, le strette larghe la metà (la larghezza la scrive la vista). */
+.aiuto-settimana { margin: 0; font-size: var(--t-compatto); }
+.avviso-settimana { margin: 0; color: var(--avviso-testo); font-weight: 600; }
+.settimana { display: grid; gap: 10px; overflow-x: auto; padding-bottom: 4px; }
+.colonna {
+  display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 420px; padding: 10px 8px;
+  border-radius: var(--r-lg); background: var(--colonna-fondo); border: 1px solid transparent;
+  transition: background .12s, border-color .12s;
+}
+.colonna.non-lavorativa { background: var(--colonna-non-lavorativa); }
+.colonna.oggi { border-color: var(--accento-alone); }
+.colonna.sopra { background: var(--accento-tenue); border-color: var(--accento); }
+.colonna-testa { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; padding: 2px 6px 4px; }
+.colonna-testa h2 { margin: 0; font-size: var(--t-base); font-weight: 700; white-space: nowrap; }
+.colonna-testa span { font-size: var(--t-compatto); color: var(--testo-soffuso); }
+.colonna-card { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.card-giorno {
+  display: flex; flex-direction: column; gap: 4px; padding: 9px 10px;
+  background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--r-md); box-shadow: var(--ombra);
+  cursor: grab; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+.card-giorno:hover { border-color: var(--linea-forte); }
+.card-giorno:focus-visible { outline: 2px solid var(--accento-alone); outline-offset: 1px; }
+.card-giorno.sollecito { border: 1px dashed var(--sollecito-linea); }
+.card-giorno[aria-disabled="true"] { cursor: default; }
+.card-giorno.fantasma { box-shadow: var(--ombra-galleggiante); cursor: grabbing; }
+.card-titolo { font-size: var(--t-base); font-weight: 500; overflow-wrap: anywhere; }
+.card-etichette { display: flex; flex-wrap: wrap; gap: 4px; }
+.card-etichette:empty { display: none; }
+.card-etichette .b { white-space: normal; border-radius: var(--r-sm); }
+
+/* Il riquadro in basso: le prossime azioni senza data, come chip da trascinare su un giorno. */
+.riquadro-senza-data { transition: box-shadow .12s; }
+.riquadro-senza-data.sopra { box-shadow: 0 0 0 2px var(--accento); }
+.elenco-chip { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 14px; }
+.chip-senza-data {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; max-width: 100%;
+  background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--r-md);
+  font-size: var(--t-base); cursor: grab; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+.chip-senza-data:hover { border-color: var(--linea-forte); }
+.chip-senza-data:focus-visible { outline: 2px solid var(--accento-alone); outline-offset: 1px; }
+.chip-senza-data i { width: 8px; height: 8px; flex: 0 0 8px; border-radius: var(--r-micro); }
+.chip-senza-data.fantasma { box-shadow: var(--ombra-galleggiante); cursor: grabbing; }
+.chip-scheda { font-size: var(--t-compatto); color: var(--testo-soffuso); }
+
+/* Il pulsante + (specifica: tondo, 60px, verde, a 32px dai bordi, sopra a tutto tranne le finestre). */
+.tasto-nuova {
+  position: fixed; right: 32px; bottom: 32px; z-index: 40;
+  width: 60px; height: 60px; padding: 0; border: 0; border-radius: var(--r-pill);
+  display: flex; align-items: center; justify-content: center;
+  background: var(--nuova); color: var(--nuova-testo); box-shadow: var(--ombra-nuova);
+}
+.tasto-nuova svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.tasto-nuova:hover:not(:disabled) { background: var(--nuova-hover); color: var(--nuova-testo); border-color: transparent; }
+.tasto-nuova:focus-visible { box-shadow: 0 0 0 3px var(--fondo), 0 0 0 5px var(--nuova); }
+
+/* La conferma dopo l'aggiunta, con «Apri». */
+.conferma-nuova {
+  position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); z-index: 45; max-width: calc(100vw - 200px);
+  display: flex; align-items: center; gap: var(--s5); padding: 8px 8px 8px 16px; border-radius: var(--r-lg);
+  background: var(--filtro-acceso); color: var(--filtro-acceso-testo); box-shadow: var(--ombra-galleggiante); font-size: var(--t-base);
+}
+.conferma-nuova button { background: transparent; color: var(--filtro-acceso-testo); border-color: var(--filtro-acceso-testo); font-weight: 600; }
+.conferma-nuova button:hover:not(:disabled) { color: var(--filtro-acceso-testo); border-color: var(--filtro-acceso-testo); text-decoration: underline; }
+
+/* La finestra «Nuova attività». */
+.modale-destra { flex-shrink: 0; font-size: var(--t-compatto); color: var(--testo-soffuso); }
+.campi-nuova { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s5); }
+.campi-nuova .largo { grid-column: 1 / -1; }
+.campi-nuova .nota { margin: 0 0 var(--s4); }
+.campo .etichetta { font-size: var(--t-piccolo); font-weight: 600; color: var(--testo-soffuso); }
+.pillole { display: flex; flex-wrap: wrap; gap: var(--s4); margin-bottom: var(--s6); }
+.pillole button { border-radius: var(--r-pill); padding: 6px 14px; font-size: var(--t-base); }
+.pillole button[aria-pressed="true"], .pillole button.accesa,
+.pillole button[aria-pressed="true"]:hover:not(:disabled), .pillole button.accesa:hover:not(:disabled) {
+  background: var(--bottone-primario); border-color: var(--bottone-primario); color: var(--bottone-primario-testo);
+}
+button.aggiungi { background: var(--nuova-bottone); border-color: var(--nuova-bottone); color: var(--nuova-testo); font-weight: 600; }
+button.aggiungi:hover:not(:disabled) { background: var(--nuova-bottone-hover); border-color: var(--nuova-bottone-hover); color: var(--nuova-testo); }
+
+@media (max-width: 699px) {
+  .vista { padding-bottom: 0; }
+  .vista-corpo { padding-bottom: 96px; }
+  .selettore-giorni a { min-height: 44px; }
+  .colonna-principale { gap: 12px; }
+  .pannello { gap: 12px; }
+  .pannello.solo-telefono { display: flex; }
+  details.riquadro > summary { min-height: 44px; }
+  .voce-pannello { padding: 12px; }
+  .voce-prossima button { min-height: 44px; }
+  /* Una colonna per schermata, che si aggancia scorrendo di lato. */
+  .settimana { display: flex; scroll-snap-type: x mandatory; }
+  /* Mentre si trascina l'aggancio si spegne: combatterebbe con lo scorrimento automatico al bordo. */
+  .settimana.trascinando { scroll-snap-type: none; }
+  .colonna { flex: 0 0 calc(100% - 24px); scroll-snap-align: start; min-height: 320px; }
+  .chip-senza-data { min-height: 44px; }
+  .tasto-nuova { right: 18px; bottom: calc(70px + max(26px, env(safe-area-inset-bottom))); }
+  .conferma-nuova { left: 12px; right: 90px; transform: none; max-width: none; bottom: calc(76px + max(26px, env(safe-area-inset-bottom))); }
+  .campi-nuova { grid-template-columns: minmax(0, 1fr); }
+  .overlay:has(.finestra-nuova) { padding: 0; }
+  .modale.finestra-nuova { width: 100%; height: 100%; max-height: none; border-radius: 0; }
+  .modale.finestra-nuova .modale-header { padding-top: max(var(--s5), env(safe-area-inset-top)); }
+  .modale.finestra-nuova .modale-piede { padding-bottom: max(var(--s5), env(safe-area-inset-bottom)); }
+  .pillole button { min-height: 44px; }
+}
+
+
+/* ---------- Progetti e riunioni (0.10.0, specifica del 27 novembre 2026) ---------- */
+
+/* I chip: il progetto ha un riquadro vuoto al posto del pallino; la serie è un chip ardesia. */
+.chip-progetto i { width: 10px; height: 8px; background: transparent; border: 1.5px solid var(--testo-soffuso); border-radius: var(--r-micro); }
+.chip-serie { background: var(--info-tenue); color: var(--info-testo); padding-left: 7px; }
+.chip-filtro { padding-right: 2px; }
+.chip-filtro .togli { border: 0; background: none; padding: 0 4px; font-size: var(--t-piccolo); color: var(--testo-soffuso); }
+.b.nuova { background: var(--accento); color: var(--accento-testo); }
+.meta-grigia { font-size: var(--t-piccolo); color: var(--testo-soffuso); white-space: nowrap; }
+.collegamento-testa { font-size: var(--t-compatto); font-weight: 600; color: var(--accento-forte); text-decoration: none; }
+a.collegamento-testa:hover { text-decoration: underline; }
+.vista-testa .sotto a { color: var(--accento-forte); font-weight: 600; text-decoration: none; }
+.vista-testa .sotto a:hover { text-decoration: underline; }
+.icona-progetto { display: inline-block; flex: 0 0 14px; width: 14px; height: 11px; border: 1.5px solid var(--testo-soffuso); border-radius: var(--r-micro); }
+
+/* Una riunione in un elenco (bozza: .rr): data, corpo, minuta e cose aperte. */
+.riga-riunione { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--linea-soft); cursor: pointer; }
+.riga-riunione:last-child { border-bottom: 0; }
+.riga-riunione:hover { background: var(--riga-evidenza); }
+.riunione-quando { font-size: var(--t-compatto); color: var(--testo-soffuso); line-height: 1.35; }
+.riunione-quando b { display: block; color: var(--testo); font-size: var(--t-base); font-weight: 600; }
+.riunione-corpo { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.riunione-titolo { display: flex; gap: var(--s4); align-items: center; flex-wrap: wrap; font-weight: 600; }
+.riunione-titolo a { color: var(--testo); text-decoration: none; }
+.riunione-titolo a:hover { text-decoration: underline; }
+.riunione-destra { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+
+/* I filtri di Tutte le attività e la ricerca della pagina Riunioni. */
+.filtri-tutte { display: flex; gap: var(--s4); flex-wrap: wrap; align-items: center; }
+.cerca-riunioni { flex: 0 1 340px; min-width: 200px; border: 1px solid var(--linea); border-radius: var(--r-md); padding: 7px 12px; font-size: var(--t-base); background: var(--superficie); color: var(--testo); }
+.cerca-riunioni:focus { outline: none; border-color: var(--accento); box-shadow: 0 0 0 3px var(--accento-tenue); }
+.filtro-menu { display: inline-flex; align-items: center; gap: var(--s2); border: 1px solid var(--linea); border-radius: var(--r-md); background: var(--superficie); padding: 0 0 0 10px; font-size: var(--t-compatto); color: var(--testo-soffuso); }
+.filtro-menu select { border: 0; background: transparent; color: var(--testo); font-size: var(--t-compatto); padding: 7px 8px 7px 2px; max-width: 220px; }
+.filtro-menu:focus-within { border-color: var(--accento); box-shadow: 0 0 0 3px var(--accento-tenue); }
+.filtro-menu select:focus { outline: none; }
+
+/* La pagina di una riunione: briciole, testata, serie, schede, il foglio del resoconto e della minuta. */
+.testa-riunione { display: flex; flex-direction: column; gap: var(--s4); }
+.briciole a { color: var(--accento-forte); font-weight: 600; text-decoration: none; }
+.briciole a:hover { text-decoration: underline; }
+.comandi-riunione { flex-wrap: wrap; }
+.serie-riunione { display: flex; align-items: center; gap: var(--s5); flex-wrap: wrap; font-size: var(--t-compatto); }
+.serie-riunione .vicine { display: inline-flex; align-items: center; gap: var(--s4); }
+.serie-riunione .vicine a { color: var(--accento-forte); font-weight: 600; text-decoration: none; }
+.serie-riunione .vicine a:hover { text-decoration: underline; }
+.serie-riunione .spenta, .serie-riunione .partecipanti { color: var(--testo-soffuso); }
+.schede-riunione { display: flex; gap: 2px; border-bottom: 1px solid var(--linea); }
+.schede-riunione [role="tab"] { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; margin-bottom: -1px; padding: 9px 14px; font-weight: 600; color: var(--testo-soffuso); display: inline-flex; gap: var(--s3); align-items: center; }
+.schede-riunione [role="tab"]:hover:not(:disabled) { color: var(--testo); border-color: transparent; border-bottom-color: var(--linea-forte); }
+.schede-riunione [role="tab"][aria-selected="true"], .schede-riunione [role="tab"][aria-selected="true"]:hover:not(:disabled) { color: var(--testo); border-bottom-color: var(--accento); }
+.pannello-riunione { display: flex; flex-direction: column; gap: 14px; }
+.foglio { background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--r-lg); padding: 20px 26px; }
+.documento { max-width: 760px; font-size: 14px; line-height: 1.6; color: var(--testo); overflow-wrap: anywhere; }
+.documento > :first-child { margin-top: 0; }
+.documento h1, .documento h2 { font-size: var(--t-titolo); margin: 22px 0 6px; }
+.documento h3, .documento h4, .documento h5, .documento h6 { font-size: 14px; margin: 16px 0 4px; }
+.documento p { margin: 0 0 10px; }
+.documento ul, .documento ol { margin: 0 0 10px; padding-left: 22px; }
+.documento blockquote { margin: 0 0 10px; padding: 8px 14px; border-left: 3px solid var(--accento); background: var(--superficie-alt); border-radius: 0 var(--r-md) var(--r-md) 0; }
+.documento table { border-collapse: collapse; font-size: var(--t-base); margin: 0 0 12px; display: block; overflow-x: auto; }
+.documento td, .documento th { border: 1px solid var(--linea); padding: 6px 10px; text-align: left; vertical-align: top; }
+.documento th { background: var(--fondo-testata); }
+.documento a { color: var(--accento-forte); }
+.documento.in-modifica { outline: none; border-color: var(--accento); box-shadow: 0 0 0 3px var(--accento-tenue); min-height: 160px; }
+.scheda-minuta { display: flex; flex-direction: column; gap: 14px; }
+.barra-minuta { display: flex; gap: var(--s4); align-items: center; flex-wrap: wrap; }
+.barra-minuta .spinta { flex: 1; }
+.esito-copia { display: inline-flex; align-items: center; font-size: var(--t-compatto); color: var(--positivo-testo); background: var(--positivo-tenue); border-radius: var(--r-md); padding: 5px 10px; }
+.minuta-inviata { font-size: var(--t-compatto); color: var(--testo-soffuso); }
+.come-link { border: 0; background: none; padding: 0; color: var(--accento-forte); font-weight: 600; font-size: inherit; }
+.come-link:hover:not(:disabled) { color: var(--accento-forte); text-decoration: underline; border-color: transparent; }
+.riga-testo { font-size: var(--t-base); font-weight: 500; }
+
+/* La pagina di un progetto: le schede in righe, con lo stato, la prossima azione e l'avanzamento. */
+.riga-scheda-progetto > .b { flex: 0 0 auto; }
+.titolo-scheda-riga { display: inline-flex; align-items: center; gap: 6px; color: var(--testo); text-decoration: none; font-weight: 500; }
+.titolo-scheda-riga i { width: 8px; height: 8px; border-radius: var(--r-micro); flex: 0 0 8px; }
+.titolo-scheda-riga.in-corso { font-weight: 700; }
+.titolo-scheda-riga:hover { text-decoration: underline; }
+.forte-testo { color: var(--testo); font-weight: 600; }
+.avanzamento-riga { display: flex; align-items: center; gap: 6px; font-size: var(--t-piccolo); color: var(--testo-soffuso); }
+.barretta { width: 90px; height: 6px; border-radius: var(--r-pill); background: var(--linea); overflow: hidden; }
+.barretta > div { height: 100%; background: var(--accento); }
+
+/* I progetti nella vista Aree e nella pagina dell'Area. */
+.progetti-area { border-bottom: 1px solid var(--linea); }
+.riga-progetto .nome-progetto { color: var(--testo); font-weight: 600; text-decoration: none; }
+.riga-progetto .nome-progetto:hover { text-decoration: underline; }
+.sezione-nuda { display: flex; flex-direction: column; gap: var(--s4); }
+.sezione-testa.nuda { background: none; border: 0; padding: 0 2px; }
+.griglia-progetti { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.card-progetto { background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--r-lg); padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+.card-progetto .card-nome a { display: inline-flex; align-items: center; gap: var(--s3); }
+.card-progetto .card-prossima { display: flex; flex-direction: column; gap: 2px; }
+.card-progetto .card-prossima.vuota { color: var(--testo-soffuso); }
+
+/* L'albero della barra laterale: il segno del progetto è chiaro sul fondo scuro. */
+.gruppo-progetto { font-weight: 400; }
+.gruppo-progetto .icona-progetto { border-color: var(--su-scuro-soffuso); }
+.schede-in-altro .gruppo-progetto .icona-progetto { border-color: var(--testo-soffuso); }
+
+/* Il riquadro «Riunioni nuove» di Oggi e il gruppo «Dalla riunione» dell'Inbox. */
+.riquadro-riunioni { border-color: var(--riunione-linea); }
+.riquadro-riunioni .riquadro-testa { background: var(--riunione-fondo); }
+.riquadro-riunioni .riquadro-testa h2 { color: var(--accento-forte); }
+a.voce-pannello { color: var(--testo); text-decoration: none; }
+a.voce-pannello:hover { background: var(--riga-evidenza); }
+a.voce-pannello:hover .voce-titolo { text-decoration: underline; }
+.voce-riunione .voce-meta { display: flex; gap: var(--s3); flex-wrap: wrap; align-items: center; }
+.gruppo-riunione { background: var(--superficie); border: 1px solid var(--riunione-linea); border-radius: var(--r-lg); overflow: hidden; flex-shrink: 0; }
+.gruppo-riunione-testa { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px; background: var(--riunione-fondo); border-bottom: 1px solid var(--riunione-linea); }
+.gruppo-riunione-titolo { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.gruppo-riunione-titolo .occhiello { font-size: var(--t-piccolo); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accento-forte); }
+.gruppo-riunione-titolo .nome { font-size: 14px; font-weight: 700; }
+.voce-inbox.nel-gruppo { border-bottom: 1px solid var(--linea-soft); }
+.voce-inbox.nel-gruppo:last-child { border-bottom: 0; }
+/* «Vai all'Inbox →» in fondo alla sezione «Ancora da smistare» della riunione. */
+.piede-sezione { display: flex; justify-content: flex-end; padding: var(--s3) 14px; }
+.motivo { font-style: italic; color: var(--testo-soffuso); }
+
+/* La riga sotto il campo Progetto quando il cambio d'Area lo toglie. */
+.avviso-campo { margin: var(--s2) 0 0; color: var(--avviso-testo); }
+
+@media (max-width: 699px) {
+  .testa-riunione .vista-testa { padding: 0; }
+  .riga-riunione { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 12px; }
+  .riunione-quando b { display: inline; margin-right: var(--s3); }
+  .riunione-destra { flex-direction: row; align-items: center; justify-content: flex-start; gap: var(--s4); }
+  .riunione-titolo a { min-height: 32px; display: inline-flex; align-items: center; }
+  .filtri-riunioni .filtro-menu, .filtri-tutte .filtro-menu { flex: 1 1 100%; }
+  .filtro-menu select { flex: 1; max-width: none; min-height: 44px; }
+  .cerca-riunioni { min-height: 44px; font-size: var(--t-base); }
+  .schede-riunione { position: sticky; top: 0; z-index: 2; background: var(--fondo); }
+  .schede-riunione [role="tab"] { flex: 1; justify-content: center; min-height: 44px; padding: 9px 6px; }
+  .foglio { padding: 14px 16px; border-radius: var(--r-md); }
+  .barra-minuta button, .comandi-riunione button, .gruppo-riunione-testa button, .riga-progetto button, .card-progetto a, .collegamento-testa, .chip-filtro .togli { min-height: 44px; }
+  .collegamento-testa { display: inline-flex; align-items: center; }
+  .serie-riunione .vicine a { min-height: 44px; display: inline-flex; align-items: center; }
+  .riga-scheda-progetto { flex-wrap: wrap; }
+}
+
+/* ---------- Pagina Riunioni: Elenco e Per Area (0.10.1, specifica del 27 novembre 2026) ---------- */
+
+.comandi-riunioni { display: flex; gap: var(--s4); align-items: center; flex-wrap: wrap; }
+.menu-pillola { border: 1px solid var(--linea); border-radius: var(--r-pill); background: var(--superficie); color: var(--testo); font-size: var(--t-compatto); padding: 5px 10px; }
+.menu-pillola:focus-visible { outline: none; border-color: var(--accento); box-shadow: 0 0 0 3px var(--accento-tenue); }
+
+/* I pulsanti delle Aree: uno acceso alla volta, pieno come i filtri accesi. */
+.filtri-elenco { display: flex; gap: var(--s3); flex-wrap: wrap; align-items: center; }
+.pulsanti-aree { display: flex; gap: var(--s3); flex-wrap: wrap; align-items: center; }
+.pillola-con-menu { position: relative; }
+.pillola-area { display: inline-flex; align-items: center; gap: 6px; border-radius: var(--r-pill); padding: 4px 10px; font-size: var(--t-compatto); font-weight: 500; }
+.pillola-area .n { font-size: var(--t-piccolo); color: var(--testo-soffuso); }
+.pillola-area[aria-pressed="true"], .pillola-area[aria-pressed="true"]:hover:not(:disabled) { background: var(--filtro-acceso); border-color: var(--filtro-acceso); color: var(--filtro-acceso-testo); }
+.pillola-area[aria-pressed="true"] .n { color: var(--filtro-acceso-testo); }
+.pillola-area .freccina { font-size: var(--t-micro); }
+.pallino-area { display: inline-block; width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; }
+.pallino-area.senza { border: 1.5px solid var(--testo-soffuso); }
+.menu-progetti { position: fixed; z-index: 30; min-width: 200px; max-width: 240px; display: flex; flex-direction: column; background: var(--superficie); border: 1px solid var(--linea-forte); border-radius: var(--r-md); box-shadow: var(--ombra-galleggiante); padding: var(--s2); }
+.menu-progetti button { border: 0; background: none; text-align: left; font-weight: 400; padding: 7px 10px; border-radius: var(--r-sm); }
+.menu-progetti button:hover:not(:disabled) { background: var(--riga-evidenza); color: var(--testo); }
+.menu-progetti button[aria-checked="true"] { font-weight: 600; }
+.comandi-area .pallino-area { margin-right: 6px; }
+
+/* Due colonne, come un programma di posta: l'elenco a sinistra e il dettaglio a destra, ognuno con il suo scorrimento. */
+.vista.vista-riunioni-elenco { overflow: hidden; padding-bottom: 0; }
+.vista-riunioni-elenco .vista-corpo { flex: 1; min-height: 0; gap: 12px; }
+.riunioni-colonne { flex: 1; min-height: 0; display: flex; background: var(--superficie); border: 1px solid var(--linea); border-bottom: 0; border-radius: var(--r-lg) var(--r-lg) 0 0; overflow: hidden; }
+.elenco-riunioni { flex: 0 0 clamp(380px, 32vw, 440px); overflow-y: auto; border-right: 1px solid var(--linea); padding-bottom: 104px; }
+.riunioni-colonne:not(.con-dettaglio) .elenco-riunioni { border-right: 0; }
+.dettaglio-riunione { flex: 1; min-width: 0; overflow-y: auto; padding: 20px 28px 104px; background: var(--fondo); }
+.testa-giorno { position: sticky; top: 0; z-index: 2; margin: 0; padding: 12px 18px 6px; background: var(--fondo-testata); border-bottom: 1px solid var(--linea); font-size: var(--t-piccolo); font-weight: 400; color: var(--testo-soffuso); }
+.testa-giorno b { color: var(--testo); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; margin-right: 6px; }
+.voce-elenco { position: relative; display: flex; gap: 12px; padding: 11px 18px; border-bottom: 1px solid var(--linea-soft); color: var(--testo); text-decoration: none; }
+.voce-elenco:hover { background: var(--riga-evidenza); }
+.voce-elenco[aria-current="true"] { background: var(--riga-evidenza); box-shadow: inset 3px 0 0 var(--accento); }
+.voce-elenco:focus-visible { outline: 2px solid var(--accento-alone); outline-offset: -2px; }
+.barra-area { flex: 0 0 4px; align-self: stretch; border-radius: var(--r-sm); }
+.barra-area.senza { background: var(--linea-forte); }
+.voce-elenco-corpo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.voce-elenco-testa { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.voce-elenco-titolo { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.voce-elenco-ora { font-size: var(--t-piccolo); color: var(--testo-soffuso); white-space: nowrap; }
+.voce-elenco-temi { font-size: var(--t-compatto); color: var(--testo-soffuso); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.voce-elenco-segni { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: var(--t-piccolo); color: var(--testo-soffuso); }
+.voce-elenco-segni .separa { margin: 0 6px; }
+.segno-nuova { color: var(--accento-forte); font-weight: 600; }
+.segno-nuova i { display: inline-block; width: 7px; height: 7px; margin-right: 5px; border-radius: 50%; background: var(--accento); vertical-align: 1px; }
+.segno-minuta { color: var(--avviso-testo); font-weight: 600; }
+
+/* Il dettaglio: la testata della riunione, con i temi in chip sotto la data. */
+.contenuto-riunione { display: flex; flex-direction: column; gap: 14px; }
+.contenuto-riunione .vista-testa h1 { font-size: var(--t-cifra); }
+.temi-riunione { display: flex; gap: 6px; flex-wrap: wrap; }
+.tema { background: var(--chip-fondo); border: 1px solid var(--linea); border-radius: var(--r-sm); padding: 3px 9px; font-size: var(--t-compatto); color: var(--testo); }
+.indietro-riunioni { display: none; align-self: flex-start; border: 0; background: none; padding: 0; color: var(--accento-forte); font-weight: 600; }
+.indietro-riunioni:hover:not(:disabled) { color: var(--accento-forte); text-decoration: underline; border-color: transparent; }
+
+/* Per Area: un riquadro per Area, quanti ne stanno per riga. */
+.griglia-riquadri { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; align-content: start; align-items: start; }
+.riquadro-area { background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--r-lg); overflow: hidden; display: flex; flex-direction: column; }
+.riquadro-area-testa { display: flex; justify-content: space-between; align-items: center; gap: var(--s4); padding: 10px 14px; border-bottom: 1px solid var(--linea); background: var(--fondo-testata); }
+.riquadro-area-testa h2 { margin: 0; display: flex; align-items: center; gap: 8px; font-size: var(--t-base); font-weight: 700; }
+.riquadro-area-testa .pallino-area { width: 9px; height: 9px; flex-basis: 9px; }
+.voce-riquadro { display: flex; flex-direction: column; gap: 2px; padding: 9px 14px; border-bottom: 1px solid var(--linea-soft); color: var(--testo); text-decoration: none; }
+.voce-riquadro:hover { background: var(--riga-evidenza); }
+.voce-riquadro-titolo { font-weight: 600; }
+.voce-riquadro-meta { font-size: var(--t-piccolo); color: var(--testo-soffuso); }
+.tutte-riquadro { padding: 9px 14px; }
+.vuoto-per-area { display: flex; gap: var(--s5); align-items: center; flex-wrap: wrap; }
+
+/* Sotto i 1100 px: l'elenco occupa lo schermo, e il dettaglio si apre a tutto schermo sopra. L'elenco
+   resta montato sotto, così la freccia riporta nella stessa posizione di scorrimento. */
+@media (max-width: 1100px) {
+  .vista.vista-riunioni-elenco { overflow-y: auto; padding-bottom: 104px; }
+  .vista-riunioni-elenco .vista-corpo { flex: none; }
+  .riunioni-colonne { display: block; border-bottom: 1px solid var(--linea); border-radius: var(--r-lg); }
+  .elenco-riunioni { overflow: visible; border-right: 0; padding-bottom: 0; }
+  .dettaglio-riunione { position: fixed; inset: 0; z-index: 35; padding: 16px 20px 120px; }
+  .indietro-riunioni { display: inline-flex; min-height: 44px; align-items: center; }
+}
+@media (max-width: 699px) {
+  .vista.vista-riunioni-elenco { overflow: hidden; padding-bottom: 0; }
+  .vista-riunioni-elenco .vista-corpo { flex: 1; min-height: 0; overflow-y: auto; padding-bottom: 120px; }
+  .cerca-riunioni { max-width: none; flex: 1 1 100%; }
+  /* I pulsanti delle Aree in una riga che scorre di lato, come i filtri delle app. */
+  .pulsanti-aree { flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; margin: 0 -12px; padding: 0 12px 2px; scrollbar-width: none; }
+  .pulsanti-aree::-webkit-scrollbar { display: none; }
+  .pillola-area { flex: 0 0 auto; white-space: nowrap; }
+  .menu-pillola { flex: 1 1 0; min-width: 0; }
+  .pillola-area, .menu-pillola { min-height: 44px; }
+  .menu-progetti button { min-height: 44px; }
+  .voce-elenco { padding: 12px; }
+  .dettaglio-riunione { padding: max(12px, env(safe-area-inset-top)) 16px calc(120px + env(safe-area-inset-bottom)); }
+  .voce-riquadro { min-height: 44px; padding: 10px 14px; }
+  .tutte-riquadro { min-height: 44px; display: inline-flex; align-items: center; }
+}
+
+/* ---------- Agenda (1° dicembre 2026, docs/specifica-calendario-outlook.md) ---------- */
+
+/* I selettori della testata: Lavoro | Personale | Entrambi, Elenco | Agenda, Oggi | Domani | Settimana. */
+.comandi-testata { display: flex; align-items: center; justify-content: flex-end; gap: var(--s4); flex-wrap: wrap; }
+.segmenti { display: flex; gap: 2px; padding: 3px; border-radius: var(--r-lg); background: var(--linea); }
+.segmenti button {
+  border: 0; background: transparent; padding: 6px 14px; border-radius: var(--r-md);
+  font-size: var(--t-base); font-weight: 500; color: var(--testo);
+}
+.segmenti button:hover:not(:disabled) { color: var(--testo); text-decoration: underline; border-color: transparent; }
+.segmenti button[aria-pressed="true"] { background: var(--superficie); font-weight: 600; box-shadow: var(--ombra); text-decoration: none; }
+.segmenti.piccoli button { padding: 4px 11px; font-size: var(--t-compatto); }
+
+/* La riga «Libero» sopra la griglia di Oggi e Domani. */
+.agenda-sopra { display: flex; align-items: center; gap: var(--s6); flex-wrap: wrap; }
+.liberi { display: flex; align-items: center; gap: var(--s4); flex-wrap: wrap; }
+.liberi b { font-size: var(--t-piccolo); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--testo-soffuso); }
+.liberi .nota { margin: 0; }
+.libero-chip {
+  padding: 3px 10px; border-radius: var(--r-pill); border: 1px solid var(--libero-linea);
+  background: var(--libero-fondo); color: var(--libero-testo); font-size: var(--t-compatto); font-weight: 600;
+}
+
+/* La griglia: la colonna delle ore e le colonne dei giorni. Un'ora è alta 72px (PX_MINUTO in rilascio.ts). */
+.agenda-giorno .agenda-corpo { display: flex; padding: 12px 12px 12px 0; }
+.agenda-festa { margin: 0; padding: 10px 14px 0; font-weight: 600; color: var(--testo-soffuso); }
+.agenda-ore { position: relative; flex: 0 0 52px; }
+.agenda-ore span { position: absolute; right: 8px; transform: translateY(-7px); font-size: var(--t-piccolo); color: var(--testo-soffuso); }
+.agenda-colonna { position: relative; flex: 1; min-width: 0; border-left: 1px solid var(--linea); transition: background .12s; }
+.agenda-colonna.non-lavorativa { background: var(--superficie-alt); }
+.agenda-colonna.sopra { background: var(--accento-tenue); }
+.riga-ora, .riga-mezzora { position: absolute; left: 0; right: 0; border-top: 1px solid var(--linea); pointer-events: none; }
+.riga-mezzora { border-top: 1px dashed var(--linea-soft); }
+.fuori-orario {
+  position: absolute; left: 0; right: 0; pointer-events: none;
+  background: repeating-linear-gradient(135deg, var(--fuori-orario-a) 0 6px, var(--fuori-orario-b) 6px 12px);
+}
+.fascia-libera {
+  position: absolute; left: 3px; right: 3px; overflow: hidden; pointer-events: none;
+  border-radius: var(--r-md); background: var(--libero-fondo); border: 1px dashed var(--libero-linea);
+}
+.fascia-libera span {
+  position: absolute; left: 8px; right: 6px; top: 4px; font-size: var(--t-piccolo); font-weight: 600; color: var(--libero-testo);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.linea-adesso { position: absolute; left: -5px; right: 0; z-index: 4; border-top: 2px solid var(--allarme); pointer-events: none; }
+.linea-adesso::before { content: ""; position: absolute; left: 0; top: -5px; width: 8px; height: 8px; border-radius: var(--r-pill); background: var(--allarme); }
+
+/* Un'attività con l'ora: blocco bianco, bordo sinistro del colore dell'Area. */
+.blocco {
+  position: absolute; z-index: 2; display: flex; flex-direction: column; gap: 1px; overflow: hidden;
+  padding: 4px 24px 7px 9px; border-radius: var(--r-sm); background: var(--superficie);
+  border: 1px solid var(--blocco-linea); border-left: 4px solid var(--colore-blocco); box-shadow: var(--ombra);
+  font-size: var(--t-compatto); line-height: 1.25; color: var(--testo); cursor: grab;
+  touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+.blocco:hover { border-color: var(--linea-forte); border-left-color: var(--colore-blocco); }
+.blocco:focus-visible { outline: 2px solid var(--accento-alone); outline-offset: 1px; }
+/* Fino a 20 minuti una riga sola; fino a 40 ora e titolo di seguito (formaBlocco in Griglia.tsx). */
+.blocco.corto { flex-direction: row; align-items: center; padding-top: 0; padding-bottom: 0; }
+.blocco.breve { padding-top: 3px; padding-bottom: 3px; }
+.blocco-ora { font-size: var(--t-piccolo); line-height: 1.25; color: var(--testo-soffuso); white-space: nowrap; }
+.blocco-titolo { font-weight: 600; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.blocco-riga { display: -webkit-box; -webkit-box-orient: vertical; min-width: 0; overflow: hidden; overflow-wrap: anywhere; }
+.blocco.corto .blocco-riga { display: block; white-space: nowrap; text-overflow: ellipsis; }
+.blocco-riga .blocco-titolo { display: inline; font-weight: 600; }
+.blocco-scheda { display: flex; align-items: center; gap: 5px; min-width: 0; font-size: var(--t-piccolo); color: var(--testo-soffuso); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.blocco-scheda i { width: 8px; height: 8px; flex: 0 0 8px; border-radius: var(--r-micro); }
+.blocco-casella { position: absolute; top: 4px; right: 5px; width: 14px; height: 14px; margin: 0; cursor: pointer; accent-color: var(--accento); }
+.blocco.corto .blocco-casella { top: 50%; margin-top: -7px; }
+.blocco-maniglia { position: absolute; left: 0; right: 0; bottom: 0; height: 7px; cursor: ns-resize; touch-action: none; }
+.blocco-maniglia::after {
+  content: ""; position: absolute; left: 50%; bottom: 2px; width: 22px; margin-left: -11px;
+  border-top: 2px solid var(--linea-forte); border-radius: var(--r-micro); opacity: 0; transition: opacity .12s;
+}
+.blocco:hover .blocco-maniglia::after { opacity: 1; }
+.blocco.fantasma { position: static; width: 100%; height: 100%; box-shadow: var(--ombra-galleggiante); cursor: grabbing; }
+.sigla-personale {
+  display: inline-block; margin-left: 5px; padding: 0 4px; border-radius: var(--r-micro); vertical-align: 1px;
+  background: var(--personale-tenue); color: var(--personale-testo); font-size: var(--t-micro); font-weight: 700; letter-spacing: .04em;
+}
+.ora-titolo { font-weight: 600; }
+
+/* «Da collocare»: le attività del giorno senza ora, da trascinare nella griglia. */
+.zona-agenda { border-radius: var(--r-lg); transition: box-shadow .12s; }
+.zona-agenda.sopra { box-shadow: 0 0 0 2px var(--accento); }
+.voce-agenda {
+  flex-direction: row; align-items: flex-start; gap: var(--s4); cursor: grab;
+  touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+.voce-agenda:hover { background: var(--riga-evidenza); }
+.voce-agenda:focus-visible { outline: 2px solid var(--accento-alone); outline-offset: -2px; }
+.voce-agenda .voce-corpo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; padding: 0; }
+.voce-agenda .maniglia { margin-top: 3px; }
+.voce-agenda.fantasma {
+  display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; background: var(--superficie);
+  border: 1px solid var(--linea); border-left: 4px solid var(--colore-blocco); border-radius: var(--r-md);
+  box-shadow: var(--ombra-galleggiante); cursor: grabbing;
+}
+.anteprima-ora { font-size: var(--t-compatto); font-weight: 600; color: var(--accento-forte); }
+
+/* La Settimana in Agenda: una griglia sola, così intestazioni, fascia «Senza orario» e colonne restano allineate. */
+.agenda-settimana { overflow-x: auto; }
+.agenda-settimana-griglia { display: grid; min-width: 820px; padding: 6px 12px 12px 0; }
+.agenda-angolo { display: block; }
+.agenda-testa-giorno {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 6px; min-width: 0;
+  padding: 6px 8px; font-size: var(--t-base); white-space: nowrap; overflow: hidden;
+}
+.agenda-testa-giorno b { font-weight: 700; }
+.agenda-testa-giorno small { font-size: var(--t-piccolo); color: var(--testo-soffuso); overflow: hidden; text-overflow: ellipsis; }
+.agenda-testa-giorno.oggi b { color: var(--accento-forte); }
+.agenda-testa-giorno.non-lavorativa b { color: var(--testo-soffuso); }
+.agenda-etichetta-fascia {
+  grid-column: 1 / -1; padding: 2px 4px 2px 56px; font-size: var(--t-micro); font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--testo-soffuso);
+}
+.agenda-senza-ora {
+  display: flex; flex-direction: column; gap: 4px; min-width: 0; min-height: 34px; margin: 0 2px 8px; padding: 4px;
+  border-radius: var(--r-sm); transition: background .12s;
+}
+.agenda-senza-ora.sopra { background: var(--accento-tenue); }
+.chip-agenda {
+  padding: 3px 6px; border: 1px solid var(--linea); border-left: 3px solid var(--colore-blocco); border-radius: var(--r-sm);
+  background: var(--superficie); font-size: var(--t-compatto); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  cursor: grab; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+.chip-agenda:hover { border-color: var(--linea-forte); border-left-color: var(--colore-blocco); }
+.chip-agenda:focus-visible { outline: 2px solid var(--accento-alone); outline-offset: 1px; }
+.chip-agenda.prevista, .chip-agenda.sollecito { border-style: dashed; border-left-style: solid; }
+.chip-agenda.sollecito { border-color: var(--sollecito-linea); border-left-color: var(--colore-blocco); }
+.agenda-settimana-griglia > .agenda-ore { margin-top: 0; }
+
+@media (max-width: 699px) {
+  .comandi-testata { justify-content: flex-start; }
+  .agenda-giorno .agenda-corpo { padding-right: 8px; }
+  .agenda-ore { flex-basis: 44px; }
+}
+
+/* ---------- Impegni di Outlook nell'Agenda (1° dicembre 2026, seconda parte della specifica) ---------- */
+
+/* Un impegno: grigio, in sola lettura, sotto le attività. È un pulsante: un clic apre il suo riquadro. */
+.impegno {
+  position: absolute; z-index: 1; display: flex; flex-direction: column; gap: 1px; overflow: hidden;
+  padding: 3px 18px 3px 7px; border-radius: var(--r-sm); background: var(--impegno-fondo); border: 1px solid var(--impegno-linea);
+  color: var(--impegno-testo); font-size: var(--t-compatto); font-weight: 400; line-height: 1.25; text-align: left; white-space: normal; cursor: pointer;
+}
+.impegno:hover:not(:disabled) { border-color: var(--testo-soffuso); color: var(--impegno-testo); }
+.impegno.provvisorio { background: var(--impegno-provvisorio-fondo); border: 1px dashed var(--impegno-provvisorio-linea); }
+.impegno.personale { background: var(--impegno-personale-fondo); border-color: var(--impegno-personale-linea); color: var(--impegno-personale-testo); }
+.impegno.personale:hover:not(:disabled) { color: var(--impegno-personale-testo); }
+.impegno.corto { flex-direction: row; align-items: center; padding-top: 0; padding-bottom: 0; }
+.impegno.breve .impegno-riga { display: -webkit-box; -webkit-box-orient: vertical; white-space: normal; overflow-wrap: break-word; }
+.impegno-oggetto-breve { font-weight: 600; }
+.impegno-ora { display: flex; align-items: baseline; gap: 6px; font-size: var(--t-piccolo); white-space: nowrap; }
+.impegno-oggetto { font-weight: 600; overflow-wrap: break-word; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.impegno-riga { display: block; min-width: 0; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.impegno-riga .impegno-ora { display: inline; }
+.etichetta-impegno {
+  padding: 0 4px; border-radius: var(--r-micro); background: var(--superficie); color: var(--impegno-testo);
+  font-size: var(--t-micro); font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+}
+.segno-outlook { position: absolute; top: 5px; right: 5px; width: 9px; height: 9px; border-radius: var(--r-micro); background: var(--segno-outlook); }
+.impegno.corto .segno-outlook { top: 50%; margin-top: -4px; }
+.impegno.personale .segno-outlook { background: var(--impegno-personale-testo); }
+.impegno.tutto { position: relative; display: block; max-width: 100%; }
+.fonte-impegno .segno-outlook, .stato-outlook .segno-outlook { position: static; display: inline-block; flex: 0 0 9px; }
+
+/* Un'attività che copre un impegno: bordo arancio e la riga «si sovrappone a…». */
+.blocco.sopra-impegno { border-color: var(--conflitto-linea); border-left-color: var(--colore-blocco); box-shadow: 0 0 0 2px var(--conflitto-alone); }
+.sovrapposizione { font-size: var(--t-piccolo); font-weight: 600; color: var(--avviso-testo); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Gli impegni di tutto il giorno: una fascia sopra la griglia. */
+.agenda-tutto-il-giorno { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 12px 0 14px; }
+.agenda-tutto-il-giorno .impegno.tutto { width: auto; }
+.etichetta-fascia { margin-right: 4px; font-size: var(--t-micro); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--testo-soffuso); }
+.agenda-tutto-il-giorno-cella { display: flex; flex-direction: column; gap: 4px; min-width: 0; margin: 0 2px 6px; }
+.agenda-tutto-il-giorno-cella .impegno.tutto { width: 100%; }
+
+/* Lo stato del calendario: una riga grigia, o l'avviso ambra se è vecchio. */
+.stato-outlook { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; font-size: var(--t-compatto); color: var(--testo-soffuso); }
+.stato-outlook.vecchio {
+  padding: 6px 10px; border-radius: var(--r-md); border: 1px solid var(--avviso-linea);
+  background: var(--avviso-tenue); color: var(--avviso-testo);
+}
+.agenda-sopra .aiuto-settimana { flex: 1 1 360px; }
+
+/* Il riquadro di un impegno, accanto al suo blocco. Sull'iPhone sta in basso, largo quanto lo schermo. */
+.riquadro-impegno {
+  position: fixed; z-index: 50; width: 300px; max-width: calc(100vw - 16px); padding: 14px 16px;
+  background: var(--superficie); border: 1px solid var(--linea-forte); border-radius: var(--r-lg); box-shadow: var(--ombra-galleggiante);
+}
+.riquadro-impegno-chiudi { position: absolute; top: 6px; right: 6px; border: 0; background: none; color: var(--testo-soffuso); font-size: var(--t-base); padding: 4px 8px; }
+.fonte-impegno {
+  display: flex; align-items: center; gap: 6px; font-size: var(--t-piccolo); font-weight: 600;
+  letter-spacing: .05em; text-transform: uppercase; color: var(--testo-soffuso);
+}
+.riquadro-impegno h3 { margin: 6px 24px 4px 0; font-size: var(--t-titolo); overflow-wrap: anywhere; }
+.riquadro-impegno dl { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 4px 8px; margin: 10px 0 0; font-size: var(--t-compatto); }
+.riquadro-impegno dt { color: var(--testo-soffuso); }
+.riquadro-impegno dd { margin: 0; overflow-wrap: anywhere; }
+.stato-impegno { display: inline-block; padding: 1px 7px; border-radius: var(--r-sm); background: var(--impegno-fondo); color: var(--impegno-testo); font-weight: 600; }
+.stato-impegno.provvisorio { background: var(--impegno-provvisorio-fondo); border: 1px dashed var(--impegno-provvisorio-linea); }
+.stesso-orario, .sola-lettura { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--linea-soft); font-size: var(--t-compatto); }
+.stesso-orario { color: var(--avviso-testo); }
+.sola-lettura { color: var(--testo-soffuso); }
+/* «Togli dall'Agenda…» di un impegno provvisorio (2 dicembre 2026). */
+.comandi-impegno { display: flex; justify-content: flex-end; margin-top: 10px; }
+
+/* Impostazioni › Impegni tolti dall'Agenda (2 dicembre 2026). */
+.elenco-tolti { list-style: none; margin: 0; padding: 0; border: 1px solid var(--linea); border-radius: var(--r-md); overflow: hidden; }
+.elenco-tolti li {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding: 6px 8px 6px 12px;
+  background: var(--superficie); border-bottom: 1px solid var(--linea-soft);
+}
+.elenco-tolti li:last-child { border-bottom: 0; }
+.tolto-testo { min-width: 0; overflow-wrap: anywhere; }
+.tolto-testo .sotto { display: block; }
+
+@media (max-width: 699px) {
+  .riquadro-impegno { left: 8px !important; right: 8px; top: auto !important; bottom: 8px; width: auto; max-width: none; }
+  .riquadro-impegno-chiudi { min-width: 44px; min-height: 44px; }
+  .comandi-impegno button, .elenco-tolti button { min-height: 44px; }
+  .stato-outlook { margin-left: 0; }
+}
+
+
+/* ---------- Partecipanti di una riunione nella finestra «Modifica…» (1° dicembre 2026) ---------- */
+.editor-partecipanti { display: flex; flex-direction: column; gap: var(--s4); }
+.editor-partecipanti ol { list-style: none; margin: 0; padding: 0; border: 1px solid var(--linea); border-radius: var(--r-md); overflow: hidden; }
+.editor-partecipanti li {
+  display: flex; align-items: center; gap: var(--s4); padding: 6px 8px; background: var(--superficie);
+  border-bottom: 1px solid var(--linea-soft); cursor: grab;
+}
+.editor-partecipanti li:last-child { border-bottom: 0; }
+.editor-partecipanti li.trascinato { opacity: 0.5; }
+.editor-partecipanti li button { padding: 2px 8px; }
+.maniglia-testo { color: var(--testo-soffuso); letter-spacing: -2px; font-weight: 700; }
+.nome-partecipante { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aggiungi-partecipante { display: flex; gap: var(--s4); }
+.aggiungi-partecipante input { flex: 1; min-width: 0; }
+.editor-partecipanti .nota { margin: 0; }
+
+@media (max-width: 699px) {
+  .editor-partecipanti li button, .aggiungi-partecipante button { min-width: 44px; min-height: 44px; }
+}
+
+/* ---------- Gerarchia (1° dicembre 2026): albero della barra, percorso, etichetta delle righe ---------- */
+.quadratino-area { display: inline-block; flex: 0 0 9px; width: 9px; height: 9px; margin-right: 7px; border-radius: var(--r-micro); }
+.icona-cartella {
+  position: relative; display: inline-block; flex: 0 0 14px; width: 14px; height: 10px; margin: 2px 6px 0 2px;
+  border: 1.5px solid var(--su-scuro-soffuso); border-radius: 0 var(--r-micro) var(--r-micro) var(--r-micro);
+}
+.icona-cartella::before {
+  content: ""; position: absolute; left: -1.5px; top: -4px; width: 6px; height: 3px;
+  border: 1.5px solid var(--su-scuro-soffuso); border-bottom: 0; border-radius: var(--r-micro) var(--r-micro) 0 0;
+}
+.schede-in-altro .icona-cartella, .schede-in-altro .icona-cartella::before { border-color: var(--testo-soffuso); }
+.gruppo-cartella { font-weight: 400; }
+
+/* I livelli dell'albero (richiesta di Fabrizio del 1° dicembre 2026). Ogni livello rientra di un passo
+   (--passo) e ogni riga tiene il posto della freccia (--posto-freccia) anche quando non ce l'ha: così
+   il segno di un figlio sta un passo più a destra di quello del genitore, e le attività di un'Area non
+   stanno alla sua altezza. I segni stanno in un riquadro di 14 px, così i nomi dello stesso livello
+   cominciano tutti nello stesso punto. */
+.elenco-schede { --passo: 18px; --posto-freccia: 28px; }
+.elenco-schede .liv-1 { --liv: 1; }
+.elenco-schede .liv-2 { --liv: 2; }
+.elenco-schede .liv-3 { --liv: 3; }
+.elenco-schede .gruppo-titolo { gap: 0; padding-left: calc(var(--liv, 0) * var(--passo)); }
+.elenco-schede .voce-scheda { gap: 0; padding-left: calc(var(--liv, 0) * var(--passo) + var(--posto-freccia)); }
+.elenco-schede .gruppo-titolo > .freccia, .elenco-schede .posto-freccia {
+  display: flex; align-items: center; justify-content: flex-end; align-self: stretch;
+  flex: 0 0 var(--posto-freccia); width: var(--posto-freccia); min-width: 0; padding: 0 6px 0 0;
+}
+.elenco-schede .gruppo-area .vai-area { gap: 0; }
+.segno-albero { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 14px; width: 14px; margin-right: var(--s4); }
+.segno-albero > * { margin: 0; }
+.segno-albero .icona-cartella { margin-top: 3px; }
+.elenco-schede .gruppo-titolo .p, .elenco-schede .voce-scheda .p { margin-left: var(--s4); }
+/* L'Area si legge in grassetto, come nella bozza: è la testa del suo gruppo. */
+.riga-area .t { font-weight: 600; }
+@media (max-width: 699px) {
+  /* In Altro la freccia è larga 44 px, come ogni area di tocco. */
+  .schede-in-altro .elenco-schede { --passo: 20px; --posto-freccia: 44px; }
+}
+
+/* Il percorso in testa alle pagine e l'etichetta compatta delle righe. */
+.briciole-percorso { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; font-size: var(--t-compatto); color: var(--testo-soffuso); }
+.briciole-percorso .pezzo { display: inline-flex; align-items: center; gap: 4px; }
+.briciole-percorso a { display: inline-flex; align-items: center; gap: 5px; color: var(--accento-forte); text-decoration: none; }
+.briciole-percorso a:hover { text-decoration: underline; }
+.briciole-percorso .separa, .etichetta-percorso .separa { color: var(--testo-soffuso); }
+.segno-area { display: inline-block; flex: 0 0 8px; width: 8px; height: 8px; border-radius: var(--r-micro); }
+.segno-attivita { display: inline-block; flex: 0 0 8px; width: 8px; height: 8px; border-radius: var(--r-pill); }
+.etichetta-percorso {
+  display: inline-flex; align-items: center; flex-wrap: wrap; gap: 2px 4px; max-width: 100%; padding: 1px 7px;
+  border-radius: var(--r-sm); background: var(--chip-fondo); font-size: var(--t-piccolo); color: var(--testo);
+}
+.etichetta-percorso .pezzo { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
+.etichetta-percorso a, .etichetta-percorso .pezzo > span:not(.separa) { display: inline-flex; align-items: center; gap: 4px; min-width: 0; color: var(--testo); text-decoration: none; }
+.etichetta-percorso a:hover { text-decoration: underline; }
+.etichetta-tipo {
+  display: inline-block; padding: 1px 7px; margin-right: var(--s4); border-radius: var(--r-sm); background: var(--chip-fondo);
+  color: var(--testo-soffuso); font-size: var(--t-piccolo); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; vertical-align: middle;
+}
+
+/* Le pagine di Area, progetto e attività (bozza gestione-livelli.html, schermate 1-3). */
+.testa-livello { display: flex; flex-direction: column; gap: var(--s4); }
+.testa-livello h1 { display: flex; align-items: center; flex-wrap: wrap; gap: 0 10px; }
+.testa-livello h1 .etichetta-tipo { margin-right: 0; }
+.testa-livello .sotto { margin-top: 4px; display: flex; align-items: center; flex-wrap: wrap; gap: 0 4px; }
+button.collegamento-testa { border: 0; background: none; padding: 0; min-height: 0; }
+button.collegamento-testa:hover:not(:disabled) { color: var(--accento-forte); text-decoration: underline; }
+.legenda-livelli { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: var(--t-compatto); color: var(--testo); }
+.legenda-livelli span { display: inline-flex; align-items: center; gap: 6px; }
+.icona-cartella.scura, .icona-cartella.scura::before { border-color: var(--testo-soffuso); }
+.icona-cartella.scura { margin: 3px 0 0 1px; }
+.casella-finta { display: inline-block; width: 12px; height: 12px; border: 1.5px solid var(--testo-soffuso); border-radius: var(--r-micro); }
+.segno-attivita.grande { flex: 0 0 9px; width: 9px; height: 9px; }
+.riquadro-cartella { margin: 12px 14px 0; border: 1px solid var(--linea); border-radius: var(--r-lg); background: var(--fondo-testata); }
+.riquadro-cartella:last-of-type { margin-bottom: 12px; }
+.riquadro-cartella .griglia-progetti { padding: 10px 12px; }
+.riquadro-cartella > .vuoto { border: 0; }
+.testa-cartella { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s3) var(--s4); padding: 6px 12px; border-bottom: 1px solid var(--linea); font-size: var(--t-base); }
+.testa-cartella .conteggio-sezione { margin-right: auto; }
+/* Il nome della cartella apre la sua pagina (1° dicembre 2026), come il nome di un progetto nella sua card. */
+.testa-cartella .nome-cartella { font-weight: 700; color: var(--testo); text-decoration: none; }
+.testa-cartella .nome-cartella:hover { text-decoration: underline; }
+.testa-cartella .riga-comandi button { padding: 3px 9px; font-size: var(--t-piccolo); }
+.sezione > .griglia-progetti { padding: 12px 14px; }
+.card-segni { display: inline-flex; align-items: center; gap: var(--s3); flex: 0 0 auto; }
+.card-avanzamento { display: flex; align-items: center; gap: 6px; font-size: var(--t-piccolo); color: var(--testo-soffuso); }
+.card-avanzamento .barretta { display: inline-block; flex: 0 0 80px; width: 80px; }
+.barretta > span { display: block; height: 100%; background: var(--accento); }
+.card-attivita { position: relative; overflow: hidden; padding-left: 14px; }
+.striscia-colore { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
+.riga-attivita-elenco .meta { flex-wrap: wrap; }
+.due-colonne-livello { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
+.due-colonne-livello .colonna-sinistra { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: var(--s6); }
+.due-colonne-livello .colonna-destra { flex: 0 0 380px; min-width: 0; display: flex; flex-direction: column; gap: var(--s6); }
+.due-colonne-livello .colonna-destra:empty { display: none; }
+.due-colonne-livello .colonna-destra .riga-riunione { grid-template-columns: 84px minmax(0, 1fr) auto; gap: 10px; }
+@media (max-width: 699px) {
+  .testa-livello { flex-shrink: 0; padding: 10px 16px; }
+  .testa-livello .vista-testa { padding: 0; }
+  .due-colonne-livello .colonna-destra { flex: 1 1 100%; }
+  .testa-cartella .riga-comandi button { min-height: 44px; }
+  .testa-cartella .nome-cartella { display: inline-flex; align-items: center; min-height: 44px; }
+  .riquadro-cartella { margin: 10px 10px 0; }
+}
+
+/* Le finestre della gerarchia (bozza gestione-livelli.html, schermata 7). */
+.modale-piede .a-sinistra { margin-right: auto; }
+/* «Trasforma in progetto di…» ed «Elimina l'Area…» nel corpo di «Modifica l'Area», separati dai campi. */
+.comandi-modifica-area { gap: var(--s4); flex-wrap: wrap; padding-top: var(--s5); margin-top: var(--s3); border-top: 1px solid var(--linea-soft); }
+.campi-trasforma > p { margin: 0; line-height: 1.5; }
+.scelte-trasforma, .scelta-progetti { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s4); min-width: 0; }
+.scelte-trasforma legend, .scelta-progetti legend { padding: 0; margin-bottom: var(--s3); }
+.opzione { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid var(--linea); border-radius: var(--r-md); line-height: 1.45; cursor: pointer; }
+.opzione.accesa { border-color: var(--accento); background: var(--accento-tenue); }
+.campo .opzione input { flex: 0 0 auto; width: auto; margin-top: 3px; padding: 0; accent-color: var(--accento); }
+.campo .voce-scelta input { flex: 0 0 auto; width: auto; padding: 0; }
+.campo .opzione, .campo .voce-scelta { font-size: var(--t-base); font-weight: 400; color: var(--testo); }
+.campi-trasforma { row-gap: var(--s5); }
+.campi-trasforma > p { margin-bottom: var(--s2); }
+.opzione small { display: block; margin-top: 2px; font-size: var(--t-compatto); color: var(--testo-soffuso); }
+.voce-scelta { display: flex; align-items: center; gap: var(--s4); }
+.campo-dove .campo-con-comandi { flex-wrap: wrap; }
+.campo-dove .briciole-percorso { flex: 1 1 auto; min-width: 0; }
+.campo-dove select { flex: 1 1 260px; min-width: 0; }
+@media (max-width: 699px) {
+  .voce-scelta { min-height: 44px; }
+  .campo .opzione input { width: 20px; height: 20px; }
+}
+/* Le card della gerarchia: il nome va a capo invece di sparire dietro i segni; «Prossimo:» in riga. */
+/* Se il nome e la scadenza non stanno su una riga, la scadenza va sotto: il nome non si spezza parola per parola. */
+.card-progetto .card-nome { align-items: flex-start; flex-wrap: wrap; row-gap: var(--s3); }
+.card-progetto .card-nome a { white-space: normal; overflow: visible; }
+.card-progetto .card-prossima { display: block; }
+.card-progetto .card-segni { padding-top: 1px; }
+.scelta-progetti + .nota { margin-top: var(--s4); }
+.testa-livello .riga-comandi { flex-wrap: wrap; }
+/* Sull'iPhone le pagine di Area, progetto e attività scorrono tutte: la testata, con il percorso e i
+   comandi, occuperebbe da ferma metà dello schermo. */
+@media (max-width: 699px) {
+  .vista.vista-livello { overflow-y: auto; padding-bottom: 120px; }
+  .vista.vista-livello .vista-corpo { flex: none; overflow: visible; }
+}
