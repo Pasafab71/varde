@@ -3,8 +3,9 @@
 Questa guida è per chi vuole una Varde sua, partendo dal codice di Fabrizio. Spiega come fare il
 fork, come lavorare al codice su Windows e come mettere l'app in produzione sul tuo server.
 
-Varde è pensata per una persona sola. Ognuno ha la sua installazione, il suo database e il suo
-dominio. Nel repo non ci sono dati. I tuoi dati staranno solo nel database del tuo server.
+Varde è pensata per una persona sola e non ha utenze. Chi entra vede tutti i dati. Per questo
+l'accesso è limitato a una sola email, sia in Cloudflare Access sia nell'API, e la Varde di
+Fabrizio resta solo sua. Ognuno ha la sua installazione, il suo database e il suo dominio. Nel repo non ci sono dati. I tuoi dati staranno solo nel database del tuo server.
 
 ## Cosa serve
 
